@@ -1,0 +1,8 @@
+BenchmarkParse/dtstart-rrule/default   v1.10.0   5563.5 ns (46 allocs)  candidate   5377.0 ns (38 allocs)  -3.4%
+BenchmarkParse/dtstart-rrule/lenient   v1.10.0   5563.5 ns (46 allocs)  candidate   5173.0 ns (38 allocs)  -7.0%
+BenchmarkParse/many-by/default         v1.10.0   2159.0 ns (47 allocs)  candidate   2253.5 ns (39 allocs)  +4.4%
+BenchmarkParse/many-by/lenient         v1.10.0   2159.0 ns (47 allocs)  candidate   2164.5 ns (39 allocs)  +0.3%
+BenchmarkParse/set-5-lines/default     v1.10.0   2733.5 ns (50 allocs)  candidate   2837.0 ns (42 allocs)  +3.8%
+BenchmarkParse/set-5-lines/lenient     v1.10.0   2733.5 ns (50 allocs)  candidate   2721.0 ns (42 allocs)  -0.5%
+BenchmarkParse/simple/default          v1.10.0    708.9 ns (19 allocs)  candidate    775.0 ns (11 allocs)  +9.3%
+BenchmarkParse/simple/lenient          v1.10.0    708.9 ns (19 allocs)  candidate    716.7 ns (11 allocs)  +1.1%

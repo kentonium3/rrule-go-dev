@@ -1,0 +1,28 @@
+$ go test -run='^$' -fuzz='^FuzzParseConformance$' -fuzztime=60s .
+go version go1.25.14 linux/amd64
+fuzz: elapsed: 0s, gathering baseline coverage: 0/440 completed
+fuzz: elapsed: 1s, gathering baseline coverage: 440/440 completed, now fuzzing with 32 workers
+fuzz: elapsed: 3s, execs: 1003020 (334257/sec), new interesting: 2 (total: 442)
+fuzz: elapsed: 6s, execs: 2217328 (404424/sec), new interesting: 2 (total: 442)
+fuzz: elapsed: 9s, execs: 3426834 (403300/sec), new interesting: 7 (total: 447)
+fuzz: elapsed: 12s, execs: 4615438 (396483/sec), new interesting: 10 (total: 450)
+fuzz: elapsed: 15s, execs: 5785507 (389986/sec), new interesting: 11 (total: 451)
+fuzz: elapsed: 18s, execs: 6980546 (398088/sec), new interesting: 11 (total: 451)
+fuzz: elapsed: 21s, execs: 8169196 (396082/sec), new interesting: 12 (total: 452)
+fuzz: elapsed: 24s, execs: 9373444 (401856/sec), new interesting: 12 (total: 452)
+fuzz: elapsed: 27s, execs: 10561054 (395805/sec), new interesting: 12 (total: 452)
+fuzz: elapsed: 30s, execs: 11756257 (398469/sec), new interesting: 14 (total: 454)
+fuzz: elapsed: 33s, execs: 12952320 (398658/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 36s, execs: 14148439 (398705/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 39s, execs: 15325317 (392285/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 42s, execs: 16501231 (391854/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 45s, execs: 17711981 (403688/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 48s, execs: 18891696 (392743/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 51s, execs: 20101284 (403653/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 54s, execs: 21293192 (397413/sec), new interesting: 15 (total: 455)
+fuzz: elapsed: 57s, execs: 22486615 (397735/sec), new interesting: 16 (total: 456)
+fuzz: elapsed: 1m0s, execs: 23683765 (399040/sec), new interesting: 16 (total: 456)
+fuzz: elapsed: 1m0s, execs: 23683765 (0/sec), new interesting: 16 (total: 456)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.138s
+exit=0

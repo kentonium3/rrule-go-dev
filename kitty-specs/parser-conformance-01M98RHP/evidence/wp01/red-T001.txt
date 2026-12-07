@@ -1,0 +1,31 @@
+--- FAIL: TestSetRRuleLineErrorNamesLineAndWrapsCause (0.00s)
+    --- FAIL: TestSetRRuleLineErrorNamesLineAndWrapsCause/range (0.00s)
+        str_conformance_test.go:45: error
+             got "NewRRule failed: <nil>"
+            want "invalid RRULE line \"RRULE:FREQ=DAILY;BYMONTH=13\": bymonth must be between 1 and 12"
+        str_conformance_test.go:45: errors.Unwrap = <nil>, want the cause "bymonth must be between 1 and 12"
+        str_conformance_test.go:53: error
+             got "NewRRule failed: <nil>"
+            want "invalid RRULE line \"RRULE:FREQ=DAILY;BYMONTH=13\": bymonth must be between 1 and 12"
+        str_conformance_test.go:53: errors.Unwrap = <nil>, want the cause "bymonth must be between 1 and 12"
+    --- FAIL: TestSetRRuleLineErrorNamesLineAndWrapsCause/unknown_part (0.00s)
+        str_conformance_test.go:45: error
+             got "StrToROption failed: unknown RRULE property: FOO"
+            want "invalid RRULE line \"RRULE:FREQ=DAILY;FOO=1\": unknown RRULE property: FOO"
+        str_conformance_test.go:45: errors.Unwrap = <nil>, want the cause "unknown RRULE property: FOO"
+        str_conformance_test.go:53: error
+             got "StrToROption failed: unknown RRULE property: FOO"
+            want "invalid RRULE line \"RRULE:FREQ=DAILY;FOO=1\": unknown RRULE property: FOO"
+        str_conformance_test.go:53: errors.Unwrap = <nil>, want the cause "unknown RRULE property: FOO"
+    --- FAIL: TestSetRRuleLineErrorNamesLineAndWrapsCause/time_form_against_shared_DTSTART (0.00s)
+        str_conformance_test.go:45: error
+             got "StrToROption failed: UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)"
+            want "invalid RRULE line \"RRULE:FREQ=DAILY;UNTIL=20201230T090000Z\": UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)"
+        str_conformance_test.go:45: errors.Unwrap = <nil>, want the cause "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)"
+        str_conformance_test.go:53: error
+             got "StrToROption failed: UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)"
+            want "invalid RRULE line \"RRULE:FREQ=DAILY;UNTIL=20201230T090000Z\": UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)"
+        str_conformance_test.go:53: errors.Unwrap = <nil>, want the cause "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)"
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.002s
+FAIL

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "mission_slug": "parser-conformance-01M98RHP",
+  "mission_id": "01M98RHPXQSZVQV1TVE46M4Z85",
+  "mission_branch": "kitty/mission-parser-conformance-01M98RHP",
+  "target_branch": "fix/parser-conformance",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "parser.go",
+        "parser_test.go",
+        "rrule_fuzz_test.go",
+        "rrule_test.go",
+        "rruleset_test.go",
+        "str.go",
+        "str_conformance_test.go",
+        "str_test.go",
+        "str_timeforms_api_test.go",
+        "str_timeforms_test.go"
+      ],
+      "predicted_surfaces": [
+        "api"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "docs/repro/09-parser-conformance/**",
+        "parse_bench_test.go",
+        "str_conformance_fuzz_test.go"
+      ],
+      "predicted_surfaces": [
+        "api"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "MIGRATION.md",
+        "docs/limitations.md",
+        "docs/usage.md",
+        "example_parser_test.go"
+      ],
+      "predicted_surfaces": [
+        "api"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    }
+  ],
+  "computed_at": "2026-12-07T19:47:04.008694+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "39a9c98f26651204758f94ac0570358added79d4"
+}

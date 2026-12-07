@@ -1,0 +1,34 @@
+$ go run ./docs/repro/09-parser-conformance/main.go -baseline-tree <base> -work <tmp>
+# <base>: copy of github.com/kentonium3/rrule-go@v1.10.0 (module cache Dir, origin hash 782f48fd82f1c10ab5f66a20ad12ba1c83226e98)
+## Self-check: 05-07 driver and extended baseline driver on v1.10.0
+ok   corpus-dst: 811 rows byte-identical
+ok   corpus-forms: 158 rows byte-identical
+ok   corpus-gap: 28 rows byte-identical
+
+## Comparison (research R-8)
+corpus-dst          rows=811 accepted=706 expect_reject=66 rejected=39 (set-line causes=0) failures=1
+FAIL corpus-dst option-006: rejected row: default differs (want error "bysecond must be between 0 and 59")
+    v1.10.0 = {"id":"option-006","string":"","error":"bysecond must be between 0 and 59","occurrences":[],"exhausted":false}
+    default = {"id":"option-006","string":"","error":"bysecond must be between 0 and 60","occurrences":[],"exhausted":false}
+    lenient = {"id":"option-006","string":"","error":"bysecond must be between 0 and 59","occurrences":[],"exhausted":false}
+corpus-forms        rows=158 accepted=98 expect_reject=0 rejected=60 (set-line causes=26) failures=0
+corpus-gap          rows=28 accepted=28 expect_reject=0 rejected=0 (set-line causes=0) failures=0
+corpus-conformance  rows=162 accepted=60 expect_reject=71 rejected=31 (set-line causes=13) failures=1
+FAIL corpus-conformance set-error-bysecond-61: rejected row: default differs (want error "invalid RRULE line \"RRULE:FREQ=MINUTELY;BYSECOND=61\": bysecond must be between 0 and 59")
+    v1.10.0 = {"id":"set-error-bysecond-61","string":"","error":"NewRRule failed: \u003cnil\u003e","occurrences":[],"exhausted":false}
+    default = {"id":"set-error-bysecond-61","string":"","error":"invalid RRULE line \"RRULE:FREQ=MINUTELY;BYSECOND=61\": bysecond must be between 0 and 60","occurrences":[],"exhausted":false}
+    lenient = {"id":"set-error-bysecond-61","string":"","error":"invalid RRULE line \"RRULE:FREQ=MINUTELY;BYSECOND=61\": bysecond must be between 0 and 59","occurrences":[],"exhausted":false}
+total rows=1159; expect_reject rows per catalogue check: 0:18 1:12 2:8 3:5 4:11 5:34 6:17 7:8 8:16 9:3 10:5
+
+## Sensitivity: each doctoring must be detected
+detected  lenient row changed (row corpus-dst/option-000)
+detected  expect_reject row accepted (row corpus-dst/option-005)
+detected  unexpected rejection (row corpus-dst/option-000)
+detected  String() changed (row corpus-dst/option-000)
+detected  wrapped cause changed identically in both candidate outputs (row corpus-forms/pair-date-floating-reverse0-set1)
+detected  nonconforming flag cleared (row corpus-dst/option-005)
+detected  exhaustion flag changed (row corpus-dst/option-000)
+
+self-check and comparison failures=2; undetected doctorings=0
+exit status 1
+exit=1

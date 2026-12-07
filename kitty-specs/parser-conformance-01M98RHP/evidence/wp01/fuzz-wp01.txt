@@ -1,0 +1,10 @@
+$ go test -run=^$ -fuzz=^FuzzIterate$ -fuzztime=60s .
+fuzz: elapsed: 1m0s, execs: 18713374 (305259/sec), new interesting: 19 (total: 402)
+fuzz: elapsed: 1m0s, execs: 18713374 (0/sec), new interesting: 19 (total: 402)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.173s
+$ go test -run=^$ -fuzz=^FuzzIterateZoned$ -fuzztime=60s .
+fuzz: elapsed: 1m0s, execs: 315473 (5532/sec), new interesting: 24 (total: 428)
+fuzz: elapsed: 1m0s, execs: 315473 (0/sec), new interesting: 24 (total: 428)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.232s

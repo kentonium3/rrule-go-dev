@@ -1,0 +1,139 @@
+# BenchmarkParse, v1.10.0 (<base>, Parser lines removed) vs candidate, interleaved test binaries, -test.benchtime=500ms, 10 rounds
+go version go1.25.14 linux/amd64
+
+benchmark (ns/op, median of 10)                 v1.10.0    candidate    delta
+BenchmarkParse/dtstart-rrule/default             5359.0       5849.0    +9.1%
+BenchmarkParse/dtstart-rrule/lenient             5359.0       5431.0    +1.3%  (vs v1.10.0 default path)
+BenchmarkParse/many-by/default                   2072.0       3236.5   +56.2%
+BenchmarkParse/many-by/lenient                   2072.0       2308.0   +11.4%  (vs v1.10.0 default path)
+BenchmarkParse/set-5-lines/default               2740.5       3274.0   +19.5%
+BenchmarkParse/set-5-lines/lenient               2740.5       2921.5    +6.6%  (vs v1.10.0 default path)
+BenchmarkParse/simple/default                     784.9       1209.5   +54.1%
+BenchmarkParse/simple/lenient                     784.9        812.1    +3.5%  (vs v1.10.0 default path)
+
+## raw v1.10.0
+BenchmarkParse/simple/default-32         	  821056	       749.0 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  293911	      2051 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  110967	      5285 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  237499	      2853 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  674328	       765.2 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  285073	      2035 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	   87418	      5994 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  220448	      2754 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  646998	       872.0 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  288957	      2076 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  114464	      5279 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  218475	      2714 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  598255	       852.7 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  271822	      2068 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  107347	      5313 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  220975	      2767 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  690308	       800.0 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  261834	      2088 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  115904	      5385 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  199086	      2685 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  779101	       700.7 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  280286	      2048 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  117819	      5342 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  224797	      2692 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  702702	       921.0 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  291225	      2076 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  109434	      5376 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  222388	      2727 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  697239	       769.8 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  281871	      2084 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  114092	      5281 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  213206	      2872 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  826500	       719.2 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  279507	      1988 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  108163	      5379 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  212710	      2653 ns/op	    3208 B/op	      50 allocs/op
+BenchmarkParse/simple/default-32         	  633121	       895.7 ns/op	    1816 B/op	      19 allocs/op
+BenchmarkParse/many-by/default-32        	  280257	      2381 ns/op	    2848 B/op	      47 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	   94059	      5388 ns/op	   11008 B/op	      46 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  214276	      2765 ns/op	    3208 B/op	      50 allocs/op
+
+## raw candidate
+BenchmarkParse/simple/default-32         	  395611	      1339 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  765505	       779.3 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  173457	      3193 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  269859	      2574 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	   99042	      6098 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  104168	      5240 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  174465	      3811 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  176584	      2999 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  381691	      1340 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  651477	       940.6 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  145647	      3546 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  250093	      2214 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	   93289	      6019 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	   94611	      6020 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  169849	      3296 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  201043	      3035 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  472808	      1093 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  812474	       778.2 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  177994	      3174 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  277411	      2150 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  104386	      5434 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  112860	      5332 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  183447	      3191 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  205393	      2903 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  440262	      1252 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  624930	       817.1 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  187479	      3172 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  239737	      2592 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	   97687	      6096 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  104926	      6137 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  169254	      3539 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  190736	      2915 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  425206	      1222 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  728462	       783.4 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  187537	      3627 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  270504	      2551 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	   89464	      6187 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  125680	      5350 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  179620	      3493 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  189703	      2916 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  526794	      1110 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  673719	       833.3 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  185289	      3316 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  271080	      2280 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  111576	      5559 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  118210	      5507 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  182834	      3246 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  170902	      3028 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  445678	      1348 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  776379	       867.5 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  174880	      3280 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  266824	      2336 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	   77488	      7529 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	   91792	      6030 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  159888	      3252 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  215494	      2890 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  497631	      1091 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  667951	       807.1 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  169255	      3150 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  266698	      2192 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  108072	      5606 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  110798	      5310 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  177808	      3184 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  190195	      2832 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  485834	      1197 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  712827	       751.4 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  190730	      3174 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  263756	      2232 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  118009	      5679 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  111745	      5563 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  197126	      3221 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  203502	      2927 ns/op	    3464 B/op	      53 allocs/op
+BenchmarkParse/simple/default-32         	  483139	      1139 ns/op	    2024 B/op	      29 allocs/op
+BenchmarkParse/simple/lenient-32         	  711758	       951.4 ns/op	    1880 B/op	      20 allocs/op
+BenchmarkParse/many-by/default-32        	  139620	      3767 ns/op	    4888 B/op	      71 allocs/op
+BenchmarkParse/many-by/lenient-32        	  222856	      2380 ns/op	    3808 B/op	      51 allocs/op
+BenchmarkParse/dtstart-rrule/default-32  	  105925	      5612 ns/op	   11432 B/op	      59 allocs/op
+BenchmarkParse/dtstart-rrule/lenient-32  	  100138	      5355 ns/op	   11200 B/op	      48 allocs/op
+BenchmarkParse/set-5-lines/default-32    	  195102	      3431 ns/op	    3640 B/op	      63 allocs/op
+BenchmarkParse/set-5-lines/lenient-32    	  168318	      3051 ns/op	    3464 B/op	      53 allocs/op
+
+## Profile note (alloc_space, simple+many-by default)
+validateRanges now runs twice on the default path (parser, then NewRRule) and allocates its bounds table each call (~10% of bytes); checkConformance map/parts and extra strings.Split add the rest. allocs/op: simple 19->29, many-by 47->71, dtstart-rrule 46->59, set-5-lines 50->63.

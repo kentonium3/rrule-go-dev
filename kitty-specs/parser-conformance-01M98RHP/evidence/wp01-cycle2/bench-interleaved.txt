@@ -1,0 +1,220 @@
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1402022	       799.9 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  499045	      2299 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  196081	      5791 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  447418	      2714 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1586806	       787.1 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1454858	       733.1 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  475412	      2282 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  582510	      2125 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  181197	      6040 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  210403	      5515 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  404329	      3045 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  345099	      3126 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1449362	       775.0 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  649190	      2198 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  189501	      5807 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  464133	      2993 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1411648	       762.8 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1717876	       653.9 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  508880	      2228 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  542203	      2007 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  239953	      5289 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  244656	      5136 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  385440	      2862 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  472432	      2730 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1703082	       661.8 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  622882	      2018 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  203178	      5496 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  463880	      2806 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1408396	       831.6 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1662685	       664.2 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  524733	      2231 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  589306	      2148 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  242620	      5682 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  245607	      5239 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  451374	      2772 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  412904	      2747 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1385277	       736.4 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  623931	      2220 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  188934	      5601 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  468835	      2726 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1385404	       760.7 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1703176	       725.9 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  532057	      2226 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  552352	      2181 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  204414	      5723 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  224541	      5249 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  377743	      3130 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  405276	      2801 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1467276	       712.2 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  603438	      2142 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  193592	      6330 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  412044	      2829 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1608708	       700.5 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1812757	       655.0 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  516214	      2250 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  576048	      2235 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  215954	      5308 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  224767	      5160 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  428925	      2737 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  425767	      2663 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1848744	       676.7 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  591776	      2095 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  232310	      5396 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  467731	      2714 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1319251	       851.1 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1548823	       843.1 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  479064	      2325 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  559464	      2043 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  209044	      5842 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  214128	      5018 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  425542	      2766 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  432229	      2650 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1796346	       658.7 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  619434	      2063 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  240150	      5538 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  445034	      2682 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1308853	       861.7 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1461536	       776.4 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  451635	      2517 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  545275	      2238 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  209484	      5446 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  219715	      5650 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  387114	      2943 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  393618	      2904 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1489054	       705.5 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  596010	      2176 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  204174	      5589 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  415914	      2811 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1508742	       797.5 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1584295	       758.5 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  538876	      2339 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  557742	      2265 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  208722	      5253 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  246693	      5186 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  434216	      2826 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  422732	      2708 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1463871	       732.1 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  569073	      2191 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  208300	      5480 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  442321	      2741 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1630080	       750.3 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1697598	       707.5 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  492951	      2257 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  617113	      2204 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  235104	      5224 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  237816	      5149 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  447217	      2848 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  398076	      2658 ns/op	    3080 B/op	      42 allocs/op
+cand PASS
+base goos: linux
+base goarch: amd64
+base pkg: github.com/kentonium3/rrule-go
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base BenchmarkParse/simple/default-32         	 1598540	       649.5 ns/op	    1816 B/op	      19 allocs/op
+base BenchmarkParse/many-by/default-32        	  608312	      2058 ns/op	    2848 B/op	      47 allocs/op
+base BenchmarkParse/dtstart-rrule/default-32  	  247513	      5408 ns/op	   11008 B/op	      46 allocs/op
+base BenchmarkParse/set-5-lines/default-32    	  432124	      2670 ns/op	    3208 B/op	      50 allocs/op
+base PASS
+cand goos: linux
+cand goarch: amd64
+cand pkg: github.com/kentonium3/rrule-go
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand BenchmarkParse/simple/default-32         	 1741422	       718.7 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/simple/lenient-32         	 1799054	       667.7 ns/op	    1688 B/op	      11 allocs/op
+cand BenchmarkParse/many-by/default-32        	  531073	      2225 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/many-by/lenient-32        	  572208	      2010 ns/op	    2720 B/op	      39 allocs/op
+cand BenchmarkParse/dtstart-rrule/default-32  	  249824	      5102 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/dtstart-rrule/lenient-32  	  240189	      5134 ns/op	   10880 B/op	      38 allocs/op
+cand BenchmarkParse/set-5-lines/default-32    	  420447	      2739 ns/op	    3080 B/op	      42 allocs/op
+cand BenchmarkParse/set-5-lines/lenient-32    	  402624	      2712 ns/op	    3080 B/op	      42 allocs/op
+cand PASS

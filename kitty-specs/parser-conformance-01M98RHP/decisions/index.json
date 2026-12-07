@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-07T17:24:21.801991Z",
+      "decision_id": "01M98RHZ59236TTY604P4RKS77",
+      "final_answer": "B: lenient accepts every form v1.10.0 accepts, exactly as v1.10.0 evaluates it",
+      "input_key": "lenient_coverage",
+      "mission_id": "01M98RHPXQSZVQV1TVE46M4Z85",
+      "mission_slug": "parser-conformance-01M98RHP",
+      "opened_by": "cli",
+      "options": [
+        "A: lenient still rejects the contradictory forms",
+        "B: lenient accepts every form v1.10.0 accepts, exactly as v1.10.0 evaluates it",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Under the lenient option, should the contradictory forms (a repeated rule part, COUNT with UNTIL, INTERVAL=0) still be rejected, with lenient accepting only the combinations RFC 5545 leaves undefined?",
+      "rationale": null,
+      "resolved_at": "2026-12-07T17:29:13.427520Z",
+      "resolved_by": null,
+      "slot_key": "specify.scope.lenient-coverage",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01M98RHPXQSZVQV1TVE46M4Z85",
+  "version": 1
+}
