@@ -32,7 +32,9 @@ directives:
       methods and signatures. Change behavior only where RFC 5545 requires it
       within the issue acceptance scope, or to prevent accepted input panics or
       hangs. Prove all other occurrences and String() output byte-identical to
-      v1.8.3 plus inherited contributor fix76c646d with a golden comparison. No new dependencies. Prefer the smallest
+      the released v1.9.0 with a golden comparison (Kent, 2026-12-07; before
+      v1.9.0 the baseline was v1.8.3 plus contributor fix 76c646d). No new
+      dependencies. Prefer the smallest
       root-cause fix; state each finding's conditions and likelihood. Go 1.16
       remains the minimum. Any exported addition needs plan justification and
       a minor release. Record RFC corrections and behavior changes in the spec
@@ -66,16 +68,23 @@ directives:
     title: Scope and operational discipline
     severity: error
     description: >-
-      Scope is public issues kentonium3/rrule-go#5 (DST) and #6 (floating
-      UNTIL), as one mission with two work packages, one per issue. Issue7 is
-      inherited contributor baseline at76c646d; do not assess or extend it. Follow docs/runbooks/teambition-backlog.md: specify, plan,
-      independent post-plan review, tasks, analyze, implement/review, accept,
-      consolidate and integrated final review. Apply the autonomous D-3 fault
-      protocol: preserve evidence before mutation, diagnose, validate and record
-      safe recovery; stop on unsafe failures or genuine scope decisions. Deliver
-      a PR to main without merging it. The separate charter-update PR
-      is authorized to merge first. No public actions or issue-closing keywords
-      in commits. Use scoped Conventional Commits; never force-push or stash.
+      Scope is public issue kentonium3/rrule-go#14 (Kent, 2026-12-07): follow
+      verified RFC 5545 Erratum 4271. A recurrence instance at a nonexistent
+      local time is interpreted as specified in section 3.3.5 (the UTC offset
+      before the gap) and is counted, for every frequency; only invalid dates
+      are ignored and not counted. This reverses the skip behavior released in
+      v1.9.0; the golden comparison may differ only for such instances and the
+      COUNT, BYSETPOS and UNTIL effects that follow from them. One mission,
+      one work package, targeting v1.10.0; the release notes must state the
+      behavior change plainly. Brief: docs/issues/08-dst-gap-erratum.md. Arc:
+      specify, plan, independent post-plan review, tasks, analyze,
+      implement/review, accept, consolidate and integrated final review. Apply
+      the autonomous D-3 fault protocol: preserve evidence before mutation,
+      diagnose, validate and record safe recovery; stop on unsafe failures or
+      genuine scope decisions. Deliver a PR to main without merging it. The
+      separate charter-update PR is authorized to merge first. No public
+      actions or issue-closing keywords in commits. Use scoped Conventional
+      Commits; never force-push or stash.
 catalog:
   mission: software-dev
   template_set: software-dev-default

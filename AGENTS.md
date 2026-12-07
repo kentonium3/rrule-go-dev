@@ -16,7 +16,7 @@ Read this file, then `docs/CONTEXT.md`, then the issue you are working on in `do
 
 1. **Never push to `upstream` or the public `kentonium3/rrule-go`, open or comment on a PR or issue there or on teambition/rrule-go, or post anywhere public** without Kent's sign-off on the exact copy.
 2. **This repo is public: keep private material out.** Never commit content from private systems or other private repositories: session or chat IDs, coordination-bus traffic, internal issue registers, other projects' private branch or issue references, or absolute home-directory paths. Issues are turned off here; send issues and contributions to `kentonium3/rrule-go`.
-3. **Keep the exported API source-compatible:** existing types, functions, methods and their signatures. **RFC 5545 is normative in all cases** (Kent, 2026-10-25). Behaviour may change only where it breaks the RFC today, or where input panics or hangs, as an issue brief's acceptance defines. Any other rule must give byte-identical occurrences and `String()` output, proven by a golden comparison against v1.8.3 plus inherited contributor fix76c646d. Kent explicitly approved private ROption metadata and targetv1.9.0: existing signatures/keyed callers remain, but external positional ROption literals break and require keyed migration. Adding an exported identifier needs a plan justification and means a minor release.
+3. **Keep the exported API source-compatible:** existing types, functions, methods and their signatures. **RFC 5545 is normative in all cases** (Kent, 2026-10-25). Behaviour may change only where it breaks the RFC today, or where input panics or hangs, as an issue brief's acceptance defines. Any other rule must give byte-identical occurrences and `String()` output, proven by a golden comparison against the released v1.9.0 (Kent, 2026-12-07; earlier missions used v1.8.3 plus inherited contributor fix 76c646d). Kent explicitly approved private ROption metadata and targetv1.9.0: existing signatures/keyed callers remain, but external positional ROption literals break and require keyed migration. Adding an exported identifier needs a plan justification and means a minor release.
 4. **Keep `LICENSE`** (MIT, Teambition). Add a short NOTICE in the README saying this is a modified copy.
 5. **Design guardrails (Kent's standing rule):**
    - Fix realistic failure modes. Do not build mechanisms for exotic cases.
@@ -28,7 +28,7 @@ Read this file, then `docs/CONTEXT.md`, then the issue you are working on in `do
 
 ## Setup: kittify, then run missions
 
-The machine's spec-kitty is `spec-kitty/spec-kitty@1a0c8b467` (uv tool install from git). Identify the build by SHA, not by version string. Prefix spec-kitty commands with `SPEC_KITTY_NO_UPGRADE_CHECK=1`.
+The machine's spec-kitty is `spec-kitty/spec-kitty@538f41cfc` (Python CLI, `main` line, uv tool install pinned to that commit; checked 2026-12-07 from `uv-receipt.toml`). Earlier missions ran on `1a0c8b467`. Identify the build by SHA, not by version string. Prefix spec-kitty commands with `SPEC_KITTY_NO_UPGRADE_CHECK=1`.
 
 ```bash
 cd ~/repos/rrule-go
@@ -42,7 +42,7 @@ Commit the kittified scaffolding on `kittify`, merge it to `main` when Kent agre
 
 ### Installed-build configuration notes
 
-For build `1a0c8b467`, `.kittify/charter/activation.yaml` owns activation lists;
+Measured on build `1a0c8b467`; rechecked on `538f41cfc` on 2026-12-07 where noted. `.kittify/charter/activation.yaml` owns activation lists;
 putting them in `charter.yaml` does not configure the active ledger. Explicitly
 set `languages: [go]` in `.kittify/config.yaml`; the interview language recognizer
 does not infer Go from prose. Project rules use `directives: {directives: [...]}`
@@ -50,6 +50,10 @@ in the schema-version `2.0.0` charter. Validate the charter model and runtime ru
 loading as well as CLI generation: generation alone does not prove valid policy.
 The acceptance-test-first tactic references Python/TypeScript mutation toolguides;
 these are correctly scope-filtered for Go and do not require adding those tools.
+On `538f41cfc` (2026-12-07): `charter generate` still leaves the authored sections
+byte-identical and stages `charter.md`/`charter.yaml` itself; `charter context` merges the
+`RRULE-*` directives and reports `stack=go`. `charter validate` takes a path and checks
+doctrine artifacts (`spec-kitty charter validate .kittify/charter`), not `charter.yaml`.
 
 
 ### Suggested missions, in order
@@ -58,7 +62,8 @@ these are correctly scope-filtered for Go and do not require adding those tools.
 2. **Unreachable sub-daily BY-list hang** (`docs/issues/02-unreachable-byset-hang.md`, issue #5). HOURLY, MINUTELY and SECONDLY rules whose BYHOUR/BYMINUTE/BYSECOND can't be reached at the INTERVAL loop forever, even with UNTIL set.
 3. *(Optional, Kent decides)* **UNTIL does not stop a never-matching scan** (`docs/issues/03-until-scan.md`, issue #6). This is a performance limit, not a crash.
 4. **Adoption in Vikunja** (`docs/issues/04-vikunja-adoption.md`). Done 2026-10-25: Vikunja PR #3071 uses v1.8.3 through a `replace`.
-5. **Teambition backlog** (`docs/runbooks/teambition-backlog.md`). **Current.** One mission covering public issues kentonium3/rrule-go#5 (sub-daily DST, P1) and #6 (floating UNTIL, P2), one WP each. Contributor#7 fix76c646d is inherited baseline, not assessed or extended. Kent approved private ROption parse metadata with external positional-literal break and targetv1.9.0; keyed callers/signatures remain. Briefs: `docs/issues/05-07`. Teambition PRs #66 and #68 are prior art with probed defects; reuse ideas, don't trust them.
+5. **Teambition backlog** (`docs/runbooks/teambition-backlog.md`). Done; released in v1.9.0. One mission covering public issues kentonium3/rrule-go#5 (sub-daily DST, P1) and #6 (floating UNTIL, P2), one WP each. Contributor#7 fix76c646d is inherited baseline, not assessed or extended. Kent approved private ROption parse metadata with external positional-literal break and targetv1.9.0; keyed callers/signatures remain. Briefs: `docs/issues/05-07`. Teambition PRs #66 and #68 are prior art with probed defects; reuse ideas, don't trust them.
+6. **DST gap per Erratum 4271** (`docs/issues/08-dst-gap-erratum.md`, public kentonium3/rrule-go#14). **Current** (Kent, 2026-12-07). An instance at a nonexistent local time is interpreted per RFC 5545 §3.3.5 and counted, reversing v1.9.0's skip. One WP; target v1.10.0; golden baseline v1.9.0.
 
 ## Working conventions
 
