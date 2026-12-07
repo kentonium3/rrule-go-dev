@@ -2,10 +2,9 @@
   "event_count": 27,
   "last_event_id": "01M99513D4Z45ZZM6B1SXN553T",
   "materialized_at": "2026-12-07T21:02:20.580890+00:00",
-  "mission_number": "7",
+  "mission_number": "",
   "mission_slug": "parser-conformance-01M98RHP",
-  "mission_type": "software-dev",
-  "schema_version": 2,
+  "mission_type": "",
   "summary": {
     "approved": 0,
     "blocked": 0,
@@ -20,110 +19,51 @@
   "work_packages": {
     "WP01": {
       "actor": "merge",
-      "agent": "codex:gpt-6.1-sol:reviewer",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
+      "agent": "claude:claude-opus-5-5:implementer-ivan",
       "force_count": 1,
       "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
       "lane": "done",
       "last_event_id": "01M99511JXQ2J8E43GPC934C4W",
       "last_transition_at": "2026-12-07T21:02:18.718010+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "- 2026-12-07T20:06:32Z – claude – shell_pid=69353 – Implemented by claude-opus-5-5 (implementer-ivan) in c971466. Out-of-map edits (WP01 T004/T008 grant): rrule.go (validateBounds -> validateRanges internal refactor), rrule_safety_test.go, rrule_fuzz_test.go, rrule_until_test.go, rrule_dst_oracle_test.go: each re-parses a form RFC 5545 forbids and now parses leniently, checking the default against it. Message wording refined from the catalogue examples: grammar errors state digit counts; multi-item lists name the offending item. Evidence: kitty-specs/parser-conformance-01M98RHP/evidence/wp01/.",
-        "Ready for review",
-        "Approved by Codex gpt-6.1-sol (different vendor from implementer claude-opus-5-5). Three minor findings fixed in 20e9567.",
-        "Re-review after WP02 verification: REJECT (BYSECOND range text; NFR-003).",
-        "Cycle 2 fix d9deb2f: BYSECOND text kept at v1.10.0's; parse overhead cut (all cases within 10% of v1.10.0, fewer allocations). Evidence evidence/wp01-cycle2/.",
-        "Cycle 2 approved by Codex gpt-6.1-sol (implementer claude-opus-5-5)."
-      ],
-      "provider": "__resolved_provider_absent__",
-      "review": null,
       "review_result": {
         "reference": "review-cycle://parser-conformance-01M98RHP/WP01-conforming-parser-lenient-optout/review-cycle-3.md",
         "reviewer": "codex:gpt-6.1-sol:reviewer",
         "verdict": "approved"
       },
-      "role": "reviewer",
       "shell_pid": 252417,
-      "shell_pid_created_at": "1796675644.97",
-      "subtasks": {
-        "T001": "done",
-        "T002": "done",
-        "T003": "done",
-        "T004": "done",
-        "T005": "done",
-        "T006": "done",
-        "T007": "done",
-        "T008": "done",
-        "T009": "done"
-      }
+      "shell_pid_created_at": "1796675644.97"
     },
     "WP02": {
       "actor": "merge",
-      "agent": "codex:gpt-6.1-sol:reviewer",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
+      "agent": "claude:claude-opus-5-5:implementer-ivan",
       "force_count": 0,
       "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
       "lane": "done",
       "last_event_id": "01M99512FA522XM3T1JX9H1QJG",
       "last_transition_at": "2026-12-07T21:02:19.626456+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "- 2026-12-07T20:57:28Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=334546 – Implemented by claude-opus-5-5 (implementer-ivan subagent; driver/ started by orchestrator) in a57637e. Found two WP01 defects (fixed in WP01 cycle 2, d9deb2f) and an R-3/R-8 conflict (R-8 clarified 2026-12-07; TestMixedFaults covers both cases). overrides.json marks 66 corpus-dst rows expect_reject and 26 corpus-forms rows with set-line causes.",
-        "Ready for review",
-        "Approved by Codex gpt-6.1-sol (implementer claude-opus-5-5). One minor finding fixed in 4b40644."
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "reference": "review-cycle://parser-conformance-01M98RHP/WP02-verification-golden-fuzz-bench/review-cycle-1.md",
         "reviewer": "codex:gpt-6.1-sol:reviewer",
         "verdict": "approved"
       },
-      "role": "reviewer",
-      "shell_pid": 334546,
-      "shell_pid_created_at": "1796676997.27",
-      "subtasks": {
-        "T010": "done",
-        "T011": "done",
-        "T012": "done",
-        "T013": "done",
-        "T014": "done",
-        "T015": "done"
-      }
+      "shell_pid": 118975,
+      "shell_pid_created_at": "1796674355.88"
     },
     "WP03": {
       "actor": "merge",
-      "agent": "codex:gpt-6.1-sol:reviewer",
-      "agent_profile": "__resolved_profile_absent__",
-      "agent_profile_version": "__resolved_profile_version_absent__",
+      "agent": "claude:claude-opus-5-5:implementer-ivan",
       "force_count": 0,
       "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
       "lane": "done",
       "last_event_id": "01M99513D4Z45ZZM6B1SXN553T",
       "last_transition_at": "2026-12-07T21:02:20.580890+00:00",
-      "model": "__resolved_model_absent__",
-      "notes": [
-        "- 2026-12-07T20:15:53Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=118975 – Implemented by claude-opus-5-5 (implementer-ivan subagent) in d1b594c. Messages quoted from the code (forbiddenForms), which refine the data-model examples. Rejections listed under Changed per the WP prompt; no Breaking category added. String() round-trip claim limited to rules default parsing accepts; WP02 fuzz covers it.",
-        "Ready for review",
-        "Approved by Codex gpt-6.1-sol (different vendor from implementer claude-opus-5-5). One minor finding fixed in 3e15376."
-      ],
-      "provider": "__resolved_provider_absent__",
       "review_result": {
         "reference": "review-cycle://parser-conformance-01M98RHP/WP03-docs-migration-changelog/review-cycle-1.md",
         "reviewer": "codex:gpt-6.1-sol:reviewer",
         "verdict": "approved"
       },
-      "role": "reviewer",
       "shell_pid": 118975,
-      "shell_pid_created_at": "1796674355.88",
-      "subtasks": {
-        "T016": "done",
-        "T017": "done",
-        "T018": "done",
-        "T019": "done"
-      }
+      "shell_pid_created_at": "1796674355.88"
     }
   }
 }
