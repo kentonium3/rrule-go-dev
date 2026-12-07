@@ -1,0 +1,89 @@
+{
+  "mission_slug": "dst-gap-erratum-4271-01M97QDR",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_dst_test.go TestDSTErratumGapIncluded, TestDSTErratumOrder, TestDSTErratumDenseSecondly, TestDSTErratumFrontierShapes; FuzzIterateZoned vs oracle (kitty-specs/dst-gap-erratum-4271-01M97QDR/evidence/gates.txt); kitty-specs/dst-gap-erratum-4271-01M97QDR/evidence/golden.md (a) rows",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:18.089711+00:00",
+      "notes": "Gap instances resolve with the pre-gap offset for YEARLY..SECONDLY in NY, Sydney, Lord Howe, Santiago, Beirut, Nuuk, Apia; red on v1.9.0 (kitty-specs/dst-gap-erratum-4271-01M97QDR/evidence/red-T001-T002.txt)"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDSTErratumGapIncluded COUNT cases, TestDSTErratumTermination, TestDSTSydney/DailyGap, TestDSTEveryFrequencyEveryZone; kitty-specs/dst-gap-erratum-4271-01M97QDR/evidence/test-audit.md; kitty-specs/dst-gap-erratum-4271-01M97QDR/evidence/golden.md COUNT consequences",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:19.545252+00:00",
+      "notes": "Gap instances count toward COUNT; series end one occurrence earlier, oracle-confirmed"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDSTErratumCollisions (NY hourly/minutely, Lord Howe hourly); golden controls gap-ny-hourly-0230-dup, gap-lh-hourly-15-45-dup, gap-apia-daily-0900-dup identical",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:20.972378+00:00",
+      "notes": "Colliding instants appear once and count once"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDSTErratumCollisions NYBysetpos*, TestDSTErratumBysetposAcrossDays, TestDSTErratumCrossMidnightSegment, TestDSTErratumGapOnlySelectors; golden gap-ny-yearly-bysetpos, gap-nuuk-daily-bysetpos-last",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:22.343031+00:00",
+      "notes": "BYSETPOS ranks distinct instants, duplicates removed first (decision: remove duplicates, then rank)"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDSTErratumQueryPaths (UNTIL boundaries), TestDSTPublicQueries (After/Before/Between/Set/All/Iterator), TestUntilGolden; golden set fixtures",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:23.730713+00:00",
+      "notes": "All evaluation paths agree"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDSTErratumControls/SydneyFallBack, TestDSTAuthoritativeLaterFold, golden ny-fallback-daily-0130 identical",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:25.148630+00:00",
+      "notes": "Repeated local times keep their first occurrence"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDSTErratumControls/InvalidDate; golden inherited corpus identical",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:26.538608+00:00",
+      "notes": "Invalid dates stay ignored and uncounted"
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDSTErratumControls/UTC and /GapDTSTART, TestDSTAuthoritativeLaterFold; kitty-specs/dst-gap-erratum-4271-01M97QDR/evidence/golden.md: all corpus-forms floating/DATE/UTC rows byte-identical to v1.9.0",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-07T15:45:27.923380+00:00",
+      "notes": "DTSTART, floating and UTC behaviour unchanged"
+    }
+  ],
+  "negative_invariants": []
+}

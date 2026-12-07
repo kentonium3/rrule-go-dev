@@ -1,0 +1,54 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-07T07:46:21.923195Z",
+      "decision_id": "01M97QFM33KZ2FC3GK7DQRRS7K",
+      "final_answer": "Dedupe first, then rank (BYSETPOS=2 finds no second instance that day)",
+      "input_key": "bysetpos_gap_collision",
+      "mission_id": "01M97QDRH8N900XPE4YDV71STB",
+      "mission_slug": "dst-gap-erratum-4271-01M97QDR",
+      "opened_by": "cli",
+      "options": [
+        "Dedupe first, then rank (BYSETPOS=2 finds no second instance that day)",
+        "Rank first, then dedupe the final set (BYSETPOS=2 yields 03:30)",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "When a gap instance shifts onto an instant the same period already produces (e.g. BYHOUR=2,3;BYMINUTE=30 on a spring-forward day gives 03:30 twice), does BYSETPOS rank the period's instances after duplicates are removed, or before?",
+      "rationale": null,
+      "resolved_at": "2026-12-07T07:49:08.842751Z",
+      "resolved_by": null,
+      "slot_key": "specify.rules.bysetpos-gap-collision",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-07T07:53:29.954465Z",
+      "decision_id": "01M97QWP32QK3GBFT2HNVMPYD4",
+      "final_answer": "Small pending buffer of shifted instants, flushed in instant order before any later instant is emitted (spans periods)",
+      "input_key": "shifted_instance_ordering",
+      "mission_id": "01M97QDRH8N900XPE4YDV71STB",
+      "mission_slug": "dst-gap-erratum-4271-01M97QDR",
+      "opened_by": "cli",
+      "options": [
+        "Small pending buffer of shifted instants, flushed in instant order before any later instant is emitted (spans periods)",
+        "Re-sort only within each frequency period (does not fix cross-period cases)",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Shifted gap instances can resolve later than the next nominal candidates (e.g. Lord Howe 30-min gap with MINUTELY;INTERVAL=20, or a midnight gap shifting into the next day), and emit() drops anything not after the last instant. How should the iterator restore chronological order?",
+      "rationale": null,
+      "resolved_at": "2026-12-07T07:57:04.930053Z",
+      "resolved_by": null,
+      "slot_key": "plan.architecture.shifted-instance-ordering",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01M97QDRH8N900XPE4YDV71STB",
+  "version": 1
+}

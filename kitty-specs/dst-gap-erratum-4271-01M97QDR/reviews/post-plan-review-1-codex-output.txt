@@ -1,0 +1,47 @@
+1. **Blocker — The pending buffer can accumulate across thousands of gaps.**  
+   **Evidence:** `plan.md:69–83` releases pending values only upon a nominal instance or termination, but asserts that storage covers one gap. Consider New York:
+   ```text
+   DTSTART;TZID=America/New_York:20270301T000000
+   RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU;BYHOUR=2;BYMINUTE=30;COUNT=1
+   ```
+   Every selected candidate falls in a gap under the zone’s recurring rules. Nothing reaches `emit`, so COUNT never advances and UNTIL never terminates generation. Pending values accumulate until MAXYEAR. Expanding BYMINUTE and BYSECOND to all values produces 3,600 pending values per year—potentially tens of millions. This is an accepted-input resource risk, although the gap-only selector is specialized.
+
+   **Recommended change:** Define a conservative chronological watermark from generation progress, independent of finding a matching nominal occurrence. Release pending values once future candidates cannot precede them, including when filters exclude every post-gap candidate. Require a bounded first `Next()` for the rule above and a dense variant.
+
+2. **Blocker — Deleting `civilCandidate`’s anchor shortcut changes fall-back behavior outside mission scope.**  
+   **Evidence:** `plan.md:99–111` treats the shortcut as exclusively a gap mechanism. It also preserves an authoritative programmatic DTSTART in the **second** occurrence of a repeated time (`civil_time.go:210–214`). For New York, supply `2023-11-05T06:30:00Z` converted into the New York location with `DAILY;COUNT=2`. Current output includes that explicit 01:30 EST. Without the shortcut, `resolve` chooses 01:30 EDT (`05:30Z`), and `emit` rejects it as before DTSTART. The rule loses its first occurrence and extends COUNT to another day.
+
+   This exact compatibility requirement already has coverage in `rrule_dst_test.go:265–275`, including construction and the public setter.
+
+   **Recommended change:** Retain the authoritative-anchor override, or narrow its removal to cases proven equivalent. Distinguish explicit supplied instants from generated ambiguous local times. Keep the existing later-fold tests unchanged.
+
+3. **Major — Cross-day duplicates must be removed before calculating BYSETPOS ranks.**  
+   **Evidence:** `plan.md:91–97` explicitly delegates cross-day collisions to the existing selected-result `timeContains` check. That occurs **after** `total` and signed ranks are calculated (`rrule.go:685–712`), so it cannot implement the owner’s decision.
+
+   Concrete case:
+   ```text
+   DTSTART;TZID=Pacific/Apia:20111229T090000
+   RRULE:FREQ=MONTHLY;BYMONTHDAY=30,31;BYHOUR=9,10;BYSETPOS=3;COUNT=1
+   ```
+   December 30’s shifted 09:00 and 10:00 coincide with December 31’s nominal values. The period has two distinct instants, so position 3 must yield nothing that December. D-3 counts four day-local ranks and selects December 31 09:00. Deduplicating a one-element selected list cannot repair this. Position `-3` similarly selects an instance from a period with only two distinct values.
+
+   **Recommended change:** Deduplicate and order the overlapping portions of adjacent day rank spaces **before** computing period cardinality and positions. Preserve arithmetic ranks elsewhere; full period expansion is unnecessary. Add positions `3`, `-3`, and mixed signed positions for YEARLY, MONTHLY and WEEKLY. Existing Apia cases at `rrule_dst_test.go:563–585` establish that this boundary is already supported.
+
+4. **Major — “Flush at COUNT termination” is incompatible with the existing `emit` contract.**  
+   **Evidence:** `plan.md:73–87` requires flushing remaining pending values when COUNT is reached, relying on existing `emit` checks. But `emit` decrements the remaining count to zero and marks the iterator finished; subsequent calls interpret zero as unbounded (`rrule.go:919–939`).
+
+   For parsed Lord Howe DTSTART `20271003T020000`, `MINUTELY;INTERVAL=20;COUNT=2`, pending contains 02:30 and 02:50. Offering nominal 02:40 emits 02:30, then 02:40 and exhausts COUNT. A finish helper that now flushes 02:50 through existing `emit` produces a third result.
+
+   **Recommended change:** Specify termination reasons separately. COUNT exhaustion discards later pending values; generation exhaustion drains them subject to limits. Make termination irreversible, finalize `r.len` after permitted draining, and specify repeated calls after exhaustion. Test COUNT ending during pending release and during nominal emission, plus UNTIL and interval-bound exits. `All`, query helpers and Set merging all depend on correct iterator exhaustion.
+
+5. **Major — The verification plan leaves the new machinery largely outside fuzzing and performance measurement.**  
+   **Evidence:** `plan.md:33–36,140–148` relies on existing fuzzing and benchmarks. `FuzzIterate` constructs only UTC rules near year 9999 (`rrule_fuzz_test.go:27–28,68`); it cannot exercise gap resolution or pending storage. `BenchmarkDSTAnnualBysetpos` also uses UTC (`rrule_dst_test.go:336`), so it cannot measure D-3’s new gap-day expansion. T-1–T-5 do not explicitly require dense SECONDLY traversal or gap-only sparse selectors.
+
+   **Recommended change:** Keep existing gates, and add bounded transition-focused coverage: SECONDLY across a full gap, an interval that does not divide the gap length, sparse selectors from finding 1, and positive/negative BYSETPOS across all coarse frequencies. Add a zoned dense annual BYSETPOS benchmark and measure pending storage. Check exact expected sequences and lengths; strict ascending order alone passes when valid occurrences are silently dropped.
+
+6. **Major — Golden comparison needs field-specific acceptance and a concrete v1.9.0 comparison procedure.**  
+   **Evidence:** `plan.md:150–165` permits classification of an entire differing row as a gap consequence. Each harness row includes `String`, errors, exhaustion and occurrences (`docs/repro/05-07-backlog/golden/main.go:57–62`). Consequently, a valid occurrence change could conceal an unauthorized `String()` change in the same row. Also, the inherited comparator pins historical baseline hashes and approved candidate hashes (`main.go:206–235`); the referenced README describes historical comparisons, not this new v1.9.0 baseline. Its first-16 sampling (`main.go:164–170`) misses transitions or exhaustion occurring later.
+
+   **Recommended change:** Specify the exact new baseline/comparator procedure. Require `String()` equality independently on every row, explicit error/exhaustion assertions, and occurrence-level explanations for allowed changes. Position fixtures so transitions and relevant COUNT exhaustion fall within the sampled prefix, or extend sampling for those fixtures. Add sensitivity checks proving that an unrelated occurrence change and a String-only change both fail.
+
+**Overall verdict:** Do not approve the plan as written. The resolver change is feasible, but D-2 lacks a safe release frontier and termination contract, D-3 violates period-wide deduplication before ranking, and D-4 removes an existing compatibility guarantee unrelated to gaps. Resolve those design issues before task decomposition, then strengthen verification around their concrete counterexamples. These findings come from read-only source analysis; no files were changed and no behavioral probes were run.

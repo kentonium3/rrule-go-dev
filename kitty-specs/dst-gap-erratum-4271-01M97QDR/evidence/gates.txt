@@ -1,0 +1,44 @@
+# WP01 gates. Commit a45c01f, clean tree except evidence. go1.25.14 linux/amd64 and go1.16.15 linux/amd64. Date 2026-12-07T09:17Z.
+
+$ go test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.606s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.004s
+exit=0
+
+$ go test -count=1 -race ./...
+ok  	github.com/kentonium3/rrule-go	148.577s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	1.013s
+exit=0
+
+$ go vet ./...
+exit=0
+
+$ gofmt -l .
+(empty above = pass)
+
+$ go test -run=^$ -fuzz=^FuzzIterate$ -fuzztime=60s .
+fuzz: elapsed: 54s, execs: 19164913 (347034/sec), new interesting: 12 (total: 382)
+fuzz: elapsed: 57s, execs: 20235969 (356966/sec), new interesting: 13 (total: 383)
+fuzz: elapsed: 1m0s, execs: 21317581 (360576/sec), new interesting: 13 (total: 383)
+fuzz: elapsed: 1m0s, execs: 21317581 (0/sec), new interesting: 13 (total: 383)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.163s
+exit=0
+
+$ go test -run=^$ -fuzz=^FuzzIterateZoned$ -fuzztime=60s .
+fuzz: elapsed: 54s, execs: 284068 (5405/sec), new interesting: 7 (total: 404)
+fuzz: elapsed: 57s, execs: 299947 (5294/sec), new interesting: 7 (total: 404)
+fuzz: elapsed: 1m0s, execs: 316433 (5491/sec), new interesting: 7 (total: 404)
+fuzz: elapsed: 1m0s, execs: 316433 (0/sec), new interesting: 7 (total: 404)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.253s
+exit=0
+
+$ go1.16.15 test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.422s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.003s
+exit=0
+
+$ go run ./tools/changelog check
+CHANGELOG.md: valid
+exit=0

@@ -1,0 +1,209 @@
+{
+  "baseline": "21cc96e",
+  "provenance": {
+    "purpose": "Erratum 4271 golden comparison: spring-forward gap fixtures for the zones the mission names, plus controls",
+    "expect_change": "true where the rule generates a gap clock that does not duplicate a nominal instant in its period"
+  },
+  "cases": [
+    {
+      "id": "gap-ny-daily-0230-until",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270301T023000\nRRULE:FREQ=DAILY;UNTIL=20270314T120000Z",
+      "expect_change": true,
+      "rationale": "Issue #14 example: 2027-03-14 02:30 resolves to 03:30 EDT; 13 results become 14, both exhausted"
+    },
+    {
+      "id": "gap-ny-daily-0230-count",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270310T023000\nRRULE:FREQ=DAILY;COUNT=10",
+      "expect_change": true,
+      "rationale": "gap instance counts; the series ends a day earlier"
+    },
+    {
+      "id": "gap-ny-weekly-su-0215",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270228T021500\nRRULE:FREQ=WEEKLY;BYDAY=SU;BYHOUR=2;BYMINUTE=15;COUNT=6",
+      "expect_change": true,
+      "rationale": "weekly gap instance"
+    },
+    {
+      "id": "gap-ny-monthly-2su-0230",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270110T023000\nRRULE:FREQ=MONTHLY;BYDAY=2SU;BYHOUR=2;BYMINUTE=30;COUNT=6",
+      "expect_change": true,
+      "rationale": "monthly second-Sunday gap instance"
+    },
+    {
+      "id": "gap-ny-yearly-bysetpos",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20260101T023000\nRRULE:FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=13,14,15;BYHOUR=2;BYMINUTE=30;BYSETPOS=2;COUNT=4",
+      "expect_change": true,
+      "rationale": "BYSETPOS ranks the gap instance (2026-03-08 and 2027-03-14 are not in BYMONTHDAY for 2026; 2027 position 2 is the gap day)"
+    },
+    {
+      "id": "gap-ny-hourly-0230-dup",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270314T003000\nRRULE:FREQ=HOURLY;BYMINUTE=30;COUNT=5",
+      "expect_change": false,
+      "rationale": "control: 02:30 resolves to 03:30 EDT, a duplicate of the nominal 03:30"
+    },
+    {
+      "id": "gap-ny-minutely-7",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270314T015500\nRRULE:FREQ=MINUTELY;INTERVAL=7;COUNT=16",
+      "expect_change": true,
+      "rationale": "sub-daily gap instances interleave with later nominal instants (ordering)"
+    },
+    {
+      "id": "gap-ny-fallback-daily-0130",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20271105T013000\nRRULE:FREQ=DAILY;COUNT=5",
+      "expect_change": false,
+      "rationale": "control: fall-back repeated time keeps its first occurrence"
+    },
+    {
+      "id": "gap-ny-daily-0300",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270312T030000\nRRULE:FREQ=DAILY;COUNT=5",
+      "expect_change": false,
+      "rationale": "control: 03:00 exists on the transition day"
+    },
+    {
+      "id": "gap-syd-daily-0230",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Australia/Sydney:20271001T023000\nRRULE:FREQ=DAILY;COUNT=5",
+      "expect_change": true,
+      "rationale": "southern-hemisphere gap"
+    },
+    {
+      "id": "gap-syd-monthly-3rd",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Australia/Sydney:20270803T020000\nRRULE:FREQ=MONTHLY;BYMONTHDAY=3;BYHOUR=2;BYMINUTE=0,30;COUNT=6",
+      "expect_change": true,
+      "rationale": "two gap clocks on one day"
+    },
+    {
+      "id": "gap-lh-daily-0215",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Australia/Lord_Howe:20271001T021500\nRRULE:FREQ=DAILY;COUNT=5",
+      "expect_change": true,
+      "rationale": "30-minute gap: 02:15 resolves to 02:45 +11"
+    },
+    {
+      "id": "gap-lh-hourly-15-45-dup",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Australia/Lord_Howe:20271003T001500\nRRULE:FREQ=HOURLY;BYMINUTE=15,45;COUNT=8",
+      "expect_change": false,
+      "rationale": "control: 02:15 resolves to 02:45, a duplicate of the nominal 02:45"
+    },
+    {
+      "id": "gap-lh-minutely-20",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Australia/Lord_Howe:20271003T012000\nRRULE:FREQ=MINUTELY;INTERVAL=20;COUNT=10",
+      "expect_change": true,
+      "rationale": "half-hour gap instants are distinct from later nominal clocks"
+    },
+    {
+      "id": "gap-scl-daily-0030",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/Santiago:20270901T003000\nRRULE:FREQ=DAILY;COUNT=8",
+      "expect_change": true,
+      "rationale": "midnight gap"
+    },
+    {
+      "id": "gap-scl-weekly-su-0000",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/Santiago:20270822T000000\nRRULE:FREQ=WEEKLY;BYDAY=SU;COUNT=4",
+      "expect_change": true,
+      "rationale": "midnight gap at the period's first clock"
+    },
+    {
+      "id": "gap-bei-daily-0000",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Asia/Beirut:20270325T000000\nRRULE:FREQ=DAILY;COUNT=6",
+      "expect_change": true,
+      "rationale": "midnight gap"
+    },
+    {
+      "id": "gap-bei-yearly-lastsu",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Asia/Beirut:20250330T003000\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU;COUNT=3",
+      "expect_change": true,
+      "rationale": "a gap instance every year"
+    },
+    {
+      "id": "gap-apia-daily-0900-dup",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Pacific/Apia:20111228T090000\nRRULE:FREQ=DAILY;COUNT=5",
+      "expect_change": false,
+      "rationale": "control: skipped day 2011-12-30 09:00 resolves to 12-31 09:00 +14, the same instant as the next nominal; it is counted once"
+    },
+    {
+      "id": "gap-apia-hourly-5",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Pacific/Apia:20111229T120000\nRRULE:FREQ=HOURLY;INTERVAL=5;COUNT=16",
+      "expect_change": true,
+      "rationale": "skipped day: shifted instants interleave with 12-31 nominal instants"
+    },
+    {
+      "id": "gap-apia-monthly-bysetpos-dup",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=Pacific/Apia:20111130T090000\nRRULE:FREQ=MONTHLY;BYMONTHDAY=30,31;BYHOUR=9;BYSETPOS=1;COUNT=3",
+      "expect_change": false,
+      "rationale": "control: 12-30 09:00 resolves to the same instant as 12-31 09:00; duplicates do not take a position"
+    },
+    {
+      "id": "gap-nuuk-daily-2330",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/Nuuk:20270325T233000\nRRULE:FREQ=DAILY;COUNT=5",
+      "expect_change": true,
+      "rationale": "late-evening gap: 23:30 resolves to 00:30 -01 the next day"
+    },
+    {
+      "id": "gap-nuuk-daily-bysetpos-last",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/Nuuk:20270325T223000\nRRULE:FREQ=DAILY;BYHOUR=22,23;BYMINUTE=30;BYSETPOS=-1;COUNT=4",
+      "expect_change": true,
+      "rationale": "BYSETPOS=-1 selects the gap instance on 2027-03-27"
+    },
+    {
+      "id": "gap-utc-daily-control",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART:20270313T023000Z\nRRULE:FREQ=DAILY;COUNT=5",
+      "expect_change": false,
+      "rationale": "control: UTC has no gaps"
+    },
+    {
+      "id": "gap-set-ny-daily-0230",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270310T023000\nRRULE:FREQ=DAILY;COUNT=8",
+      "set": true,
+      "expect_change": true,
+      "rationale": "RRuleSet sees the gap instance"
+    },
+    {
+      "id": "gap-set-ny-exdate-shifted",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270310T023000\nRRULE:FREQ=DAILY;COUNT=8\nEXDATE;TZID=America/New_York:20270314T033000",
+      "set": true,
+      "expect_change": true,
+      "rationale": "EXDATE of 03:30 EDT removes the gap instance, which still consumed COUNT"
+    },
+    {
+      "id": "gap-ny-exdate-not-generated",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270310T090000\nRRULE:FREQ=DAILY;COUNT=8\nEXDATE;TZID=America/New_York:20270314T033000",
+      "set": true,
+      "expect_change": false,
+      "rationale": "control (review cycle 2): EXDATE names a gap instant the rule never generates, so nothing changes and no COUNT credit exists"
+    },
+    {
+      "id": "gap-set-ny-exdate-unqualified",
+      "source": "docs/repro/08-dst-gap",
+      "rule": "DTSTART;TZID=America/New_York:20270310T023000\nRRULE:FREQ=DAILY;COUNT=8\nEXDATE:20270314T033000",
+      "set": true,
+      "expect_change": true,
+      "rationale": "review cycle 4: an EXDATE without a zone takes the shared DTSTART's location (New York), so it removes the 03:30 EDT gap instance, which still consumed COUNT"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "accept_commit": "7c7734ac56cc541f533a24f101d141725cf53805",
+  "acceptance_history": [
+    {
+      "accept_commit": "7c7734ac56cc541f533a24f101d141725cf53805",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-07T15:45:33.243071+00:00",
+      "accepted_by": "kgale",
+      "accepted_from_commit": "7a90dd473b7ec6f8f8483ebdfdfa1150d207cd06"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-07T15:45:33.243071+00:00",
+  "accepted_by": "kgale",
+  "accepted_from_commit": "7a90dd473b7ec6f8f8483ebdfdfa1150d207cd06",
+  "baseline_merge_commit": "21cc96e4482e1e9a6ededc2b931fe0bb158e5aca",
+  "contracts": "none",
+  "contracts_rationale": "Go library behaviour fix with no new external interface; the existing exported Go API is the contract and C-001 forbids changing it.",
+  "create_return_branch": "fix/dst-gap-erratum-4271",
+  "created_at": "2026-12-07T07:45:20.943944+00:00",
+  "flattened": false,
+  "friendly_name": "DST gap instances per RFC 5545 Erratum 4271",
+  "merged_at": "2026-12-07T15:45:55.092171+00:00",
+  "merged_commit": "35d642a3a547a010f53f9579e8942ee6ae42b4ce",
+  "mid8": "01M97QDR",
+  "mission_base_sha": "21cc96e4482e1e9a6ededc2b931fe0bb158e5aca",
+  "mission_id": "01M97QDRH8N900XPE4YDV71STB",
+  "mission_number": 6,
+  "mission_slug": "dst-gap-erratum-4271-01M97QDR",
+  "mission_type": "software-dev",
+  "pr_bound": true,
+  "purpose_context": "RFC 5545 Erratum 4271 (verified 2015) says a recurrence instance whose local time does not exist because clocks sprang forward is interpreted with the offset before the gap and still counts toward COUNT and BYSETPOS. rrule-go v1.9.0 drops such instances instead, so calendars built on it lose an occurrence on spring-forward days. This mission makes the library follow the corrected RFC for every frequency, keeps all other output identical to v1.9.0, and documents the behaviour change for consumers in v1.10.0.",
+  "purpose_tldr": "Recurring events that land in a spring-forward clock gap occur at the shifted time and count, as the corrected RFC says, instead of disappearing.",
+  "slug": "dst-gap-erratum-4271-01M97QDR",
+  "status_phase": "1",
+  "target_branch": "fix/dst-gap-erratum-4271",
+  "topology": "single_branch",
+  "topology_decision": {
+    "code_lane_count": 1,
+    "from": "single_branch",
+    "rule": "wp_count_le_2",
+    "target_protected": false,
+    "to": "single_branch",
+    "wp_count": 1
+  },
+  "topology_settled": true,
+  "topology_source": "default"
+}

@@ -1,0 +1,30 @@
+# Benchmarks: baseline 21cc96e (v1.9.0, with BenchmarkDSTAnnualBysetposZoned copied in) vs candidate a45c01f.
+Method: compiled test binaries run alternately (base, candidate) for 10 rounds of -test.count=1; medians
+(benchstat unavailable). Interleaving was needed because sequential blocks drifted by up to 30% on this
+machine. Limit (NFR-003): <=10% regression. go1.25.14. Date 2026-12-07.
+
+benchmark                           base ns/op  cand ns/op   delta  B/op base/cand  allocs base/cand
+BenchmarkDSTAnnualBysetpos             1050538     1050985   +0.0%  2226026/2169570  47/39
+BenchmarkIterator/simple_secondly        20506       20008   -2.4%  656/768  5/4
+BenchmarkIterator/simple_minutely        24320       22962   -5.6%  5480/5592  206/205
+BenchmarkIterator/simple_hourly          24884       23612   -5.1%  5480/5592  206/205
+BenchmarkIterator/simple_daily           24196       22815   -5.7%  632/744  4/3
+BenchmarkIterator/simple_weekly          28471       27749   -2.5%  808/920  5/4
+BenchmarkIterator/simple_monthly         39032       38899   -0.3%  1128/1240  4/3
+BenchmarkIterator/simple_yearly         159688      159850   +0.1%  6760/6872  4/3
+BenchmarkDSTAnnualBysetposZoned         990829     1068381   +7.8%  2226049/2308842  48/41
+
+worst regression +7.8% : PASS
+
+Second interleaved pass, BenchmarkDSTAnnualBysetposZoned only, 15 rounds:
+rounds 15 base median 1159331.0 cand median 1191677.0 delta +2.8%
+
+History of the zoned benchmark (recorded so the limit is not judged on one lucky run):
+- 63afb12/6a04d8a, sequential blocks: +15.1%, then +8.4% after reusing window buffers, then +11.3%.
+- 6a04d8a, interleaved: +26.3%. That was a real regression: profiling showed Time.Clock calls on the
+  7,200-entry gap window and GC pressure from growing buffers. (About 75% of each op is NewRRule
+  building the 86,400-entry timeset, the same in both trees.)
+- a45c01f fixes it: Unix-modulo nominalClock, buffers sized once, int32 windowRank. Allocations are
+  now 41 per op vs 48 in v1.9.0; B/op is +3.7% (the explicit gap window).
+- The +112 B/op on the simple benchmarks is the larger iterator struct (pending, window, later and
+  segment buffers), with one fewer allocation each.
