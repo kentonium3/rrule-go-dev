@@ -38,6 +38,20 @@ must stay accepted: `COUNT=01`, `INTERVAL=01`, `BYMONTH=01`, `BYDAY=1MO`, `BYDAY
 | 9 | numbered BYDAY, YEARLY with BYWEEKNO | `FREQ=YEARLY;BYWEEKNO=2;BYDAY=1MO` | `BYDAY=1MO uses a numbered weekday (1MO), which cannot be combined with BYWEEKNO; write the weekday without a number (MO)` |
 | 10 | BYSETPOS without another BY part | `FREQ=MONTHLY;BYSETPOS=1` | `BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from` |
 
+*Correction (2026-12-07, from the post-merge review):* the implementation refines two check-0
+messages above, and `forbiddenForms` in `str_conformance_test.go` pins the exact text, which is
+authoritative. Grammar messages state the digit count (`BYHOUR=+9 is not a valid BYHOUR value;
+write a number from 0 to 23 without a sign, using one or two digits`), and the BYDAY message names
+the item and the width (`BYDAY=0MO is not a valid weekday (0MO); a weekday number must be 1 to 53
+or -1 to -53, using one or two digits, or omitted`). Lists with several items name the offending one.
+
+*Correction (2026-12-07, from the post-merge review):* the implementation refines two check-0
+messages above, and `forbiddenForms` in `str_conformance_test.go` pins the exact text, which is
+authoritative. Grammar messages state the digit count (`BYHOUR=+9 is not a valid BYHOUR value;
+write a number from 0 to 23 without a sign, using one or two digits`), and the BYDAY message names
+the item and the width (`BYDAY=0MO is not a valid weekday (0MO); a weekday number must be 1 to 53
+or -1 to -53, using one or two digits, or omitted`). Lists with several items name the offending one.
+
 Substitutions (analysis F7): `<PART>=<value>` is the whole part exactly as written (for BYDAY,
 the whole list, e.g. `BYDAY=MO,1TU`); the parenthesised item is the first offending list item as
 written (e.g. `1TU`, `+01TU`); the weekday suggested is that item's two-letter weekday code. In

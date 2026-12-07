@@ -1,195 +1,195 @@
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1644952	       677.8 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1349014	       784.4 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1773304	       680.3 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1643589	       702.8 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1505863	       702.4 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1775344	       720.1 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1574739	       658.0 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1650566	       870.6 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1481544	       690.0 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1719030	       727.3 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1660681	       708.0 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1846107	       746.4 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1613198	       697.3 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1773924	       700.0 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1839478	       650.6 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1660562	       645.8 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1694107	       696.1 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1752030	       682.3 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1560820	       650.8 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1601139	       702.7 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1793862	       691.1 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1689850	       710.5 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1355934	       789.2 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1708567	       733.8 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1482680	       814.1 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1464488	       725.5 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1732500	       796.7 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1546942	       802.8 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1628018	       730.7 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1540713	       725.4 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1541702	       709.3 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1606767	       737.8 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1406511	       818.2 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1713974	       660.7 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1455153	       731.1 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1837797	       660.1 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1857913	       659.0 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1614252	       751.4 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1561584	       710.6 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1788913	       660.2 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1542547	       721.6 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1817167	       696.1 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
 base goos: linux
 base goarch: amd64
 base pkg: github.com/kentonium3/rrule-go
-base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+base cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 base BenchmarkParse/simple/default-32         	 1674234	       677.3 ns/op	    1816 B/op	      19 allocs/op
 base PASS
 cand goos: linux
 cand goarch: amd64
 cand pkg: github.com/kentonium3/rrule-go
-cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+cand cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
 cand BenchmarkParse/simple/default-32         	 1335121	       750.3 ns/op	    1688 B/op	      11 allocs/op
 cand BenchmarkParse/simple/lenient-32         	 1858281	       674.3 ns/op	    1688 B/op	      11 allocs/op
 cand PASS
