@@ -53,9 +53,9 @@ artifacts:
   slug: testing-philosophy-tactic
 built_in_only: false
 bundle_content_hash: 
-  sha256:73b3fe943accfd35567a9d3fc0864552b220f4dbc10a5489a030fdfb81aedc6f
+  sha256:c37e132c4c71c50325013b19c460296de8e77f9e16685beb6047e7f7990191c0
 created_at: '2026-10-25T06:17:04.142794+00:00'
-manifest_hash: 01206e5d7224fc2fce728c83f5e03949a8a3f4a626f65faca9144b43de412fa1
+manifest_hash: 09c52eb84c91781943c04ac0b72240d1968bf3f57b71610eab732d8b9bc89fdd
 mission_id:
 run_id: 44AA0EFBCC2040E592D62C9142
 schema_version: '3'

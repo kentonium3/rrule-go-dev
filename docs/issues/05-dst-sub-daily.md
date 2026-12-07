@@ -2,6 +2,10 @@
 
 GitHub issue: kentonium3/rrule-go#5 (public). From teambition/rrule-go#63. Priority P1.
 
+> **Superseded in part (Kent, 2026-12-07).** The nonexistent-local-time rule below quotes the
+> original §3.3.10. Verified RFC 5545 Erratum 4271 replaced it: such an instance is interpreted per
+> §3.3.5 and counted, not skipped. See `08-dst-gap-erratum.md`. The repeated-time rule stands.
+
 **Normative rule (Kent, 2026-10-25): adhere to RFC 5545 in all cases.** Where python-dateutil, a
 teambition PR or an earlier brief disagrees with the RFC, the RFC wins.
 
