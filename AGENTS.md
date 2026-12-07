@@ -63,7 +63,7 @@ doctrine artifacts (`spec-kitty charter validate .kittify/charter`), not `charte
 3. *(Optional, Kent decides)* **UNTIL does not stop a never-matching scan** (`docs/issues/03-until-scan.md`, issue #6). This is a performance limit, not a crash.
 4. **Adoption in Vikunja** (`docs/issues/04-vikunja-adoption.md`). Done 2026-10-25: Vikunja PR #3071 uses v1.8.3 through a `replace`.
 5. **Teambition backlog** (`docs/runbooks/teambition-backlog.md`). Done; released in v1.9.0. One mission covering public issues kentonium3/rrule-go#5 (sub-daily DST, P1) and #6 (floating UNTIL, P2), one WP each. Contributor#7 fix76c646d is inherited baseline, not assessed or extended. Kent approved private ROption parse metadata with external positional-literal break and targetv1.9.0; keyed callers/signatures remain. Briefs: `docs/issues/05-07`. Teambition PRs #66 and #68 are prior art with probed defects; reuse ideas, don't trust them.
-6. **DST gap per Erratum 4271** (`docs/issues/08-dst-gap-erratum.md`, public kentonium3/rrule-go#14). **Current** (Kent, 2026-12-07). An instance at a nonexistent local time is interpreted per RFC 5545 §3.3.5 and counted, reversing v1.9.0's skip. One WP; target v1.10.0; golden baseline v1.9.0.
+6. **DST gap per Erratum 4271** (`docs/issues/08-dst-gap-erratum.md`, public kentonium3/rrule-go#14). Done; released in v1.10.0 on 2026-12-07 (Kent chose this rule on 2026-12-07). An instance at a nonexistent local time is interpreted per RFC 5545 §3.3.5 and counted, reversing v1.9.0's skip. One WP; target v1.10.0; golden baseline v1.9.0.
 
 ## Working conventions
 
