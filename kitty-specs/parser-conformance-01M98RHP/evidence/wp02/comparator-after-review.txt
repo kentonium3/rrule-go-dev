@@ -1,0 +1,22 @@
+## Self-check: 05-07 driver and extended baseline driver on v1.10.0
+ok   corpus-dst: 811 rows byte-identical
+ok   corpus-forms: 158 rows byte-identical
+ok   corpus-gap: 28 rows byte-identical
+
+## Comparison (research R-8)
+corpus-dst          rows=811 accepted=706 expect_reject=66 rejected=39 (set-line causes=0) failures=0
+corpus-forms        rows=158 accepted=98 expect_reject=0 rejected=60 (set-line causes=26) failures=0
+corpus-gap          rows=28 accepted=28 expect_reject=0 rejected=0 (set-line causes=0) failures=0
+corpus-conformance  rows=162 accepted=61 expect_reject=71 rejected=30 (set-line causes=13) failures=0
+total rows=1159; expect_reject rows per catalogue check: 0:18 1:12 2:8 3:5 4:11 5:34 6:17 7:8 8:16 9:3 10:5
+
+## Sensitivity: each doctoring must be detected
+detected  lenient row changed (row corpus-dst/option-000)
+detected  expect_reject row accepted (row corpus-dst/option-005)
+detected  unexpected rejection (row corpus-dst/option-000)
+detected  String() changed (row corpus-dst/option-000)
+detected  wrapped cause changed identically in both candidate outputs (row corpus-forms/pair-date-floating-reverse0-set1)
+detected  nonconforming flag cleared (row corpus-dst/option-005)
+detected  exhaustion flag changed (row corpus-dst/option-000)
+
+self-check and comparison failures=0; undetected doctorings=0

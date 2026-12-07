@@ -1,0 +1,29 @@
+{
+  "rows": {
+    "#15": {
+      "evidence_ref": "WP01 c971466+20e9567: default parsing rejects every catalogue form (str_conformance_test.go TestDefaultParsingRejectsForbiddenForms, TestForbiddenFormsThroughEveryEntryPoint); lenient equals v1.10.0 (TestLenientParsingEqualsV110); review reviews/wp01-review-1.md. Release notes in WP03.",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "The parser accepts rules that RFC 5545 forbids",
+      "verdict": "fixed",
+      "wp": "WP01"
+    },
+    "#25": {
+      "evidence_ref": "WP01 c971466: set errors read 'invalid RRULE line \"<line>\": <cause>' wrapping the cause, both modes (TestSetRRuleLineErrorNamesLineAndWrapsCause, TestSetLineErrorsInLenientMode); review reviews/wp01-review-1.md.",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Rule-set parsing drops the cause of an invalid RRULE (\"NewRRule failed: <nil>\")",
+      "verdict": "fixed",
+      "wp": "WP01"
+    }
+  },
+  "schema_version": 1
+}

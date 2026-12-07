@@ -1,0 +1,4 @@
+## Self-check: 05-07 driver and extended baseline driver on v1.10.0
+ok   corpus-dst: 811 rows byte-identical
+ok   corpus-forms: 158 rows byte-identical
+ok   corpus-gap: 28 rows byte-identical

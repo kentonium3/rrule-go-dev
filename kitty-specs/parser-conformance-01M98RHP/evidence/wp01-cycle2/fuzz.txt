@@ -1,0 +1,5 @@
+fuzz: elapsed: 1m0s, execs: 24046176 (0/sec), new interesting: 24 (total: 480)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.161s
+PASS
+ok  	github.com/kentonium3/rrule-go	30.141s

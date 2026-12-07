@@ -1,0 +1,2 @@
+BenchmarkParse/simple/default          v1.10.0    677.8 ns (19 allocs)  candidate    730.7 ns (11 allocs)  +7.8%
+BenchmarkParse/simple/lenient          v1.10.0    677.8 ns (19 allocs)  candidate    696.1 ns (11 allocs)  +2.7%

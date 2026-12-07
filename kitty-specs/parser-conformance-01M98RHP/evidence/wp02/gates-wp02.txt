@@ -1,0 +1,20 @@
+$ go version
+go version go1.25.14 linux/amd64
+$ gofmt -l .
+exit=0
+$ go vet ./...
+exit=0
+$ go build ./...
+exit=0
+$ go test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.550s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.004s
+exit=0
+$ go test -race -count=1 .
+ok  	github.com/kentonium3/rrule-go	148.455s
+exit=0
+$ mise exec go@1.16.15 -- go test -count=1 ./...
+go version go1.16.15 linux/amd64
+ok  	github.com/kentonium3/rrule-go	0.426s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.004s
+exit=0

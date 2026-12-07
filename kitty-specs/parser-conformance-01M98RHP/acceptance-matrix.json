@@ -1,0 +1,109 @@
+{
+  "mission_slug": "parser-conformance-01M98RHP",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_conformance_test.go TestDefaultParsingRejectsForbiddenForms (catalogue rows for check 1, repeated part, incl. FREQ=DAILY;FREQ=WEEKLY and repeated inline DTSTART); golden corpus check-1 rows (evidence/wp02/comparator.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:27.907293+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_conformance_test.go TestDefaultParsingRejectsForbiddenForms (catalogue rows for check 4, COUNT with UNTIL); golden overrides corpus-dst option-259..263",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:29.999803+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_conformance_test.go TestDefaultParsingRejectsForbiddenForms (catalogue rows for check 3, INTERVAL=0 and signed INTERVAL)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:32.087635+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_conformance_test.go TestDefaultParsingRejectsForbiddenForms (catalogue rows for checks 5-10: BYWEEKNO not YEARLY, BYYEARDAY with DAILY/WEEKLY/MONTHLY, BYMONTHDAY with WEEKLY, numbered BYDAY outside MONTHLY/YEARLY and with YEARLY+BYWEEKNO, BYSETPOS alone); TestDefaultParsingAcceptsPermittedControls",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:34.185612+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_conformance_test.go forbiddenForms asserts the exact message for all 36 forms, each naming the part, the value as written and the reason; reviews/wp03-review-1.md confirms docs quote them",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:36.300316+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "parser_test.go TestForbiddenFormsThroughEveryEntryPoint (all ten parse entry points incl. set RRULE lines); TestParserConcurrentUse",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:38.386396+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_conformance_test.go TestLenientParsingEqualsV110 (67 rows recorded from the published v1.10.0 module); golden comparator lenient variant, 1159 rows, 0 differences (evidence/wp02/comparator.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:40.542984+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "parser_test.go TestSetRRuleLineErrorNamesLineAndWrapsCause, TestSetLineErrorsInLenientMode (invalid RRULE line %q: %w, both modes); golden set-line causes (26 corpus-forms, 13 corpus-conformance)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:42.691987+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Verify FR-009 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_conformance_test.go TestDefaultParsingRejectsForbiddenForms (catalogue rows for check 2: COUNT=0 rejected under default, per research R-2); TestLenientParsingEqualsV110 keeps v1.10.0 behaviour under lenient",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:44.791301+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "Verify FR-010 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "parser_test.go TestCheckOrder, TestOptionsParsingChecksRanges (INTERVAL=-1, BYMONTH=13, BYSECOND -1/61 keep v1.10.0 text); golden rows rejected by v1.10.0 unchanged (evidence/wp02/comparator.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-07T21:01:46.921241+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    }
+  ],
+  "negative_invariants": []
+}

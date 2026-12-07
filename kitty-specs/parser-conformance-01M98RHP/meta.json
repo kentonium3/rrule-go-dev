@@ -1,0 +1,50 @@
+{
+  "accept_commit": "c45e2d77fe36e7f9ef06a8dd5468d3f009bd8bd7",
+  "acceptance_history": [
+    {
+      "accept_commit": "c45e2d77fe36e7f9ef06a8dd5468d3f009bd8bd7",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-07T21:02:06.926423+00:00",
+      "accepted_by": "kgale",
+      "accepted_from_commit": "c79242b564ac9b5a59d0db7ffe22c936792bcf57"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-07T21:02:06.926423+00:00",
+  "accepted_by": "kgale",
+  "accepted_from_commit": "c79242b564ac9b5a59d0db7ffe22c936792bcf57",
+  "baseline_merge_commit": "39a9c98f26651204758f94ac0570358added79d4",
+  "coordination_branch": "kitty/mission-parser-conformance-01M98RHP",
+  "create_return_branch": "fix/parser-conformance",
+  "created_at": "2026-12-07T17:24:13.378069+00:00",
+  "flattened": false,
+  "friendly_name": "Parser conformance: reject RFC 5545-forbidden rule forms",
+  "merged_at": "2026-12-07T21:02:21.879202+00:00",
+  "merged_commit": "b2d7de89f8d9b3c5de5c58eae09e74fbb02a265e",
+  "mid8": "01M98RHP",
+  "mission_base_sha": "39a9c98f26651204758f94ac0570358added79d4",
+  "mission_branch": "kitty/mission-parser-conformance-01M98RHP",
+  "mission_id": "01M98RHPXQSZVQV1TVE46M4Z85",
+  "mission_number": 7,
+  "mission_slug": "parser-conformance-01M98RHP",
+  "mission_type": "software-dev",
+  "pr_bound": true,
+  "purpose_context": "The recurrence-rule parser accepts rule forms that RFC 5545 forbids, such as a repeated FREQ or COUNT together with UNTIL, and evaluates them in ways the author may not intend. This mission makes the default parse reject them with a clear reason, adds an explicit lenient option so applications with stored rules can load and migrate them, and makes rule-set parsing report why a rule is invalid (public issues #15 and #25, target v1.11.0).",
+  "purpose_tldr": "Stop the parser silently accepting rules RFC 5545 forbids, while letting applications still load rules they already stored.",
+  "slug": "parser-conformance-01M98RHP",
+  "status_phase": "1",
+  "target_branch": "fix/parser-conformance",
+  "topology": "lanes_with_coord",
+  "topology_decision": {
+    "code_lane_count": 3,
+    "from": "single_branch",
+    "rule": "lanes_with_coord",
+    "target_protected": false,
+    "to": "lanes_with_coord",
+    "wp_count": 3
+  },
+  "topology_settled": true,
+  "topology_source": "default",
+  "vcs": "git",
+  "vcs_locked_at": "2026-12-07T19:55:07.992197+00:00"
+}

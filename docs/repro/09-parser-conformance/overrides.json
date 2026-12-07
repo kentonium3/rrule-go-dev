@@ -1,0 +1,535 @@
+{
+  "description": "Overlay for inherited corpora (never edited). expect_reject rows are rule forms RFC 5545 section 3.3.10 forbids that v1.10.0 accepted; expected_line/expected_cause rows are set RRULE-line failures v1.10.0 already rejected, whose message gains the #25 form in both modes. Causes are written from the shared DTSTART (shared_dtstart) against the line's UNTIL or inline DTSTART.",
+  "corpora": {
+    "corpus-dst": {
+      "option-005": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=1",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-029": {
+        "expect_reject": true,
+        "expected_part": "BYSETPOS=1,-1,2",
+        "check": 10,
+        "rfc": "RFC 5545 section 3.3.10: the BYSETPOS rule part MUST only be used in conjunction with another BYxxx rule part"
+      },
+      "option-079": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=1,100,200,365",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-080": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=-365,-266,-166,-1",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-081": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=1,100,200,365",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-082": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=-365,-266,-166,-1",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-083": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=20",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-084": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-085": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=52",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-086": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=-1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-087": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=53",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-103": {
+        "expect_reject": true,
+        "expected_part": "BYMONTHDAY=1,3",
+        "check": 7,
+        "rfc": "RFC 5545 section 3.3.10: the BYMONTHDAY rule part MUST NOT be specified when the FREQ rule part is set to WEEKLY"
+      },
+      "option-104": {
+        "expect_reject": true,
+        "expected_part": "BYMONTHDAY=5,7",
+        "check": 7,
+        "rfc": "RFC 5545 section 3.3.10: the BYMONTHDAY rule part MUST NOT be specified when the FREQ rule part is set to WEEKLY"
+      },
+      "option-106": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-108": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-109": {
+        "expect_reject": true,
+        "expected_part": "BYMONTHDAY=1,3",
+        "check": 7,
+        "rfc": "RFC 5545 section 3.3.10: the BYMONTHDAY rule part MUST NOT be specified when the FREQ rule part is set to WEEKLY"
+      },
+      "option-110": {
+        "expect_reject": true,
+        "expected_part": "BYMONTHDAY=1,3",
+        "check": 7,
+        "rfc": "RFC 5545 section 3.3.10: the BYMONTHDAY rule part MUST NOT be specified when the FREQ rule part is set to WEEKLY"
+      },
+      "option-111": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=1,100,200,365",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-112": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=-365,-266,-166,-1",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-113": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=1,100,200,365",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-114": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=-365,-266,-166,-1",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-115": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=20",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-116": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-117": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=52",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-118": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=-1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-119": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=53",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-138": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-140": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-143": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=1,100,200,365",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-144": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=-365,-266,-166,-1",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-145": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=1,100,200,365",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-146": {
+        "expect_reject": true,
+        "expected_part": "BYYEARDAY=-365,-266,-166,-1",
+        "check": 6,
+        "rfc": "RFC 5545 section 3.3.10: the BYYEARDAY rule part MUST NOT be specified when the FREQ rule part is set to DAILY, WEEKLY, or MONTHLY"
+      },
+      "option-147": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=20",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-148": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-149": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=52",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-150": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=-1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-151": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=53",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-170": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-172": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-179": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=20",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-180": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-181": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=52",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-182": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=-1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-183": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=53",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-202": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-204": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-211": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=20",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-212": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-213": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=52",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-214": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=-1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-215": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=53",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-234": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-236": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=+1TU,-1TH",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      },
+      "option-243": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=20",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-244": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-245": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=52",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-246": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=-1",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-247": {
+        "expect_reject": true,
+        "expected_part": "BYWEEKNO=53",
+        "check": 5,
+        "rfc": "RFC 5545 section 3.3.10: the BYWEEKNO rule part MUST NOT be used when the FREQ rule part is set to anything other than YEARLY"
+      },
+      "option-259": {
+        "expect_reject": true,
+        "expected_part": "COUNT=3",
+        "check": 4,
+        "rfc": "RFC 5545 section 3.3.10: the UNTIL or COUNT rule parts are OPTIONAL, but they MUST NOT occur in the same 'recur'"
+      },
+      "option-260": {
+        "expect_reject": true,
+        "expected_part": "COUNT=3",
+        "check": 4,
+        "rfc": "RFC 5545 section 3.3.10: the UNTIL or COUNT rule parts are OPTIONAL, but they MUST NOT occur in the same 'recur'"
+      },
+      "option-261": {
+        "expect_reject": true,
+        "expected_part": "COUNT=3",
+        "check": 4,
+        "rfc": "RFC 5545 section 3.3.10: the UNTIL or COUNT rule parts are OPTIONAL, but they MUST NOT occur in the same 'recur'"
+      },
+      "option-262": {
+        "expect_reject": true,
+        "expected_part": "COUNT=3",
+        "check": 4,
+        "rfc": "RFC 5545 section 3.3.10: the UNTIL or COUNT rule parts are OPTIONAL, but they MUST NOT occur in the same 'recur'"
+      },
+      "option-263": {
+        "expect_reject": true,
+        "expected_part": "COUNT=3",
+        "check": 4,
+        "rfc": "RFC 5545 section 3.3.10: the UNTIL or COUNT rule parts are OPTIONAL, but they MUST NOT occur in the same 'recur'"
+      },
+      "literal-040": {
+        "expect_reject": true,
+        "expected_part": "COUNT=2",
+        "check": 4,
+        "rfc": "RFC 5545 section 3.3.10: the UNTIL or COUNT rule parts are OPTIONAL, but they MUST NOT occur in the same 'recur'"
+      },
+      "literal-041": {
+        "expect_reject": true,
+        "expected_part": "COUNT=2",
+        "check": 4,
+        "rfc": "RFC 5545 section 3.3.10: the UNTIL or COUNT rule parts are OPTIONAL, but they MUST NOT occur in the same 'recur'"
+      },
+      "literal-078": {
+        "expect_reject": true,
+        "expected_part": "BYDAY=53MO",
+        "check": 8,
+        "rfc": "RFC 5545 section 3.3.10: the BYDAY rule part MUST NOT be specified with a numeric value when the FREQ rule part is not set to MONTHLY or YEARLY"
+      }
+    },
+    "corpus-forms": {
+      "pair-date-floating-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228"
+      },
+      "pair-date-floating-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228"
+      },
+      "pair-date-utc-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000Z",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228"
+      },
+      "pair-date-utc-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000Z",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228"
+      },
+      "pair-floating-date-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "pair-floating-date-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "pair-floating-utc-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000Z",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "pair-floating-utc-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000Z",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "pair-utc-date-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000Z"
+      },
+      "pair-utc-date-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000Z"
+      },
+      "pair-utc-floating-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000Z"
+      },
+      "pair-utc-floating-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000Z"
+      },
+      "pair-tzid-date-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART;TZID=Australia/Sydney:20201228T090000"
+      },
+      "pair-tzid-date-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART;TZID=Australia/Sydney:20201228T090000"
+      },
+      "pair-tzid-floating-reverse0-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART;TZID=Australia/Sydney:20201228T090000"
+      },
+      "pair-tzid-floating-reverse1-set1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART;TZID=Australia/Sydney:20201228T090000"
+      },
+      "shared-overwritten-pos0": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000Z",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-overwritten-pos1": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000Z",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-overwritten-pos2": {
+        "expected_line": "RRULE:FREQ=DAILY;UNTIL=20201230T090000Z",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-inline-bypass-pos0": {
+        "expected_line": "RRULE:FREQ=DAILY;DTSTART=20201228T090000Z;UNTIL=20201230T090000Z",
+        "expected_cause": "DTSTART conflicts with shared DTSTART",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-inline-bypass-pos1": {
+        "expected_line": "RRULE:FREQ=DAILY;DTSTART=20201228T090000Z;UNTIL=20201230T090000Z",
+        "expected_cause": "DTSTART conflicts with shared DTSTART",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-inline-bypass-pos2": {
+        "expected_line": "RRULE:FREQ=DAILY;DTSTART=20201228T090000Z;UNTIL=20201230T090000Z",
+        "expected_cause": "DTSTART conflicts with shared DTSTART",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-inline-anchor-pos0": {
+        "expected_line": "RRULE:FREQ=DAILY;DTSTART=20201229T090000;UNTIL=20201230T090000",
+        "expected_cause": "DTSTART conflicts with shared DTSTART",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-inline-anchor-pos1": {
+        "expected_line": "RRULE:FREQ=DAILY;DTSTART=20201229T090000;UNTIL=20201230T090000",
+        "expected_cause": "DTSTART conflicts with shared DTSTART",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "shared-inline-anchor-pos2": {
+        "expected_line": "RRULE:FREQ=DAILY;DTSTART=20201229T090000;UNTIL=20201230T090000",
+        "expected_cause": "DTSTART conflicts with shared DTSTART",
+        "shared_dtstart": "DTSTART:20201228T090000"
+      },
+      "old-LA-invalid": {
+        "expected_line": "RRULE:FREQ=DAILY;INTERVAL=1;WKST=SU;UNTIL=20181117T235959",
+        "expected_cause": "UNTIL value type/time form must match DTSTART (UTC UNTIL required for UTC/TZID DTSTART)",
+        "shared_dtstart": "DTSTART;TZID=America/Los_Angeles:20181115T000000"
+      }
+    }
+  }
+}

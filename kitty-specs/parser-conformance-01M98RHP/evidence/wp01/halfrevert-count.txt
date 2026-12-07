@@ -1,0 +1,460 @@
+--- FAIL: TestParserConcurrentUse (0.00s)
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=0": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=00": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=-1": <nil>
+    parser_test.go:90: lenient=false "FREQ=DAILY;COUNT=+3": <nil>
+--- FAIL: TestForbiddenFormsThroughEveryEntryPoint (0.00s)
+    parser_test.go:165: Parser.RRuleSetFromLines("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=0\": COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROption("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRule("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROptionInLocation("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.ROption("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRule("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRuleSet("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=0\": COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSet("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=0\": COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSet("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=0\": COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSetInLoc("FREQ=DAILY;COUNT=0"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=0\": COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSetInLoc("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=00\": COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSetFromLines("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=00\": COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROption("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRuleSet("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=00\": COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSet("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=00\": COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROptionInLocation("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.ROption("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRule("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRule("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSet("FREQ=DAILY;COUNT=00"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=00\": COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.ROption("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROption("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRule("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRule("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRuleSet("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=-1\": COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSet("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=-1\": COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSet("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=-1\": COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSetInLoc("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=-1\": COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSetFromLines("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=-1\": COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROptionInLocation("FREQ=DAILY;COUNT=-1"):
+         got <nil>
+        want "COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.ROption("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRule("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROption("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROptionInLocation("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRule("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRuleSet("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=+3\": COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSet("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=+3\": COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSet("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=+3\": COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSetInLoc("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=+3\": COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSetFromLines("FREQ=DAILY;COUNT=+3"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=DAILY;COUNT=+3\": COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+--- FAIL: TestCheckOrder (0.00s)
+    parser_test.go:249: "FREQ=WEEKLY;COUNT=0;BYMONTHDAY=5":
+         got BYMONTHDAY=5 cannot be used with FREQ=WEEKLY; choose another frequency, or use BYDAY to pick weekdays (RFC 5545 section 3.3.10)
+        want "COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)"
+--- FAIL: TestMixedFaults (0.00s)
+    parser_test.go:259: default set: strToDates failed: strToTime failed: parsing time "not-a-date" as "20060102T150405Z": cannot parse "not-a-date" as "2006", want ErrNonConformingRule
+    parser_test.go:266: default set of two RRULEs: invalid RRULE line "RRULE:FREQ=DAILY;BYMONTH=13": bymonth must be between 1 and 12, want ErrNonConformingRule
+    parser_test.go:274: default ROption: <nil>
+    parser_test.go:280: default RRule: bysecond must be between 0 and 59
+    parser_test.go:286: default set: invalid RRULE line "RRULE:FREQ=MINUTELY;BYSECOND=60;COUNT=0": bysecond must be between 0 and 59
+--- FAIL: TestDefaultParsingRejectsForbiddenForms (0.00s)
+    str_conformance_test.go:168: check 2 "FREQ=DAILY;COUNT=0": parsed, want "COUNT=0 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)"
+    str_conformance_test.go:168: check 2 "FREQ=DAILY;COUNT=00": parsed, want "COUNT=00 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)"
+    str_conformance_test.go:168: check 2 "FREQ=DAILY;COUNT=-1": parsed, want "COUNT=-1 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)"
+    str_conformance_test.go:168: check 2 "FREQ=DAILY;COUNT=+3": parsed, want "COUNT=+3 is not allowed; COUNT must be a whole number of 1 or more, because DTSTART counts as the first occurrence (RFC 5545 section 3.3.10)"
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.525s
+FAIL

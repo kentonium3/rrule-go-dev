@@ -1,0 +1,13 @@
+# WP01 cycle 2 gates. Tree: c2 working changes on e4f1964. go1.25.14 linux/amd64, go1.16.15 via mise. 2026-12-07T20:46Z
+$ gofmt -l .
+$ go vet ./...
+ok
+$ go test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.524s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.003s
+$ go test -race -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	148.483s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	1.013s
+$ mise exec go@1.16.15 -- go test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.486s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.004s

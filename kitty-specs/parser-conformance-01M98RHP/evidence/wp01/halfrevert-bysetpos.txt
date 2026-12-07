@@ -1,0 +1,117 @@
+--- FAIL: TestParserConcurrentUse (0.00s)
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+    parser_test.go:90: lenient=false "FREQ=MONTHLY;BYSETPOS=1": <nil>
+--- FAIL: TestForbiddenFormsThroughEveryEntryPoint (0.00s)
+    parser_test.go:165: StrToROption("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSet("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=MONTHLY;BYSETPOS=1\": BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSetInLoc("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=MONTHLY;BYSETPOS=1\": BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToROptionInLocation("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.ROption("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRule("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRule("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrToRRuleSet("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=MONTHLY;BYSETPOS=1\": BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: StrSliceToRRuleSet("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=MONTHLY;BYSETPOS=1\": BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+    parser_test.go:165: Parser.RRuleSetFromLines("FREQ=MONTHLY;BYSETPOS=1"):
+         got <nil>
+        want "invalid RRULE line \"RRULE:FREQ=MONTHLY;BYSETPOS=1\": BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)" wrapping ErrNonConformingRule
+--- FAIL: TestDefaultParsingRejectsForbiddenForms (0.00s)
+    str_conformance_test.go:168: check 10 "FREQ=MONTHLY;BYSETPOS=1": parsed, want "BYSETPOS=1 needs another BY rule part, such as BYDAY or BYMONTHDAY, to choose from (RFC 5545 section 3.3.10)"
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.544s
+FAIL
