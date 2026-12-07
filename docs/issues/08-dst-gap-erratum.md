@@ -65,3 +65,9 @@ picks the first occurrence, and Erratum 4271 does not touch that.
   (Erratum 4271).
 - Vikunja consumes this library. Its maintainers are told of the behaviour change before release;
   that is coordination, not a gate on this mission.
+
+## After the mission
+
+The mission ends with a PR to `main` in this repository. Porting to the public library repo
+`kentonium3/rrule-go` follows `docs/runbooks/changelog-flow.md` (an explicit file allowlist, not a
+wholesale merge), needs Kent's sign-off on the exact copy, and is not part of the mission.
