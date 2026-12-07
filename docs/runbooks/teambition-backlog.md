@@ -61,7 +61,8 @@ So:
 2. Leave `interview/answers.yaml` alone. It records the original interview. If its stale "master"
    answer causes trouble later, report that rather than rewriting the record.
 3. Run `spec-kitty charter generate`, which refreshes the derived sections and must leave the
-   authored ones byte-for-byte, then `spec-kitty charter validate`, `spec-kitty charter bundle
+   authored ones byte-for-byte, then `spec-kitty charter validate .kittify/charter` (it takes a path and checks the generated
+   doctrine artifacts, not `charter.yaml`), `spec-kitty charter bundle
    validate` and `spec-kitty charter status`. Also confirm that runtime rule loading picks up the
    new directive text (AGENTS.md: generation alone does not prove valid policy).
 4. PR to `main`, merge it, then specify the mission.

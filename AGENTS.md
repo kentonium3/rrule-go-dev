@@ -28,7 +28,7 @@ Read this file, then `docs/CONTEXT.md`, then the issue you are working on in `do
 
 ## Setup: kittify, then run missions
 
-The machine's spec-kitty is `spec-kitty/spec-kitty@1a0c8b467` (uv tool install from git). Identify the build by SHA, not by version string. Prefix spec-kitty commands with `SPEC_KITTY_NO_UPGRADE_CHECK=1`.
+The machine's spec-kitty is `spec-kitty/spec-kitty@538f41cfc` (Python CLI, `main` line, uv tool install pinned to that commit; checked 2026-12-07 from `uv-receipt.toml`). Earlier missions ran on `1a0c8b467`. Identify the build by SHA, not by version string. Prefix spec-kitty commands with `SPEC_KITTY_NO_UPGRADE_CHECK=1`.
 
 ```bash
 cd ~/repos/rrule-go
@@ -42,7 +42,7 @@ Commit the kittified scaffolding on `kittify`, merge it to `main` when Kent agre
 
 ### Installed-build configuration notes
 
-For build `1a0c8b467`, `.kittify/charter/activation.yaml` owns activation lists;
+Measured on build `1a0c8b467`; rechecked on `538f41cfc` on 2026-12-07 where noted. `.kittify/charter/activation.yaml` owns activation lists;
 putting them in `charter.yaml` does not configure the active ledger. Explicitly
 set `languages: [go]` in `.kittify/config.yaml`; the interview language recognizer
 does not infer Go from prose. Project rules use `directives: {directives: [...]}`
@@ -50,6 +50,10 @@ in the schema-version `2.0.0` charter. Validate the charter model and runtime ru
 loading as well as CLI generation: generation alone does not prove valid policy.
 The acceptance-test-first tactic references Python/TypeScript mutation toolguides;
 these are correctly scope-filtered for Go and do not require adding those tools.
+On `538f41cfc` (2026-12-07): `charter generate` still leaves the authored sections
+byte-identical and stages `charter.md`/`charter.yaml` itself; `charter context` merges the
+`RRULE-*` directives and reports `stack=go`. `charter validate` takes a path and checks
+doctrine artifacts (`spec-kitty charter validate .kittify/charter`), not `charter.yaml`.
 
 
 ### Suggested missions, in order
