@@ -3,19 +3,21 @@
 RFC 5545 is normative in all cases. Preserve exported API signatures; change
 behavior only as required by the RFC within issue acceptance scope, or to prevent
 accepted input panics or hangs. Prove other occurrences and String() output
-byte-identical to the released v1.9.0 with the golden comparison (Kent, 2026-12-07;
-before v1.9.0 the baseline was v1.8.3 plus contributor fix 76c646d). Prefer small root-cause
+byte-identical to the latest public release, v1.10.0, with the golden comparison
+(baseline updated 2026-12-07 after its release; earlier missions used v1.9.0, and before that
+v1.8.3 plus contributor fix 76c646d). Prefer small root-cause
 fixes, no new dependencies, and state findings' conditions and likelihood.
 Go 1.16 remains the minimum. An exported addition requires plan justification
 and a minor release. Record RFC corrections and changes in spec and release notes.
 
-The current mission covers public kentonium3/rrule-go issue #14 (Kent,
-2026-12-07): follow verified RFC 5545 Erratum 4271. An instance at a nonexistent
-local time is interpreted per section 3.3.5 (the offset before the gap) and is
-counted, for every frequency; only invalid dates are ignored. This reverses the
-skip behavior released in v1.9.0. One mission, one work package, target v1.10.0;
-the release notes state the behavior change plainly. Brief:
-docs/issues/08-dst-gap-erratum.md. Arc: specify, plan, independent post-plan
+The current mission covers public kentonium3/rrule-go issues #15 and #25 (Kent,
+2026-12-07): reject, by default, rule forms RFC 5545 section 3.3.10 forbids, with
+an error naming the rule part, plus an explicit lenient opt-out for loading and
+migrating stored rules; set parsing reports and wraps the cause of an invalid
+RRULE. The opt-out is an authorized exported addition; target v1.11.0. Under the
+lenient option every accepted form matches v1.10.0 exactly. The release notes
+list every newly rejected form. Released in v1.10.0: the Erratum 4271 gap rule
+(#14). Brief: docs/issues/09-parser-conformance.md. Arc: specify, plan, independent post-plan
 review, tasks, analyze, implement/review, accept, consolidate and integrated
 final review. Vikunja adoption is separate.
 Released in v1.9.0 (approved by Kent 2026-10-25): private ROption parse
@@ -23,7 +25,7 @@ metadata; signatures and keyed callers remain, but external positional ROption
 literals break and migrate to keyed literals.
 
 Regression tests must fail before fixes. Validate with tests, race tests, vet,
-gofmt, 60 seconds of FuzzIterate and the v1.9.0 golden comparison. Each work
+gofmt, 60 seconds of FuzzIterate and the v1.10.0 golden comparison. Each work
 package requires different implementer and reviewer models; record both and
 the date. Same-model checks are degraded.
 
