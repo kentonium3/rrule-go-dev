@@ -1,0 +1,19 @@
+# WP01 review cycle 5: Codex final answer
+
+Reviewer: Codex CLI, model gpt-6.1-sol, read-only sandbox, 2026-12-07. Commit under review: d11d25605.
+Only the final answer is kept; the tool log includes contents of local, private configuration files.
+
+VERDICT: APPROVE
+
+No remaining blocking or should-fix findings.
+
+Checks performed and found clean:
+
+- Traced `goldenExpected` against `str.go`: unqualified EXDATE now inherits the shared DTSTART’s location; explicit TZID and UTC values retain their interpretation.
+- Checked `gapExdates` and its caller for the corpus fixtures: the new unqualified exclusion is interpreted in New York.
+- Independently calculated the new fixture’s result in memory: `EXDATE:20270314T033000` removes `07:30Z`, leaving seven occurrences after COUNT=8. The sensitivity check restores that excluded instant and explicitly requires the oracle itself to reject it.
+- Reviewed the complete non-mission diff, iterator ordering and termination, BYSETPOS deduplication, oracle construction, regression tests and mission evidence. No additional correctness defect found.
+- Confirmed library code is unchanged since `a45c01f`; the documented bare-rule prefix matches driver behavior.
+- Verified 997 unique fixture IDs, clean formatting and non-mission whitespace checks, the requested HEAD SHA, and a clean working tree.
+
+Fresh Go tests and the golden driver were not run because they create files. Recorded test, race, fuzz, compatibility, benchmark and golden evidence was inspected. The previously disclosed publication-path disposition remains outstanding.

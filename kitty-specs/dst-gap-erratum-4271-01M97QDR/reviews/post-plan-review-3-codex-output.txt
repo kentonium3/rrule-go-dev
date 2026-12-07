@@ -1,0 +1,24 @@
+Reviewed commit `60458bc`. All seven previous findings are resolved at design level.
+
+1. **Resolved — frontier definition and proof.** [Plan lines 76–108](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:76) define the “period it will actually produce next,” including INTERVAL, filter jumps, normalization, WKST and sub-daily truncation. The replacement proof uses the profile window; T-10 covers the identified edge cases.
+
+2. **Resolved — anchor preservation and changed Apia expectations.** [D-4](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:158) explicitly keeps the authoritative-anchor shortcut and removes the blanket unchanged-test promise. The [audit table](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:244) specifies both December 30 gap candidates for `FilteredResolvedDayRetainsAnchor`.
+
+3. **Resolved — ordinary cross-midnight gaps.** [D-3](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:139) merges every selected same-period day whose resolved range overlaps, “whatever the jump length,” explicitly including Nuuk. T-11 covers positive and negative positions. The data model agrees.
+
+4. **Resolved — termination and contradictory diagram.** The [termination contract](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:110) distinguishes discard on COUNT/UNTIL from drain on generation exhaustion. The diagram now expresses the same distinction.
+
+5. **Resolved — oracle ordering across periods.** The [oracle procedure](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:217) resolves and ranks complete periods, collects beyond the needed horizon, globally sorts and deduplicates, then applies DTSTART/UNTIL/COUNT. It explicitly prohibits stopping after COUNT candidates.
+
+6. **Resolved — golden sampling through exhaustion.** [Sampling instructions](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:266) require sampling both trees through exhaustion where relevant and explain the 15-versus-16-result artifact.
+
+7. **Resolved — existing expectation audit.** The [audit](kitty-specs/dst-gap-erratum-4271-01M97QDR/plan.md:235) lists the affected Sydney, frequency, public-query and zone-matrix tests. Each replacement expectation must be derived independently and confirmed by the oracle.
+
+**No new blocker or major issue found.** Two minor wording cleanups:
+
+- Lines 95–103 describe sampling imprecisely: `newCivilDay` samples endpoints at midnight −24h and +48h. Also qualify “jumps shorter than a day” to accommodate the explicitly supported Apia whole-day skip.
+- Line 223 promises oracle comparison for T-1 through T-9; extend that statement to T-10 and T-11.
+
+This confirms the design only; no implementation was executed and no files were changed.
+
+APPROVE

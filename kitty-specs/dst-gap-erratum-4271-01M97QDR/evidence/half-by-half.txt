@@ -1,0 +1,50 @@
+# Half-by-half proof (plan Test plan, non-vacuity). Base commit 63afb12; go1.25.14.
+
+## D-2 ordering disabled (shifted instants emitted directly); D-1 kept. Expect TestDSTErratumOrder (T-3) red.
+$ go test -count=1 -run '^TestDSTErratum(GapIncluded|Order)$' .
+--- FAIL: TestDSTErratumOrder (0.04s)
+    --- FAIL: TestDSTErratumOrder/LordHoweMinutely20 (0.00s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=America/New_York:20270313T230000_RRULE:FREQ=MINUTELY;INTERVAL=7;COUNT=600 (0.02s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=Australia/Sydney:20221001T230000_RRULE:FREQ=MINUTELY;INTERVAL=11;BYSECOND=0,30;COUNT=600 (0.01s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=Australia/Lord_Howe:20271002T230000_RRULE:FREQ=MINUTELY;INTERVAL=13;COUNT=600 (0.01s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=America/Santiago:20270904T200000_RRULE:FREQ=MINUTELY;INTERVAL=17;COUNT=600 (0.01s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=Pacific/Apia:20111228T000000_RRULE:FREQ=HOURLY;INTERVAL=5;COUNT=100 (0.00s)
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.043s
+FAIL
+
+## D-1 disabled (shifted gap instants dropped, as v1.9.0); D-2 kept. Expect TestDSTErratumGapIncluded (T-1) red.
+$ go test -count=1 -run '^TestDSTErratum(GapIncluded|Order)$' .
+--- FAIL: TestDSTErratumGapIncluded (0.00s)
+    --- FAIL: TestDSTErratumGapIncluded/NYDaily (0.00s)
+    --- FAIL: TestDSTErratumGapIncluded/NYWeekly (0.00s)
+    --- FAIL: TestDSTErratumGapIncluded/NYMonthly (0.00s)
+    --- FAIL: TestDSTErratumGapIncluded/NYYearly (0.00s)
+    --- FAIL: TestDSTErratumGapIncluded/SydneyDaily (0.00s)
+--- FAIL: TestDSTErratumOrder (0.04s)
+    --- FAIL: TestDSTErratumOrder/LordHoweMinutely20 (0.00s)
+    --- FAIL: TestDSTErratumOrder/SantiagoDaily (0.00s)
+    --- FAIL: TestDSTErratumOrder/BeirutDaily (0.00s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=America/New_York:20270313T230000_RRULE:FREQ=MINUTELY;INTERVAL=7;COUNT=600 (0.01s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=Australia/Sydney:20221001T230000_RRULE:FREQ=MINUTELY;INTERVAL=11;BYSECOND=0,30;COUNT=600 (0.01s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=Australia/Lord_Howe:20271002T230000_RRULE:FREQ=MINUTELY;INTERVAL=13;COUNT=600 (0.01s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=America/Santiago:20270904T200000_RRULE:FREQ=MINUTELY;INTERVAL=17;COUNT=600 (0.01s)
+    --- FAIL: TestDSTErratumOrder/Long/DTSTART;TZID=Pacific/Apia:20111228T000000_RRULE:FREQ=HOURLY;INTERVAL=5;COUNT=100 (0.00s)
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.041s
+FAIL
+
+## D-2 release frontier (T005), observed during implementation
+With D-1 and the D-2 buffer and termination contract in place but no frontier (working tree
+between T004 and T005), TestDSTErratumPendingBound failed:
+  YEARLY;BYMONTH=3;BYDAY=2SU;BYHOUR=2;BYMINUTE=30;COUNT=3            peak pending 7973, bound 1
+  YEARLY;INTERVAL=2;... same selector;COUNT=3                        peak pending 3987, bound 1
+  YEARLY;... BYMINUTE=0..59;BYSECOND=0..59;COUNT=3700               peak pending 28702800, bound 3600 (20.4 s)
+Output was correct only because exhaustion at MAXYEAR drained the buffer (post-plan review 1,
+finding 1). After T005 every bound holds and the run takes milliseconds.
+
+## D-3 period-wide deduplication (T006), observed during implementation
+With D-1 only (working tree after T003), TestDSTErratumBysetposAcrossDays and
+TestDSTErratumCrossMidnightSegment turned red. They pass on v1.9.0 because every shifted instant
+there duplicates a nominal one, and they failed when gap instants were ranked per day before
+deduplication (post-plan review 1, finding 3). After T006 they pass.

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "mission_slug": "dst-gap-erratum-4271-01M97QDR",
+  "mission_id": "01M97QDRH8N900XPE4YDV71STB",
+  "mission_branch": "kitty/mission-dst-gap-erratum-4271-01M97QDR",
+  "target_branch": "fix/dst-gap-erratum-4271",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "civil_time.go",
+        "docs/design.md",
+        "docs/repro/08-dst-gap/**",
+        "docs/timezones.md",
+        "rrule.go",
+        "rrule_dst_oracle_test.go",
+        "rrule_dst_test.go",
+        "rrule_fuzz_test.go"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-07T08:15:40.567644+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "901f3a60543119a6a785a6e5ca8907bf3639a7d3"
+}

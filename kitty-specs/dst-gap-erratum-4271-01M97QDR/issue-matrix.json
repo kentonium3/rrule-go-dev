@@ -1,0 +1,17 @@
+{
+  "rows": {
+    "#14": {
+      "evidence_ref": "kitty-specs/dst-gap-erratum-4271-01M97QDR/reviews/WP01-review.md; evidence/golden.md; evidence/gates.txt",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Occurrences at a nonexistent local time are moved and counted, for every frequency",
+      "verdict": "fixed",
+      "wp": "WP01"
+    }
+  },
+  "schema_version": 1
+}

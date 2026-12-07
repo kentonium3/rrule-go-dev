@@ -1,0 +1,126 @@
+1. **Prior blocker 1 — Partially resolved: the frontier addresses accumulation, but its definition and proof need tightening.**
+
+   **Evidence:** `plan.md:76–87`; advancement in `rrule.go:738–875`; period construction in `rrule.go:528–558`.
+
+   The proposed bound is sound for the existing supported civil-day model **if “next period’s earliest nominal start” means the actual next generation period’s unfiltered boundary**:
+
+   - HOURLY: truncate to the hour; MINUTELY: truncate to the minute; SECONDLY: use the second. Retained DTSTART minute/second fields are not necessarily lower bounds because BYMINUTE/BYSECOND can expand earlier values (`rrule.go:562–580`).
+   - Apply INTERVAL, clock-filter jumps, date carry and year normalization before identifying that next period.
+   - WEEKLY: use the actual next WKST-aligned start. The advance is `INTERVAL*7 − offset`, not simply seven days from the current cursor (`rrule.go:758–768`).
+   - MONTHLY/YEARLY: use day 1/January 1, regardless of how late the first selected day occurs.
+
+   A larger INTERVAL does not invalidate the bound when calculated for that actual next period. Using a nearer, skipped period can remain conservative, but does not establish the claimed timely-release/storage bound.
+
+   **Negative offsets are handled correctly by subtraction:** New York’s maximum offset of −04:00 makes `L = S + 04:00`, which is the correct direction. Apia’s −10:00→+14:00 jump also does not defeat the formula: the maximum is +14:00, producing a conservative boundary.
+
+   However, the stated proof—“offset exceeds the bound only on a day at least 24 hours later” and transitions are shorter than a day—is inadequate. Sub-daily starts can be late in a day, and Apia’s jump is exactly one day. Under the existing profile assumptions, the argument should instead use the sampled UTC window in `civil_time.go:99–113`, the offsets within that window, and the fact that subsequent transitions cannot create earlier physical instants.
+
+   **Recommended change:** Specify the exact normalized next-period computation and replace the proof. Add frontier tests with INTERVAL>1, nondefault WKST, and expanded minute/second lists. With those definitions, I found no standard-zone counterexample or rule that accumulates pending across arbitrarily many annual gaps.
+
+2. **Prior blocker 2 — The anchor preservation is resolved; the accompanying “tests unchanged” requirement is not. Major.**
+
+   **Evidence:** `plan.md:134–143`; `civil_time.go:210–214`; `rrule_dst_test.go:265–275,563–603`.
+
+   Keeping `civilCandidate`’s authoritative-anchor shortcut preserves `TestDSTAuthoritativeLaterFold`, including its setter checks. Deleting only the gap-specific ranking machinery is appropriate once general deduplication works.
+
+   For the three specifically named tests:
+
+   - **`TestDSTGapAnchorCrossDayRanks`: unchanged expectations are correct.** December 30’s newly included 09:00/10:00 resolve onto December 31’s selected 09:00/10:00. Deduplication leaves the same two distinct instants before ranking.
+   - **`TestDSTGapAnchorPeriodControls/LaterDailyPeriodKeepsNormalRanks`: unchanged expectations are correct.** The new December 30 10:00 duplicates the next daily period’s selected December 31 10:00.
+   - **`TestDSTGapAnchorPeriodControls/FilteredResolvedDayRetainsAnchor`: expectations must change.** BYMONTHDAY=30 excludes December 31. Both December 30 gap candidates now exist; there is no selected nominal December 31 candidate that removes the second one.
+
+   The last case’s correct COUNT=3 output becomes:
+
+   ```text
+   2011-12-30T19:00:00Z
+   2011-12-30T20:00:00Z
+   2012-01-29T19:00:00Z
+   ```
+
+   **Recommended change:** Remove the blanket unmodified-test requirement and explicitly authorize this semantic update. Keeping its old output would silently discard an RFC-required gap instance.
+
+3. **Prior major 3 — Partially resolved: D-3 still misses ordinary cross-midnight gaps. Major.**
+
+   **Evidence:** `plan.md:118–124`; `data-model.md:52–55`.
+
+   “Gap day plus next day only for whole-day skips” is insufficient. A one-hour gap at the end of a day also overlaps the next civil day.
+
+   Concrete case, verified against the installed timezone data:
+
+   ```text
+   Zone: America/Nuuk
+   2024-03-30 23:30, pre-gap offset −02:00 → 2024-03-31T01:30Z
+   2024-03-31 00:30, nominal offset −01:00 → 2024-03-31T01:30Z
+   ```
+
+   Consider:
+
+   ```text
+   DTSTART;TZID=America/Nuuk:20240301T000000
+   RRULE:FREQ=MONTHLY;BYMONTHDAY=30,31;BYHOUR=0,23;BYMINUTE=30;BYSETPOS=3
+   ```
+
+   March contains four nominal candidates but only three distinct instants. The correct third instant is March 31 23:30, or `2024-04-01T00:30Z`. Separate day segments count the collision twice and select `2024-03-31T01:30Z` instead. Position −3 is likewise wrong.
+
+   This applies equally to WEEKLY periods containing Saturday/Sunday and YEARLY periods selecting these dates.
+
+   **Recommended change:** Follow D-3’s first, broader sentence literally: merge every selected, same-period day whose resolved candidates overlap the shifted range. Determine overlap from resolved instant ranges, regardless of jump length. Do not introduce candidates from filtered-out days or adjacent periods. Add Nuuk positive/negative BYSETPOS fixtures.
+
+4. **Prior major 4 — Resolved at design level.**
+
+   **Evidence:** `plan.md:89–101`; existing `emit` contract at `rrule.go:919–940`.
+
+   Separating COUNT/UNTIL termination from generation exhaustion fixes the earlier extra-emission defect. Discarding pending on COUNT exhaustion, draining only on generation exhaustion, and making finishing irreversible are adequate requirements.
+
+   **Recommended change:** Keep this contract and ensure every return in the clock-attempt, interval-bound and MAXYEAR paths uses it. Also update the diagram at `plan.md:163`: its unconditional “finish → release all pending” arrow contradicts the revised contract.
+
+5. **Prior major 5 — Partially resolved: coverage is substantially better, but the oracle’s ordering remains underspecified. Major.**
+
+   **Evidence:** `plan.md:179–193`, particularly `185–187`.
+
+   Zoned fuzzing, dense SECONDLY coverage, sparse selectors, pending-size checks and the zoned benchmark directly address the earlier deficiencies.
+
+   The new oracle says it materializes and sorts **per period**, applies BYSETPOS, then COUNT/UNTIL. That does not establish chronological ordering across periods—the central defect D-2 must fix.
+
+   For Lord Howe:
+
+   ```text
+   DTSTART;TZID=Australia/Lord_Howe:20271003T020000
+   RRULE:FREQ=MINUTELY;INTERVAL=20;COUNT=2
+   ```
+
+   Successive singleton periods resolve to 02:30, 02:50, 02:40. Sorting each period separately and then applying COUNT returns 02:30, 02:50. The correct first two are 02:30, 02:40.
+
+   **Recommended change:** Explicitly define the independent oracle as:
+
+   1. Resolve, deduplicate and rank complete frequency periods.
+   2. Collect their selected instants across a sufficiently bounded generation horizon.
+   3. Globally sort and deduplicate.
+   4. Apply DTSTART, UNTIL and COUNT.
+
+   The horizon must include candidates capable of preceding a selected shifted instant; it cannot stop merely after collecting COUNT candidates.
+
+6. **Prior major 6 — Resolved at design level, with one sampling clarification.**
+
+   **Evidence:** `plan.md:203–227`; inherited driver at `docs/repro/05-07-backlog/golden/main.go:113–120,164–170`.
+
+   The explicit baseline, independent String/error checks, occurrence-level explanations and sensitivity checks adequately address the earlier finding.
+
+   **Recommended clarification:** “Exhausted” currently means exhaustion was observed within the sampled prefix. Ensure both outputs are sampled through exhaustion where it matters. For example, New York DAILY 02:30 from March 1 through March 16, 2027 produces 15 baseline occurrences and 16 revised occurrences. At the inherited 16-result limit, baseline exhaustion is observed but candidate exhaustion is not. That difference is a sampling artifact, not an unauthorized behavior change.
+
+7. **Additional major — The revised test-maintenance scope omits other existing expectations that legitimately change.**
+
+   **Evidence:** `rrule_dst_test.go:63,72–99,196–225,347–395`.
+
+   Besides the filtered Apia case in finding 2, these existing expectations require revision:
+
+   - **`TestDSTSydney/DailyGap`:** include `2022-10-01T16:30Z`, displacing the last COUNT-limited occurrence.
+   - **`TestDSTAllFrequencies/{YEARLY,MONTHLY,WEEKLY,DAILY}Gap`:** include the October 2 gap instance. Their three results become September 30 16:30Z, October 1 16:30Z, October 2 15:30Z.
+   - **`TestDSTPublicQueries`:** update the shared expected sequence and its query/UNTIL assertions to include the shifted October 2 instance.
+   - **`TestDSTEveryFrequencyEveryZone`:** update the four coarse-frequency cases for NYGap, SydneyGap and LordHoweGap. Also update LordHoweGap’s HOURLY/MINUTELY/SECONDLY cases: 02:15 shifts to 02:45, giving `2023-09-30T15:45Z` as the second occurrence, rather than the existing 03:15 result.
+
+   The corresponding New York/Sydney sub-daily cases can remain unchanged because their shifted instances collide with later nominal candidates already present. Several existing BYSETPOS tests similarly remain unchanged because deduplication restores their existing cardinality.
+
+   **Recommended change:** Record this explicit expectation audit before implementation. Existing tests that encode skipping must change with the approved semantics; unrelated controls must remain intact.
+
+**Verdict: do not approve yet.** The revisions adequately resolve the termination and golden-comparison concerns and preserve authoritative later-fold DTSTART behavior. Before implementation, correct D-3’s cross-midnight overlap rule, remove the incorrect blanket promise about unchanged Apia expectations, define the oracle’s global ordering stage, and make the frontier computation and proof explicit. This was read-only source investigation plus a timezone arithmetic probe; no files were changed and no revised implementation was executed.
