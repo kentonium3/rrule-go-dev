@@ -85,6 +85,12 @@
       "id": "ctl-y2000-monthly",
       "source": "crashes-and-races",
       "rule": "DTSTART:20000101T000000Z\nRRULE:FREQ=MONTHLY;COUNT=3"
+    },
+    {
+      "id": "zero-instant-rdate-twice",
+      "source": "crashes-and-races",
+      "rule": "RDATE:00010101T000000Z\nRDATE:00010101T000000Z",
+      "set": true
     }
   ]
 }

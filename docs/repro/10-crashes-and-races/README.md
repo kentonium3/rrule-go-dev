@@ -16,8 +16,8 @@ published v1.11.0, in both parsing modes: every other row of every corpus gives 
   `parse_lenient.go`. The driver runs each row in its own process and records a panic as the
   row's error, so v1.11.0's panicking rows are compared like any other.
 - `corpus-year0.json`: year-0 rules for each frequency, BYDAY, a leap day, BYEASTER, a set
-  whose RRULE and RDATE meet at 0001-01-01T00:00:00Z, the same with EXDATE, and controls
-  that start in years 1, 4, 399, 400 and 2000.
+  whose RRULE and RDATE meet at 0001-01-01T00:00:00Z, the same with EXDATE, a dates-only set
+  with two RDATEs at that instant, and controls that start in years 1, 4, 399, 400 and 2000.
 - `overrides.json`: the rows expected to change. Each names its reason and the exact
   occurrences, written by hand from the same rule started in year 2000 (BYEASTER from the
   computus in `rrule_year0_test.go`).

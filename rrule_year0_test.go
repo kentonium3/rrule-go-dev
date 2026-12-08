@@ -104,6 +104,15 @@ func TestZeroInstantOccurrence(t *testing.T) {
 			t.Errorf("got %v, want %v", got, want)
 		}
 	})
+	t.Run("set dates only", func(t *testing.T) {
+		// No DTSTART and no RRULE: the duplicate came only from the sentinel.
+		set := &Set{}
+		set.RDate(time.Time{})
+		set.RDate(time.Time{})
+		if got := set.All(); len(got) != 1 || !got[0].IsZero() {
+			t.Errorf("got %v, want one 0001-01-01T00:00:00Z", got)
+		}
+	})
 	t.Run("rrule hourly", func(t *testing.T) {
 		r, err := NewRRule(ROption{Freq: HOURLY, Count: 3, Dtstart: utcDate(0, 12, 31, 23, 0, 0)})
 		if err != nil {
@@ -303,5 +312,30 @@ func TestEmitZeroInstantOnce(t *testing.T) {
 	iterator.emit(zero)
 	if iterator.total != 1 || iterator.remain.Len() != 1 || iterator.count != 4 {
 		t.Errorf("zero instant emitted twice: total %d, remaining %d, count left %d", iterator.total, iterator.remain.Len(), iterator.count)
+	}
+}
+
+// The year-2000 reference covers the range both rules share. A rule from year
+// 0 can reach years that the same rule from year 2000 cannot, because both stop
+// at year 9999 (MAXYEAR).
+func TestYear0CalendarHorizon(t *testing.T) {
+	for _, tt := range []struct {
+		rule string
+		want []time.Time
+	}{
+		{"DTSTART:00000101T000000Z\nRRULE:FREQ=YEARLY;INTERVAL=9000;UNTIL=99991231T235959Z",
+			[]time.Time{utcDate(0, 1, 1, 0, 0, 0), utcDate(9000, 1, 1, 0, 0, 0)}},
+		{"DTSTART:00001231T000000Z\nRRULE:FREQ=YEARLY;INTERVAL=9999;BYMONTH=12;BYMONTHDAY=31;UNTIL=99991231T235959Z",
+			[]time.Time{utcDate(0, 12, 31, 0, 0, 0), utcDate(9999, 12, 31, 0, 0, 0)}},
+		{"DTSTART:00000101T000000Z\nRRULE:FREQ=MONTHLY;INTERVAL=119987;UNTIL=99991231T235959Z",
+			[]time.Time{utcDate(0, 1, 1, 0, 0, 0), utcDate(9998, 12, 1, 0, 0, 0)}},
+	} {
+		r, err := StrToRRule(tt.rule)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := r.All(); !timesEqual(got, tt.want) {
+			t.Errorf("%s: got %v, want %v", tt.rule, got, tt.want)
+		}
 	}
 }

@@ -69,6 +69,14 @@
         "0001-01-02T00:00:00Z"
       ],
       "expected_exhausted": true
+    },
+    {
+      "id": "zero-instant-rdate-twice",
+      "reason": "research R-8, post-merge review 1: a dates-only set with two RDATEs at Go's zero time returned it twice on v1.11.0; no year-0 DTSTART is involved",
+      "expected_occurrences": [
+        "0001-01-01T00:00:00Z"
+      ],
+      "expected_exhausted": true
     }
   ]
 }

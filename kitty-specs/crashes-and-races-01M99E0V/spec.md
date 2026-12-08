@@ -107,6 +107,15 @@ repeat on a 400-year cycle (research R-2).
 - **Duplicate at year 1.** A year-0 series that crosses that instant no longer yields a duplicate
   occurrence there (research R-8). That is part of FR-002.
 
+*Clarification (2026-12-08, post-merge review 1, findings 1 and 2):*
+- **The duplicate fix does not depend on year 0.** Any set whose sources both produce Go's zero
+  instant, including a dates-only set with two RDATEs there, now returns it once; v1.11.0 returned
+  it twice. This is the R-8 change, and it is listed in the golden comparison as a third intended
+  difference alongside NFR-001's two.
+- **The reference comparison covers the shared calendar range.** Both rules stop at year 9999, so a
+  year-0 rule can reach years its year-2000 reference cannot (for example `FREQ=YEARLY;INTERVAL=9000`
+  reaches year 9000). Those cases have their own exact-date tests (`TestYear0CalendarHorizon`).
+
 ### Non-Functional Requirements
 
 | ID | Title | Requirement | Category | Priority | Status |

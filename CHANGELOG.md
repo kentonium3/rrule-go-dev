@@ -19,8 +19,8 @@ not establish public availability. Future intentions belong in the
   Rules that start in any other year are unchanged
   ([#27](https://github.com/kentonium3/rrule-go/issues/27)).
 - **An occurrence at 0001-01-01T00:00:00Z is no longer returned twice by a set.**
-  When an RRULE and an RDATE both produced that instant, which is Go's zero time,
-  a `Set` returned it twice
+  When two of a `Set`'s sources produced that instant, which is Go's zero time
+  (an RRULE and an RDATE, or two RDATEs), the set returned it twice
   ([#27](https://github.com/kentonium3/rrule-go/issues/27)).
 - **Iterating an `RRule` or `Set` from several goroutines at once is race-free.**
   Iteration wrote to the value it read, so concurrent `Iterator`, `All`, `Between`,
