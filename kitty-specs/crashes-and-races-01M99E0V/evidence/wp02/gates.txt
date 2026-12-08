@@ -1,0 +1,27 @@
+$ go version
+go version go1.25.14 linux/amd64
+$ go test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.634s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.003s
+exit=0
+$ go test -race -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	148.995s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	1.013s
+exit=0
+$ go vet ./...
+exit=0
+$ gofmt -l .
+exit=0
+$ go run ./tools/changelog check
+CHANGELOG.md: valid
+exit=0
+$ mise exec go@1.16.15 -- go test -count=1 ./...
+go version go1.16.15 linux/amd64
+ok  	github.com/kentonium3/rrule-go	0.489s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.004s
+exit=0
+$ mise exec go@1.16.15 -- go vet ./...
+exit=0
+$ go test -race -count=5 -run TestConcurrentIteration ./
+ok  	github.com/kentonium3/rrule-go	1.045s
+exit=0

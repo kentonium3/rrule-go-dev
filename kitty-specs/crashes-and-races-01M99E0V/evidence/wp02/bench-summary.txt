@@ -1,0 +1,8 @@
+BenchmarkIterator/simple_daily             n=10/10 v1.11.0    22444.0 ns (3 allocs)  candidate    22466.0 ns (3 allocs)  +0.1%
+BenchmarkIterator/simple_hourly            n=10/10 v1.11.0    23963.0 ns (205 allocs)  candidate    23356.5 ns (205 allocs)  -2.5%
+BenchmarkIterator/simple_minutely          n=10/10 v1.11.0    23252.5 ns (205 allocs)  candidate    22333.5 ns (205 allocs)  -4.0%
+BenchmarkIterator/simple_monthly           n=10/10 v1.11.0    38949.0 ns (3 allocs)  candidate    38962.5 ns (3 allocs)  +0.0%
+BenchmarkIterator/simple_secondly          n=10/10 v1.11.0    19222.5 ns (4 allocs)  candidate    20517.5 ns (4 allocs)  +6.7%
+BenchmarkIterator/simple_weekly            n=10/10 v1.11.0    26963.0 ns (4 allocs)  candidate    27134.0 ns (4 allocs)  +0.6%
+BenchmarkIterator/simple_yearly            n=10/10 v1.11.0   155539.5 ns (3 allocs)  candidate   159997.0 ns (3 allocs)  +2.9%
+BenchmarkSetIterator                       n=10/10 v1.11.0    55771.0 ns (444 allocs)  candidate    56369.0 ns (447 allocs)  +1.1%

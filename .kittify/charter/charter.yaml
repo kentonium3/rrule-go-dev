@@ -32,9 +32,10 @@ directives:
       methods and signatures. Change behavior only where RFC 5545 requires it
       within the issue acceptance scope, or to prevent accepted input panics or
       hangs. Prove all other occurrences and String() output byte-identical to
-      the latest public release, v1.10.0, with a golden comparison (baseline
-      updated to v1.10.0 on 2026-12-07 after its release; earlier missions used
-      v1.9.0, and before that v1.8.3 plus contributor fix 76c646d). No new
+      the latest public release, v1.11.0, with a golden comparison (baseline
+      updated to v1.11.0 on 2026-12-07 after its release; the parser-conformance
+      mission used v1.10.0, earlier missions v1.9.0, and before that v1.8.3 plus
+      contributor fix 76c646d). No new
       dependencies. Prefer the smallest
       root-cause fix; state each finding's conditions and likelihood. Go 1.16
       remains the minimum. Any exported addition needs plan justification and
@@ -69,22 +70,20 @@ directives:
     title: Scope and operational discipline
     severity: error
     description: >-
-      Scope is public issues kentonium3/rrule-go#15 and #25 (Kent,
-      2026-12-07): the parser rejects, by default, rule forms RFC 5545 section
-      3.3.10 forbids, with an error naming the rule part, and offers an
-      explicit lenient opt-out so stored rules can be loaded and migrated; set
-      parsing reports and wraps the cause of an invalid RRULE. The opt-out is
-      an authorized exported addition whose shape the plan justifies; target
-      v1.11.0. The golden comparison may differ only by rejecting forbidden
-      forms under the default; under the lenient option every accepted form
-      matches v1.10.0 exactly. The release notes list every newly rejected
-      form. Brief: docs/issues/09-parser-conformance.md. Arc:
+      Scope is public issues kentonium3/rrule-go#27 and #28 (Kent,
+      2026-12-07), patch release v1.11.1: iterating a rule whose DTSTART is in
+      year 0 neither panics nor skips year 0 for any frequency; iterating one
+      unchanged RRule or Set from several goroutines is race-free; and
+      iteration does not modify the rule or set, so the set getters and
+      String() keep the caller's order. No exported API change. The golden
+      comparison may differ from v1.11.0 only for year-0 DTSTARTs and for set
+      order after an iteration, each listed. What parsing accepts or rejects is
+      unchanged. Brief: docs/issues/10-crashes-and-races.md. Arc:
       specify, plan, independent post-plan review, tasks, analyze,
       implement/review, accept, consolidate and integrated final review. Apply
       the autonomous D-3 fault protocol: preserve evidence before mutation,
       diagnose, validate and record safe recovery; stop on unsafe failures or
-      genuine scope decisions. Deliver a PR to main without merging it. The
-      separate charter-update PR is authorized to merge first. No public
+      genuine scope decisions. Deliver a PR to main without merging it. No public
       actions or issue-closing keywords in commits. Use scoped Conventional
       Commits; never force-push or stash.
 catalog:

@@ -1,0 +1,18 @@
+corpus-dst           default  rows=811  listed-changes=0 failures=0
+corpus-dst           lenient  rows=811  listed-changes=0 failures=0
+corpus-forms         default  rows=158  listed-changes=0 failures=0
+corpus-forms         lenient  rows=158  listed-changes=0 failures=0
+corpus-gap           default  rows=28   listed-changes=0 failures=0
+corpus-gap           lenient  rows=28   listed-changes=0 failures=0
+corpus-conformance   default  rows=162  listed-changes=0 failures=0
+corpus-conformance   lenient  rows=162  listed-changes=0 failures=0
+corpus-year0         default  rows=17   listed-changes=8 failures=0
+corpus-year0         lenient  rows=17   listed-changes=8 failures=0
+sensitivity changed occurrence                   detected=true
+sensitivity changed String()                     detected=true
+sensitivity accepted row now rejected            detected=true
+sensitivity unlisted year-0 row changed          detected=true
+sensitivity override row String() changed        detected=true
+sensitivity override row nonconforming changed   detected=true
+sensitivity override row wrong occurrence        detected=true
+RESULT: PASS

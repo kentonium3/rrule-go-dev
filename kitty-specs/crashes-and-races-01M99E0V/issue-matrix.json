@@ -1,0 +1,29 @@
+{
+  "rows": {
+    "#27": {
+      "evidence_ref": "WP01 56275a6+d52d214: year-0 DTSTART iterates for every frequency (rrule_year0_test.go TestYear0Frequencies, TestYear0MatchesYear2000, TestYear0Easter; FuzzIterateYear0), zero-instant dedup (TestZeroInstantOccurrence, TestEmitZeroInstantOnce); golden vs v1.11.0 PASS (evidence/wp01/golden.txt); reviews/wp01-review-1.md, wp01-review-2.md.",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<fill at WP-implementation time>",
+      "verdict": "fixed",
+      "wp": "WP01"
+    },
+    "#28": {
+      "evidence_ref": "WP02 18086c4: Set.Iterator sorts copies; RRule.len and its write removed; TestConcurrentIteration (race-free under -race, red on v1.11.0), TestIterationKeepsSetOrder (red on v1.11.0); docs doc.go and docs/usage.md; golden PASS; benchmarks within budget (evidence/wp02); review reviews/wp02-review-1.md.",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<fill at WP-implementation time>",
+      "verdict": "fixed",
+      "wp": "WP02"
+    }
+  },
+  "schema_version": 1
+}

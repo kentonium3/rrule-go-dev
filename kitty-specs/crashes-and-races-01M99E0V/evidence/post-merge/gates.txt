@@ -1,0 +1,16 @@
+$ go test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.651s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.003s
+exit=0
+$ go test -race -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	149.034s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	1.014s
+exit=0
+$ go vet ./...
+exit=0
+$ gofmt -l .
+exit=0
+$ mise exec go@1.16.15 -- go test -count=1 ./...
+ok  	github.com/kentonium3/rrule-go	0.479s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.004s
+exit=0
