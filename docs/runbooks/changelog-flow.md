@@ -43,6 +43,8 @@ go run ./tools/changelog check -version v1.9.0
 go run ./tools/changelog extract -version v1.9.0
 ```
 
+Before tagging, review `docs/features.json` against the release: update any row the release changes, move the `rrulego` version and `checked` date forward after re-running the probes, and regenerate (see [the feature comparison runbook](features.md)).
+
 Use the extracted body as the GitHub release notes after the normal code gates and
 release approval. The helper and CI validate notes; neither publishes a release.
 Do not create release tags or GitHub releases in dev as part of this flow.
