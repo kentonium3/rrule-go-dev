@@ -62,7 +62,7 @@ th.f small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 <section class="band"><div class="wrap top">
 <div>
 <h1>How rrule-go compares</h1>
-<p class="lede">Each row is a recurrence feature: what {{.Compared.RFC}} says about it, then how {{.Compared.Dateutil}} and {{.Compared.RRuleGo}} handle it. Each rrule-go gap names its milestone, or says it is exploratory or not planned; the <a href="{{.RoadmapURL}}">roadmap</a> describes the milestones.</p>
+<p class="lede">Each row is a recurrence feature: what {{.Compared.RFC}} says about it, then how {{.Compared.Dateutil}} and {{.Compared.RRuleGo}} handle it. rrule-go began as a partial port of the rrule module from python-dateutil, the popular Python library, so dateutil shows what many users expect; {{.Compared.RFC}} remains the authority on behavior. Each rrule-go gap names its milestone, or says it is exploratory or not planned; the <a href="{{.RoadmapURL}}">roadmap</a> describes the milestones.</p>
 <p class="small">Checked on {{.Compared.Checked}} against {{.Compared.Dateutil}} and {{.Compared.RRuleGo}}. Later changes are not reflected until the next check. The inputs used are in <a href="{{.ProbesURL}}">tools/features/probe</a>. Rows marked “from source” were read from source, not run. This page is generated from <a href="{{.DataURL}}">docs/features.json</a>.</p>
 </div>
 <div>
