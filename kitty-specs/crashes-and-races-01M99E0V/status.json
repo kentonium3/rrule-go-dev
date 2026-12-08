@@ -39,7 +39,7 @@
       "provider": "__resolved_provider_absent__",
       "review": null,
       "review_result": {
-        "feedback_path": "/home/kgale/repos/rrule-go-dev/kitty-specs/crashes-and-races-01M99E0V/tasks/WP01-year-0-iteration/review-cycle-2.md",
+        "feedback_path": "kitty-specs/crashes-and-races-01M99E0V/tasks/WP01-year-0-iteration/review-cycle-2.md",
         "reference": "review-cycle://crashes-and-races-01M99E0V/WP01-year-0-iteration/review-cycle-2.md",
         "reviewer": "codex:gpt-6.1-sol:reviewer",
         "verdict": "approved"
@@ -76,7 +76,7 @@
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
-        "feedback_path": "/home/kgale/repos/rrule-go-dev/kitty-specs/crashes-and-races-01M99E0V/tasks/WP02-iteration-does-not-mutate/review-cycle-1.md",
+        "feedback_path": "kitty-specs/crashes-and-races-01M99E0V/tasks/WP02-iteration-does-not-mutate/review-cycle-1.md",
         "reference": "review-cycle://crashes-and-races-01M99E0V/WP02-iteration-does-not-mutate/review-cycle-1.md",
         "reviewer": "codex:gpt-6.1-sol:reviewer",
         "verdict": "approved"
