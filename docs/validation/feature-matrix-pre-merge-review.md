@@ -54,3 +54,7 @@ All three permitted Go commands were attempted but blocked because the read-only
 ## Claude Fable 5.2 report (summary)
 
 The disposition table above lists all 14 findings (Fable 1 to 14). Its checks found the HTML escaping, no-JavaScript rendering, determinism, command handling, deploy guard, permissions, concurrency and triggers correct. It confirmed every other dateutil and rrule-go row against the probe output.
+
+## Cycle 2 (Codex, fix commit only)
+
+Verdict: approve with changes. The six corrected dateutil rows match the probes, and the other fixes check out. One minor regression: section headers had changed to `scope="colgroup"`. Fixed by restoring `scope="rowgroup"` with `role="rowheader"`.

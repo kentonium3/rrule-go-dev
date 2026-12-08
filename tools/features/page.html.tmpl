@@ -85,7 +85,7 @@ th.f small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 <div class="scroll" tabindex="0" role="region" aria-label="Feature comparison table"><table class="stack" role="table" aria-label="Feature comparison: RFC 5545, python-dateutil and rrule-go">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Feature</th><th scope="col" role="columnheader">{{.Compared.RFC}}</th><th scope="col" role="columnheader">python-dateutil</th><th scope="col" role="columnheader">rrule-go</th><th scope="col" role="columnheader">Planned</th></tr></thead>
 {{range .Sections}}<tbody role="rowgroup">
-<tr class="sec" role="row"><th colspan="5" scope="colgroup" role="columnheader">{{.Title}}</th></tr>{{range .Rows}}
+<tr class="sec" role="row"><th colspan="5" scope="rowgroup" role="rowheader">{{.Title}}</th></tr>{{range .Rows}}
 <tr class="row{{if .Gap}} gap{{end}}" role="row" data-gap="{{.Gap}}" data-rfcgap="{{.RFCGap}}"><th class="f" scope="row" role="rowheader">{{.Feature}}{{if .Detail}}<small>{{.Detail}}</small>{{end}}</th><td role="cell" data-l="RFC 5545">{{.RFC}}</td><td role="cell" data-l="python-dateutil">{{template "cell" .Dateutil}}</td><td class="go" role="cell" data-l="rrule-go">{{template "cell" .RRuleGo}}</td><td class="plan" role="cell" data-l="Planned">{{template "plan" .}}</td></tr>{{end}}
 </tbody>{{end}}
 <tbody role="rowgroup"><tr id="empty" role="row" hidden><td colspan="5" role="cell">No rows match this filter.</td></tr></tbody>
