@@ -58,8 +58,8 @@ func renderMarkdown(doc *Doc) []byte {
 	c := doc.Compared
 	fmt.Fprintf(&b, "<!-- Generated from docs/features.json by `go run ./tools/features generate`. Edit the JSON, not this file. -->\n\n")
 	fmt.Fprintf(&b, "# Feature comparison\n\n")
-	fmt.Fprintf(&b, "How rrule-go compares with %s and %s, feature by feature. Each rrule-go gap names its milestone, or says it is exploratory or not planned; the [roadmap](%s) describes the milestones. An [interactive version](%s) adds filters and coverage counts.\n\n",
-		md(c.RFC), md(c.Dateutil), roadmapURL, pagesURL)
+	fmt.Fprintf(&b, "How rrule-go compares with %s and %s, feature by feature. rrule-go began as a partial port of the rrule module from python-dateutil, the popular Python library, so dateutil shows what many users expect; %s remains the authority on behavior. Each rrule-go gap names its milestone, or says it is exploratory or not planned; the [roadmap](%s) describes the milestones. An [interactive version](%s) adds filters and coverage counts.\n\n",
+		md(c.RFC), md(c.Dateutil), md(c.RFC), roadmapURL, pagesURL)
 	fmt.Fprintf(&b, "Compared: %s, %s and %s, checked on %s. Changes after %s are not reflected until the next check. The inputs used are in [tools/features/probe](%s).\n\n",
 		md(c.RFC), md(c.Dateutil), md(c.RRuleGo), c.Checked, md(c.RRuleGo), probesPath)
 
