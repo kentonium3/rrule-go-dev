@@ -15,30 +15,30 @@ python3 -m venv .venv
 
 Rule-behaviour rows run the same input through both libraries. API rows call the dateutil API, or confirm in `go doc -all .` that rrule-go has no such identifier. A row concluded from source, not by running code, has `"basis": "source"` in the data.
 
-Where the probe names differ between the two programs, the table gives them as `Go / Python`.
+Most probes have the same name and input in both programs. Where the names differ, the table gives them as `Go / Python`; a probe present in only one program is marked.
 
 | Row | Probe |
 | --- | --- |
-| FREQ: all seven frequencies | secondly |
-| INTERVAL, COUNT, UNTIL | between |
-| BY* parts | byweekno, byyearday-neg (Go), wkst (Python) |
+| FREQ: all seven frequencies | all frequencies |
+| INTERVAL, COUNT, UNTIL | interval until, between |
+| BY* parts | byweekno, byyearday-neg (Go), bysetpos, wkst |
 | BYSETPOS and WKST | bysetpos, wkst |
 | Skip invalid dates | feb30 / feb30 monthly |
-| Leap second BYSECOND=60 | bysecond60 / bysecond60 parse |
+| Leap second BYSECOND=60 | bysecond60 parse, bysecond60 |
 | Reject COUNT with UNTIL | count+until, count+until lenient, count+until warning |
 | Reject forbidden combinations | byweekno+monthly, byday ordinal weekly, bymonthday+weekly, interval0 / interval 0 |
-| UNTIL type matches DTSTART | until DATE / until DATE vs DT |
+| UNTIL type matches DTSTART | until DATE / until DATE vs DT, until floating vs UTC, until UTC vs floating |
 | Case-insensitive names and values | lowercase |
-| Year 0 to 9999 | year0, minyear |
+| Year 0 to 9999 | year0 |
 | DTSTART as UTC, floating or TZID | tzid |
 | DTSTART as a DATE value | dtstart DATE byhour / dtstart DATE |
 | Ignore BYHOUR, BYMINUTE, BYSECOND with a DATE DTSTART | dtstart DATE byhour / dtstart DATE |
-| Times in a daylight-saving gap | dst gap daily, dst hourly |
+| Times in a daylight-saving gap | dst gap daily, dst hourly (Python prints UTC), utc instants for dst probes (Go) |
 | Quoted TZID parameter | tzid quoted / quoted tzid |
-| TZID Go or Python cannot load | tzid windows, tzinfos (Python); Go has no resolver parameter in go doc |
-| VTIMEZONE definitions | No VTIMEZONE parser in either API |
+| TZID Go or Python cannot load | tzids, tzid windows |
+| VTIMEZONE definitions | vtimezone (Python); rrule-go has no VTIMEZONE input in go doc |
 | RDATE and EXDATE as DATE-TIME | set string, exrule |
-| RDATE and EXDATE as DATE | rdate DATE, set string DATE roundtrip, exdate DATE |
+| RDATE and EXDATE as DATE | date dtstart rdate DATE, date dtstart exdate DATE, set string DATE roundtrip (Go) |
 | RDATE as PERIOD | rdate PERIOD |
 | Several RRULEs in one set | multi rrule |
 | EXRULE | exrule |

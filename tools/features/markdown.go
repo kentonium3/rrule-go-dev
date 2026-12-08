@@ -18,6 +18,7 @@ var statusWord = map[string]string{"yes": "Yes", "partial": "Partial", "no": "No
 var mdEscaper = strings.NewReplacer(
 	`\`, `\\`, "|", `\|`, "<", "&lt;", ">", "&gt;", "&", "&amp;",
 	"*", `\*`, "_", `\_`, "[", `\[`, "]", `\]`, "`", "\\`", "#", `\#`,
+	"~", `\~`, "$", `\$`, "@", `\@`, ":", `\:`,
 )
 
 func md(s string) string { return mdEscaper.Replace(s) }
@@ -57,14 +58,14 @@ func renderMarkdown(doc *Doc) []byte {
 	c := doc.Compared
 	fmt.Fprintf(&b, "<!-- Generated from docs/features.json by `go run ./tools/features generate`. Edit the JSON, not this file. -->\n\n")
 	fmt.Fprintf(&b, "# Feature comparison\n\n")
-	fmt.Fprintf(&b, "How rrule-go compares with %s and %s, feature by feature. Each gap names the milestone that covers it; the [roadmap](%s) describes the milestones. An [interactive version](%s) adds filters and coverage counts.\n\n",
+	fmt.Fprintf(&b, "How rrule-go compares with %s and %s, feature by feature. Each rrule-go gap names its milestone, or says it is exploratory or not planned; the [roadmap](%s) describes the milestones. An [interactive version](%s) adds filters and coverage counts.\n\n",
 		md(c.RFC), md(c.Dateutil), roadmapURL, pagesURL)
 	fmt.Fprintf(&b, "Compared: %s, %s and %s, checked on %s. Changes after %s are not reflected until the next check. The inputs used are in [tools/features/probe](%s).\n\n",
 		md(c.RFC), md(c.Dateutil), md(c.RRuleGo), c.Checked, md(c.RRuleGo), probesPath)
 
 	fmt.Fprintf(&b, "## Gaps in rrule-go by milestone\n\n")
 	for _, g := range doc.plans() {
-		label := md(g.Label)
+		label := md(g.Head) + ": " + md(g.Rest)
 		if g.URL != "" {
 			label = fmt.Sprintf("[%s](%s)", label, g.URL)
 		}

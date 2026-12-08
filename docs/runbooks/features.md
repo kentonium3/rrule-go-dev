@@ -29,14 +29,16 @@ The loader rejects anything else.
 | Field | Meaning |
 | --- | --- |
 | `kind` | `rfc`: RFC 5545 requires or allows it. `rfc-other`: removed, undefined, or from another RFC. `extension`: a non-RFC rule part. `api`: library API outside the RFC. |
-| `status` | `yes`, `partial` (partial or wrong), `no`, `na` (not applicable) |
+| `status` | `yes`, `partial`, `no`, `na` (not applicable) |
 | `basis` | `source` when a conclusion was read from source rather than run. It is shown on the page. |
 | `planned` | Required when rrule-go is `no` or `partial`, and forbidden otherwise. A milestone key, `exploratory` (listed on the roadmap, not scheduled) or `none`. |
 | `planNote` | Optional, such as "design decision pending". |
 
 A *gap* is a row where rrule-go is `no` or `partial`; an *RFC gap* is a gap with `kind: rfc`. Tallies count listed features by status. They are not a conformance percentage.
 
-Statements about python-dateutil describe its behaviour for a stated input and version. Keep them neutral and reproducible.
+Statements about python-dateutil describe its behaviour for a stated input and version. Keep them neutral and reproducible, and give both libraries the same input.
+
+Text fields are plain text: the loader rejects line breaks and URLs, and the markdown writer escapes markdown syntax. `encoding/json` matches keys case-insensitively and keeps the last of duplicate keys; review JSON diffs for those.
 
 ## Pages setup (once, public repository)
 

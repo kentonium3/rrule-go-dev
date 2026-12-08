@@ -90,7 +90,7 @@
           "rfc": "Allowed",
           "dateutil": {
             "status": "no",
-            "note": "Text parser rejects it"
+            "note": "Parsing accepts it; iteration fails (second must be in 0..59)"
           },
           "rrulego": {
             "status": "no",
@@ -132,8 +132,8 @@
           "kind": "rfc",
           "rfc": "Required",
           "dateutil": {
-            "status": "no",
-            "note": "Not checked"
+            "status": "partial",
+            "note": "UTC against floating is checked; DATE against DATE-TIME is not"
           },
           "rrulego": {
             "status": "yes",
@@ -215,8 +215,8 @@
           "kind": "rfc",
           "rfc": "Required",
           "dateutil": {
-            "status": "no",
-            "note": "Returns wall times that do not exist, such as 02:30 on the spring-forward day"
+            "status": "partial",
+            "note": "Daily and longer rules give the instant the erratum requires, written as a wall time that does not exist (02:30-05:00). An HOURLY rule across the gap returns 07:00 UTC twice"
           },
           "rrulego": {
             "status": "yes",
@@ -244,8 +244,8 @@
           "kind": "rfc",
           "rfc": "Refers to a VTIMEZONE",
           "dateutil": {
-            "status": "yes",
-            "note": "tzinfos mapping argument"
+            "status": "partial",
+            "note": "tzids mapping argument; names containing spaces, such as Windows names, fail to parse"
           },
           "rrulego": {
             "status": "no",
@@ -258,7 +258,8 @@
           "kind": "rfc",
           "rfc": "Required in a full iCalendar object",
           "dateutil": {
-            "status": "no"
+            "status": "yes",
+            "note": "tz.tzical parses it; pass its zones to rrulestr with tzids"
           },
           "rrulego": {
             "status": "no"
@@ -288,7 +289,7 @@
           "rfc": "Required",
           "dateutil": {
             "status": "partial",
-            "note": "RDATE is rejected; an EXDATE with VALUE=DATE excludes nothing"
+            "note": "RDATE with VALUE=DATE is rejected; EXDATE with VALUE=DATE is read as midnight"
           },
           "rrulego": {
             "status": "partial",

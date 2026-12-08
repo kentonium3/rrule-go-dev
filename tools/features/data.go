@@ -7,6 +7,7 @@ import (
 	"io"
 	"regexp"
 	"strings"
+	"time"
 )
 
 const milestoneURL = "https://github.com/kentonium3/rrule-go/milestone/"
@@ -62,6 +63,7 @@ var (
 	kinds    = map[string]bool{"rfc": true, "rfc-other": true, "extension": true, "api": true}
 	statuses = map[string]bool{"yes": true, "partial": true, "no": true, "na": true}
 	dateRE   = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+	linkRE   = regexp.MustCompile(`(?i)://|\bwww\.`)
 	keyRE    = regexp.MustCompile(`^\d+\.\d+\.\d+$`)
 )
 
@@ -99,16 +101,20 @@ func validate(doc *Doc) error {
 			bad("%s: has leading or trailing space", where)
 		case strings.ContainsAny(v, "\r\n"):
 			bad("%s: must be one line", where)
+		case linkRE.MatchString(v):
+			bad("%s: must not contain a URL; GitHub would turn it into a link", where)
 		}
 	}
 	c := doc.Compared
 	text("compared.rfc", c.RFC, true)
 	text("compared.dateutil", c.Dateutil, true)
 	text("compared.rrulego", c.RRuleGo, true)
-	if !dateRE.MatchString(c.Checked) {
-		bad("compared.checked: want YYYY-MM-DD, got %q", c.Checked)
+	if _, err := time.Parse("2006-01-02", c.Checked); err != nil || !dateRE.MatchString(c.Checked) {
+		bad("compared.checked: want a real date as YYYY-MM-DD, got %q", c.Checked)
 	}
 	keys := map[string]bool{}
+	numbers := map[int]bool{}
+	used := map[string]bool{}
 	for i, m := range doc.Milestones {
 		where := fmt.Sprintf("milestones[%d]", i)
 		if !keyRE.MatchString(m.Key) {
@@ -121,6 +127,10 @@ func validate(doc *Doc) error {
 		if m.Number <= 0 {
 			bad("%s.number: must be positive", where)
 		}
+		if numbers[m.Number] {
+			bad("%s.number: duplicate %d", where, m.Number)
+		}
+		numbers[m.Number] = true
 		text(where+".title", m.Title, true)
 	}
 	if len(doc.Sections) == 0 {
@@ -166,9 +176,15 @@ func validate(doc *Doc) error {
 			case r.Planned != "" && r.Planned != "exploratory" && r.Planned != "none" && !keys[r.Planned]:
 				bad("%s.planned: %q is not a milestone key, exploratory or none", rw, r.Planned)
 			}
+			used[r.Planned] = true
 			if r.PlanNote != "" && r.Planned == "" {
 				bad("%s.planNote: set without planned", rw)
 			}
+		}
+	}
+	for _, m := range doc.Milestones {
+		if keys[m.Key] && !used[m.Key] {
+			bad("milestones: %s is not used by any row", m.Key)
 		}
 	}
 	if len(errs) > 0 {
@@ -188,15 +204,18 @@ func (doc *Doc) milestone(key string) (Milestone, bool) {
 
 // planGroup is the gaps planned for one milestone, or exploratory, or none.
 type planGroup struct {
-	Key, Label, URL string
-	Rows            []Row
+	Key, Head, Rest, URL string
+	Rows                 []Row
 }
+
+// Label is the group's heading as plain text.
+func (g planGroup) Label() string { return g.Head + ": " + g.Rest }
 
 // plans groups the gaps in milestone order, then exploratory, then none.
 func (doc *Doc) plans() []planGroup {
 	var groups []planGroup
-	add := func(key, label, url string) {
-		g := planGroup{Key: key, Label: label, URL: url}
+	add := func(key, head, rest, url string) {
+		g := planGroup{Key: key, Head: head, Rest: rest, URL: url}
 		for _, s := range doc.Sections {
 			for _, r := range s.Rows {
 				if r.Gap() && r.Planned == key {
@@ -209,10 +228,10 @@ func (doc *Doc) plans() []planGroup {
 		}
 	}
 	for _, m := range doc.Milestones {
-		add(m.Key, m.Key+": "+m.Title, milestoneURL+fmt.Sprint(m.Number))
+		add(m.Key, m.Key, m.Title, milestoneURL+fmt.Sprint(m.Number))
 	}
-	add("exploratory", "Exploratory: listed on the roadmap for feedback, not scheduled", "")
-	add("none", "Not planned", "")
+	add("exploratory", "Exploratory", "listed on the roadmap for feedback, not scheduled", "")
+	add("none", "Not planned", "no milestone covers these", "")
 	return groups
 }
 
@@ -259,7 +278,7 @@ func (doc *Doc) tally(label string, pick func(Row) bool, cell func(Row) Cell) ta
 		}
 	}
 	if t.Total > 0 {
-		pct := func(n int) float64 { return float64(n*1000/t.Total) / 10 }
+		pct := func(n int) float64 { return float64(n) * 100 / float64(t.Total) }
 		t.YesPct, t.PartPct, t.NoPct, t.NAPct = pct(t.Yes), pct(t.Partial), pct(t.No), pct(t.NA)
 	}
 	return t

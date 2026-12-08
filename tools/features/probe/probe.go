@@ -112,4 +112,53 @@ func main() {
 	t("until DATE", rr("FREQ=DAILY;UNTIL=20270103"))
 	t("interval0", rr("FREQ=DAILY;INTERVAL=0;COUNT=1"))
 	t("year0", rs("DTSTART:00000101T000000Z\nRRULE:FREQ=MONTHLY;COUNT=2"))
+	t("all frequencies", func() (interface{}, error) {
+		var n []int
+		for _, f := range []rrule.Frequency{rrule.YEARLY, rrule.MONTHLY, rrule.WEEKLY, rrule.DAILY, rrule.HOURLY, rrule.MINUTELY, rrule.SECONDLY} {
+			r, err := rrule.NewRRule(rrule.ROption{Freq: f, Count: 2, Dtstart: time.Date(2027, 1, 1, 9, 0, 0, 0, time.UTC)})
+			if err != nil {
+				return nil, err
+			}
+			n = append(n, len(r.All()))
+		}
+		return n, nil
+	})
+	t("interval until", rr("FREQ=DAILY;INTERVAL=2;UNTIL=20270105T090000Z"))
+	t("wkst", rs("DTSTART:19970805T090000Z\nRRULE:FREQ=WEEKLY;INTERVAL=2;COUNT=4;BYDAY=TU,SU;WKST=SU"))
+	t("between", func() (interface{}, error) {
+		r, err := rrule.StrToRRule("DTSTART:20270101T090000Z\nRRULE:FREQ=DAILY;COUNT=10")
+		if err != nil {
+			return nil, err
+		}
+		return r.Between(time.Date(2027, 1, 2, 0, 0, 0, 0, time.UTC), time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC), true), nil
+	})
+	t("crlf only", rs("DTSTART:20270101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2"))
+	t("bysecond60 parse", func() (interface{}, error) {
+		o, err := rrule.StrToROption("FREQ=MINUTELY;BYSECOND=60;COUNT=1")
+		if err != nil {
+			return nil, err
+		}
+		return o.String(), nil
+	})
+	t("until floating vs UTC", rs("DTSTART:20270101T090000\nRRULE:FREQ=DAILY;UNTIL=20270103T000000Z"))
+	t("until UTC vs floating", rs("DTSTART:20270101T090000Z\nRRULE:FREQ=DAILY;UNTIL=20270103T000000"))
+	t("date dtstart exdate DATE", rs("DTSTART;VALUE=DATE:20270101\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;VALUE=DATE:20270102"))
+	t("date dtstart rdate DATE", rs("DTSTART;VALUE=DATE:20270101\nRRULE:FREQ=DAILY;COUNT=1\nRDATE;VALUE=DATE:20270110"))
+	t("tzids", rs("DTSTART;TZID=XZone:20270101T090000\nRRULE:FREQ=DAILY;COUNT=1"))
+	t("utc instants for dst probes", func() (interface{}, error) {
+		var out []string
+		for _, o := range []rrule.ROption{
+			{Freq: rrule.DAILY, Count: 2, Dtstart: time.Date(2027, 3, 13, 2, 30, 0, 0, ny)},
+			{Freq: rrule.HOURLY, Count: 3, Dtstart: time.Date(2027, 3, 14, 1, 0, 0, 0, ny)},
+		} {
+			r, err := rrule.NewRRule(o)
+			if err != nil {
+				return nil, err
+			}
+			for _, d := range r.All() {
+				out = append(out, d.UTC().Format(time.RFC3339))
+			}
+		}
+		return out, nil
+	})
 }

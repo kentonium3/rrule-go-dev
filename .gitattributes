@@ -23,3 +23,5 @@ kitty-specs/**/canary-evidence/** linguist-generated=true
 .kittify/workspaces/** -diff
 .kittify/migrations/** linguist-generated=true
 .kittify/migrations/** -diff
+docs/features.md text eol=lf
+docs/features.json text eol=lf

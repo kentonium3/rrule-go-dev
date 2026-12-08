@@ -36,7 +36,19 @@ func TestLoadRejects(t *testing.T) {
 		{"unknown field", `"kind": "api"`, `"kind": "api", "knd": "x"`, "unknown field"},
 		{"unknown status", `"rrulego": {"status": "yes"}`, `"rrulego": {"status": "maybe"}`, "unknown \"maybe\""},
 		{"unknown kind", `"kind": "api"`, `"kind": "misc"`, "kind: unknown"},
-		{"bad date", `"2026-12-08"`, `"Dec 8"`, "want YYYY-MM-DD"},
+		{"bad date", `"2026-12-08"`, `"Dec 8"`, "YYYY-MM-DD"},
+		{"impossible date", `"2026-12-08"`, `"2026-99-99"`, "a real date"},
+		{"duplicate milestone number", `"milestones": [{"key": "1.12.0", "number": 6, "title": "Calendar text"}]`, `"milestones": [{"key": "1.12.0", "number": 6, "title": "Calendar text"}, {"key": "1.13.0", "number": 6, "title": "Queries"}]`, "duplicate 6"},
+		{"duplicate milestone key", `"milestones": [{"key": "1.12.0", "number": 6, "title": "Calendar text"}]`, `"milestones": [{"key": "1.12.0", "number": 6, "title": "Calendar text"}, {"key": "1.12.0", "number": 7, "title": "Again"}]`, "duplicate \"1.12.0\""},
+		{"unused milestone", `"milestones": [{"key": "1.12.0", "number": 6, "title": "Calendar text"}]`, `"milestones": [{"key": "1.12.0", "number": 6, "title": "Calendar text"}, {"key": "1.13.0", "number": 7, "title": "Queries"}]`, "1.13.0 is not used"},
+		{"non-positive milestone number", `"number": 6`, `"number": 0`, "must be positive"},
+		{"blank milestone title", `"title": "Calendar text"`, `"title": ""`, "title: must not be blank"},
+		{"blank section title", `"title": "Rule parts"`, `"title": " "`, "title: must not be blank"},
+		{"blank rfc", `"rfc": "Required", "dateutil": {"status": "yes"}`, `"rfc": "", "dateutil": {"status": "yes"}`, "rfc: must not be blank"},
+		{"planNote without planned", `"rrulego": {"status": "yes"}}`, `"rrulego": {"status": "yes"}, "planNote": "later"}`, "planNote: set without planned"},
+		{"na with planned", `"rrulego": {"status": "yes"}}`, `"rrulego": {"status": "na"}, "planned": "none"}`, "planned must be empty"},
+		{"url in note", `"note": "Rejected"`, `"note": "see https://example.com"`, "must not contain a URL"},
+		{"www in detail", `"detail": "CRLF"`, `"detail": "www.example.com"`, "must not contain a URL"},
 		{"blank header", `"python-dateutil 4.0.0"`, `" "`, "must not be blank"},
 		{"padded name", `"feature": "FREQ"`, `"feature": " FREQ"`, "leading or trailing space"},
 		{"line break", `"note": "Rejected"`, `"note": "Re\njected"`, "must be one line"},
@@ -82,7 +94,7 @@ func TestMarkdown(t *testing.T) {
 		"| Folded lines<br>CRLF | Required | Yes: unfold=True | No: Rejected | [1.12.0](https://github.com/kentonium3/rrule-go/milestone/6), design decision pending |",
 		"| Index access | — | Yes (from source, not run) | Partial | Not planned |",
 		"- **[1.12.0: Calendar text](https://github.com/kentonium3/rrule-go/milestone/6):** Folded lines (design decision pending).",
-		"- **Not planned:** Index access.",
+		"- **Not planned: no milestone covers these:** Index access.",
 	} {
 		if !strings.Contains(md, want) {
 			t.Errorf("markdown lacks %q\n%s", want, md)
@@ -94,10 +106,15 @@ func TestMarkdown(t *testing.T) {
 }
 
 func TestEscaping(t *testing.T) {
-	evil := `<script>alert(1)</script> | *x* [a](javascript:b) _y_ ` + "`z`" + ` # & \`
+	evil := `<script>alert(1)</script> | *x* [a](javascript:b) _y_ ` + "`z`" + ` # & \ ~~s~~ $m$ @name :smile:`
 	doc := mustLoad(t, strings.Replace(base, `"Rejected"`, `"`+strings.ReplaceAll(evil, `\`, `\\`)+`"`, 1))
 
 	md := string(renderMarkdown(doc))
+	for _, raw := range []string{"~~s", "$m$", " @name", " :smile:"} {
+		if strings.Contains(md, raw) {
+			t.Errorf("markdown leaves %q unescaped", raw)
+		}
+	}
 	if strings.Contains(md, "<script>") || regexp.MustCompile(`(^|[^\\])\]\(javascript:`).MatchString(md) {
 		t.Errorf("markdown carries live markup:\n%s", md)
 	}

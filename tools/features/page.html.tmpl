@@ -43,11 +43,11 @@ a{color:var(--teal)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 thead th{text-align:left;font-weight:600;font-size:14px;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
-td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td,th.f{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left;font-weight:400}
 tr.sec th{text-align:left;font-size:19px;line-height:1.3;padding:22px 10px 9px;border-bottom:1px solid var(--ink)}
 tr.gap td.go{background:var(--gap)}
-td.f{width:30%}
-td.f small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+th.f{width:30%}
+th.f small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .note{color:var(--mute);font-size:13.5px}
 .plan{white-space:nowrap;font-weight:500}
 #empty td{color:var(--mute);text-align:center;padding:24px}
@@ -55,14 +55,14 @@ td.f small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .lists ul{padding-left:1.2em;margin:0}
 .lists li{margin-bottom:8px;max-width:70ch}
 @media(max-width:820px){.top,.lists{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:14px}.trow{grid-template-columns:8em minmax(0,1fr) 4em}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td.f{padding-inline-start:0;font-weight:600}.stack td.f::before{display:none}.stack tr.sec th{padding-inline:0}.stack tr.gap td.go{background:none}#empty td{padding-inline-start:0}#empty td::before{display:none}}
+@media(max-width:600px){table{font-size:14px}.trow{grid-template-columns:8em minmax(0,1fr) 4em}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack th.f{display:block;border:0;padding:3px 0;width:auto;font-weight:600}.stack tr.sec th{padding-inline:0}.stack tr.gap td.go{background:none}#empty td{padding-inline-start:0}#empty td::before{display:none}}
 </style>
 </head>
 <body>
 <section class="band"><div class="wrap top">
 <div>
 <h1>How rrule-go compares</h1>
-<p class="lede">Each row is a recurrence feature: what {{.Compared.RFC}} says about it, then how {{.Compared.Dateutil}} and {{.Compared.RRuleGo}} handle it. Each rrule-go gap names the milestone that covers it; the <a href="{{.RoadmapURL}}">roadmap</a> describes the milestones.</p>
+<p class="lede">Each row is a recurrence feature: what {{.Compared.RFC}} says about it, then how {{.Compared.Dateutil}} and {{.Compared.RRuleGo}} handle it. Each rrule-go gap names its milestone, or says it is exploratory or not planned; the <a href="{{.RoadmapURL}}">roadmap</a> describes the milestones.</p>
 <p class="small">Checked on {{.Compared.Checked}} against {{.Compared.Dateutil}} and {{.Compared.RRuleGo}}. Later changes are not reflected until the next check. The inputs used are in <a href="{{.ProbesURL}}">tools/features/probe</a>. Rows marked “from source” were read from source, not run. This page is generated from <a href="{{.DataURL}}">docs/features.json</a>.</p>
 </div>
 <div>
@@ -70,7 +70,7 @@ td.f small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 <div class="tally">{{range .Tallies}}
 <div class="trow"><span>{{.Label}}</span><div class="bar" role="img" aria-label="{{.Yes}} supported, {{.Partial}} partial, {{.No}} missing, {{.NA}} not applicable">{{if .Yes}}<i class="yes" style="width:{{.YesPct}}%"></i>{{end}}{{if .Partial}}<i class="partial" style="width:{{.PartPct}}%"></i>{{end}}{{if .No}}<i class="no" style="width:{{.NoPct}}%"></i>{{end}}{{if .NA}}<i class="na" style="width:{{.NAPct}}%"></i>{{end}}</div><b>{{.Yes}} of {{.Total}}</b></div>{{end}}
 </div>
-<div class="key"><span class="m"><i class="d yes"></i>Supported</span><span class="m"><i class="d partial"></i>Partial or wrong</span><span class="m"><i class="d no"></i>Missing</span><span class="m"><i class="d na"></i>Not applicable</span></div>
+<div class="key"><span class="m"><i class="d yes"></i>Supported</span><span class="m"><i class="d partial"></i>Partial</span><span class="m"><i class="d no"></i>Missing</span><span class="m"><i class="d na"></i>Not applicable</span></div>
 <p class="small">Counts of the features listed here, not a measure of conformance. “RFC 5545 features” are the rows the RFC requires or allows.</p>
 </div>
 </div></section>
@@ -82,13 +82,13 @@ td.f small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 <button type="button" data-f="rfc" aria-pressed="false">RFC gaps only</button>
 <output id="count" aria-live="polite"></output>
 </div>
-<div class="scroll"><table class="stack">
-<thead><tr><th scope="col">Feature</th><th scope="col">{{.Compared.RFC}}</th><th scope="col">python-dateutil</th><th scope="col">rrule-go</th><th scope="col">Planned</th></tr></thead>
-{{range .Sections}}<tbody>
-<tr class="sec"><th colspan="5" scope="rowgroup">{{.Title}}</th></tr>{{range .Rows}}
-<tr class="row{{if .Gap}} gap{{end}}" data-gap="{{.Gap}}" data-rfcgap="{{.RFCGap}}"><td class="f">{{.Feature}}{{if .Detail}}<small>{{.Detail}}</small>{{end}}</td><td data-l="RFC 5545">{{.RFC}}</td><td data-l="python-dateutil">{{template "cell" .Dateutil}}</td><td class="go" data-l="rrule-go">{{template "cell" .RRuleGo}}</td><td class="plan" data-l="Planned">{{template "plan" .}}</td></tr>{{end}}
+<div class="scroll" tabindex="0" role="region" aria-label="Feature comparison table"><table class="stack" role="table" aria-label="Feature comparison: RFC 5545, python-dateutil and rrule-go">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Feature</th><th scope="col" role="columnheader">{{.Compared.RFC}}</th><th scope="col" role="columnheader">python-dateutil</th><th scope="col" role="columnheader">rrule-go</th><th scope="col" role="columnheader">Planned</th></tr></thead>
+{{range .Sections}}<tbody role="rowgroup">
+<tr class="sec" role="row"><th colspan="5" scope="colgroup" role="columnheader">{{.Title}}</th></tr>{{range .Rows}}
+<tr class="row{{if .Gap}} gap{{end}}" role="row" data-gap="{{.Gap}}" data-rfcgap="{{.RFCGap}}"><th class="f" scope="row" role="rowheader">{{.Feature}}{{if .Detail}}<small>{{.Detail}}</small>{{end}}</th><td role="cell" data-l="RFC 5545">{{.RFC}}</td><td role="cell" data-l="python-dateutil">{{template "cell" .Dateutil}}</td><td class="go" role="cell" data-l="rrule-go">{{template "cell" .RRuleGo}}</td><td class="plan" role="cell" data-l="Planned">{{template "plan" .}}</td></tr>{{end}}
 </tbody>{{end}}
-<tbody><tr id="empty" hidden><td colspan="5">No rows match this filter.</td></tr></tbody>
+<tbody role="rowgroup"><tr id="empty" role="row" hidden><td colspan="5" role="cell">No rows match this filter.</td></tr></tbody>
 </table></div>
 </div></section>
 
