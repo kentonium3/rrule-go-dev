@@ -1,0 +1,100 @@
+$ go test -count=1 -run 'TestYear0Frequencies/text/MONTHLY$' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Frequencies (0.00s)
+    --- FAIL: TestYear0Frequencies/text/MONTHLY (0.00s)
+panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]
+FAIL	github.com/kentonium3/rrule-go	0.003s
+FAIL
+$ go test -count=1 -run 'TestYear0Frequencies/text/WEEKLY$' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Frequencies (0.00s)
+    --- FAIL: TestYear0Frequencies/text/WEEKLY (0.00s)
+panic: runtime error: index out of range [1] with length 0 [recovered, repanicked]
+FAIL	github.com/kentonium3/rrule-go	0.004s
+FAIL
+$ go test -count=1 -run 'TestYear0Frequencies/text/YEARLY$' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Frequencies (0.00s)
+    --- FAIL: TestYear0Frequencies/text/YEARLY (0.00s)
+        rrule_year0_test.go:48: got [0001-01-01 00:00:00 +0000 UTC 0002-01-01 00:00:00 +0000 UTC 0003-01-01 00:00:00 +0000 UTC], want [0000-01-01 00:00:00 +0000 UTC 0001-01-01 00:00:00 +0000 UTC 0002-01-01 00:00:00 +0000 UTC]
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.001s
+FAIL
+$ go test -count=1 -run 'TestYear0Frequencies/text/DAILY$' ./   (v1.11.0 source + new test files)
+ok  	github.com/kentonium3/rrule-go	0.001s
+$ go test -count=1 -run 'TestYear0Frequencies/options/MONTHLY$' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Frequencies (0.00s)
+    --- FAIL: TestYear0Frequencies/options/MONTHLY (0.00s)
+panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]
+FAIL	github.com/kentonium3/rrule-go	0.004s
+FAIL
+$ go test -count=1 -run 'TestYear0Frequencies/options/WEEKLY$' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Frequencies (0.00s)
+    --- FAIL: TestYear0Frequencies/options/WEEKLY (0.00s)
+panic: runtime error: index out of range [1] with length 0 [recovered, repanicked]
+FAIL	github.com/kentonium3/rrule-go	0.004s
+FAIL
+$ go test -count=1 -run 'TestYear0Frequencies/options/YEARLY$' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Frequencies (0.00s)
+    --- FAIL: TestYear0Frequencies/options/YEARLY (0.00s)
+        rrule_year0_test.go:57: got [0001-01-01 00:00:00 +0000 UTC 0002-01-01 00:00:00 +0000 UTC 0003-01-01 00:00:00 +0000 UTC], want [0000-01-01 00:00:00 +0000 UTC 0001-01-01 00:00:00 +0000 UTC 0002-01-01 00:00:00 +0000 UTC]
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.002s
+FAIL
+$ go test -count=1 -run 'TestYear0IntoLaterYears' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0IntoLaterYears (0.00s)
+panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]
+FAIL	github.com/kentonium3/rrule-go	0.004s
+FAIL
+$ go test -count=1 -run 'TestZeroInstantOccurrence' ./   (v1.11.0 source + new test files)
+--- FAIL: TestZeroInstantOccurrence (0.00s)
+    --- FAIL: TestZeroInstantOccurrence/set_rrule_and_rdate (0.00s)
+        rrule_year0_test.go:94: got [0000-12-31 00:00:00 +0000 UTC 0001-01-01 00:00:00 +0000 UTC 0001-01-01 00:00:00 +0000 UTC 0001-01-02 00:00:00 +0000 UTC], want [0000-12-31 00:00:00 +0000 UTC 0001-01-01 00:00:00 +0000 UTC 0001-01-02 00:00:00 +0000 UTC]
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.001s
+FAIL
+$ go test -count=1 -run 'TestYear0MatchesYear2000' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0MatchesYear2000 (0.00s)
+    --- FAIL: TestYear0MatchesYear2000/plain/YEARLY/01-01T00 (0.00s)
+        rrule_year0_test.go:211: year 0: [0001-01-01 00:00:00 +0000 UTC 0002-01-01 00:00:00 +0000 UTC 0003-01-01 00:00:00 +0000 UTC 0004-01-01 00:00:00 +0000 UTC 0005-01-01 00:00:00 +0000 UTC 0006-01-01 00:00:00 +0000 UTC 0007-01-01 00:00:00 +0000 UTC 0008-01-01 00:00:00 +0000 UTC 0009-01-01 00:00:00 +0000 UTC 0010-01-01 00:00:00 +0000 UTC 0011-01-01 00:00:00 +0000 UTC 0012-01-01 00:00:00 +0000 UT
+            year 2000 moved back: [0000-01-01 00:00:00 +0000 UTC 0001-01-01 00:00:00 +0000 UTC 0002-01-01 00:00:00 +0000 UTC 0003-01-01 00:00:00 +0000 UTC 0004-01-01 00:00:00 +0000 UTC 0005-01-01 00:00:00 +0000 UTC 0006-01-01 00:00:00 +0000 UTC 0007-01-01 00:00:00 +0000 UTC 0008-01-01 00:00:00 +0000 UTC 0009-01-01 00:00:00 +0000 UTC 0010-01-01 00:00:00 +0000 UTC 0011-01-01 00:00:00 +0000 UTC 0012-
+    --- FAIL: TestYear0MatchesYear2000/plain/YEARLY/02-29T10 (0.00s)
+        rrule_year0_test.go:211: year 0: [0004-02-29 10:30:15 +0000 UTC 0008-02-29 10:30:15 +0000 UTC 0012-02-29 10:30:15 +0000 UTC 0016-02-29 10:30:15 +0000 UTC 0020-02-29 10:30:15 +0000 UTC 0024-02-29 10:30:15 +0000 UTC 0028-02-29 10:30:15 +0000 UTC 0032-02-29 10:30:15 +0000 UTC 0036-02-29 10:30:15 +0000 UTC 0040-02-29 10:30:15 +0000 UTC 0044-02-29 10:30:15 +0000 UTC 0048-02-29 10:30:15 +0000 UT
+            year 2000 moved back: [0000-02-29 10:30:15 +0000 UTC 0004-02-29 10:30:15 +0000 UTC 0008-02-29 10:30:15 +0000 UTC 0012-02-29 10:30:15 +0000 UTC 0016-02-29 10:30:15 +0000 UTC 0020-02-29 10:30:15 +0000 UTC 0024-02-29 10:30:15 +0000 UTC 0028-02-29 10:30:15 +0000 UTC 0032-02-29 10:30:15 +0000 UTC 0036-02-29 10:30:15 +0000 UTC 0040-02-29 10:30:15 +0000 UTC 0044-02-29 10:30:15 +0000 UTC 0048-
+    --- FAIL: TestYear0MatchesYear2000/plain/YEARLY/12-31T23 (0.00s)
+        rrule_year0_test.go:211: year 0: [0001-12-31 23:00:00 +0000 UTC 0002-12-31 23:00:00 +0000 UTC 0003-12-31 23:00:00 +0000 UTC 0004-12-31 23:00:00 +0000 UTC 0005-12-31 23:00:00 +0000 UTC 0006-12-31 23:00:00 +0000 UTC 0007-12-31 23:00:00 +0000 UTC 0008-12-31 23:00:00 +0000 UTC 0009-12-31 23:00:00 +0000 UTC 0010-12-31 23:00:00 +0000 UTC 0011-12-31 23:00:00 +0000 UTC 0012-12-31 23:00:00 +0000 UT
+            year 2000 moved back: [0000-12-31 23:00:00 +0000 UTC 0001-12-31 23:00:00 +0000 UTC 0002-12-31 23:00:00 +0000 UTC 0003-12-31 23:00:00 +0000 UTC 0004-12-31 23:00:00 +0000 UTC 0005-12-31 23:00:00 +0000 UTC 0006-12-31 23:00:00 +0000 UTC 0007-12-31 23:00:00 +0000 UTC 0008-12-31 23:00:00 +0000 UTC 0009-12-31 23:00:00 +0000 UTC 0010-12-31 23:00:00 +0000 UTC 0011-12-31 23:00:00 +0000 UTC 0012-
+    --- FAIL: TestYear0MatchesYear2000/plain/MONTHLY/01-01T00 (0.00s)
+panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]
+$ go test -count=1 -run 'TestYear0Easter' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Easter (0.00s)
+    rrule_year0_test.go:256: BYEASTER=0: got [0001-04-01 00:00:00 +0000 UTC 0002-04-14 00:00:00 +0000 UTC 0003-04-06 00:00:00 +0000 UTC], want [0000-04-09 00:00:00 +0000 UTC 0001-04-01 00:00:00 +0000 UTC 0002-04-14 00:00:00 +0000 UTC]
+    rrule_year0_test.go:264: BYEASTER=-2: got [0001-03-30 00:00:00 +0000 UTC 0002-04-12 00:00:00 +0000 UTC 0003-04-04 00:00:00 +0000 UTC], want [0000-04-07 00:00:00 +0000 UTC 0001-03-30 00:00:00 +0000 UTC 0002-04-12 00:00:00 +0000 UTC]
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.002s
+FAIL
+$ go test -count=1 -run 'TestYear0Horizon' ./   (v1.11.0 source + new test files)
+--- FAIL: TestYear0Horizon (0.00s)
+    rrule_year0_test.go:274: occurrences: year 0 292, year 2000 293; want 293 each
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.002s
+FAIL
+$ go test -count=1 -run 'TestFuzzIterateYear0Controls' ./   (v1.11.0 source + new test files)
+--- FAIL: TestFuzzIterateYear0Controls (0.00s)
+    --- FAIL: TestFuzzIterateYear0Controls/YEARLY (0.00s)
+        rrule_fuzz_test.go:386: positive control: [0001-01-01 10:00:00 +0000 UTC 0002-01-01 10:00:00 +0000 UTC 0003-01-01 10:00:00 +0000 UTC]
+    --- FAIL: TestFuzzIterateYear0Controls/MONTHLY (0.00s)
+panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]
+FAIL	github.com/kentonium3/rrule-go	0.003s
+FAIL
+$ go test -count=1 -run 'FuzzIterateYear0' ./   (v1.11.0 source + new test files)
+--- FAIL: TestFuzzIterateYear0Controls (0.00s)
+    --- FAIL: TestFuzzIterateYear0Controls/YEARLY (0.00s)
+        rrule_fuzz_test.go:386: positive control: [0001-01-01 10:00:00 +0000 UTC 0002-01-01 10:00:00 +0000 UTC 0003-01-01 10:00:00 +0000 UTC]
+    --- FAIL: TestFuzzIterateYear0Controls/MONTHLY (0.00s)
+panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]
+FAIL	github.com/kentonium3/rrule-go	0.003s
+FAIL
+$ go test -count=1 -run 'TestEmitZeroInstantOnce' ./   (v1.11.0 source + new test files, review 1 finding 4)
+--- FAIL: TestEmitZeroInstantOnce (0.00s)
+    rrule_year0_test.go:305: zero instant emitted twice: total 2, remaining 2, count left 3
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.001s
+FAIL

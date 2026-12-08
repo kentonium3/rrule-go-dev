@@ -1,0 +1,90 @@
+{
+  "baseline": "v1.11.0",
+  "provenance": {
+    "note": "Year-0 rows and near-year-0 controls for kentonium3/rrule-go#27. Expected values for overridden rows are in overrides.json, written by hand from the year-2000 reference."
+  },
+  "cases": [
+    {
+      "id": "y0-monthly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00000101T000000Z\nRRULE:FREQ=MONTHLY;COUNT=3"
+    },
+    {
+      "id": "y0-weekly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00000101T000000Z\nRRULE:FREQ=WEEKLY;COUNT=3"
+    },
+    {
+      "id": "y0-yearly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00000101T000000Z\nRRULE:FREQ=YEARLY;COUNT=3"
+    },
+    {
+      "id": "y0-daily",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00000101T000000Z\nRRULE:FREQ=DAILY;COUNT=3"
+    },
+    {
+      "id": "y0-monthly-first-monday",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00000101T000000Z\nRRULE:FREQ=MONTHLY;BYDAY=1MO;COUNT=3"
+    },
+    {
+      "id": "y0-yearly-leap-day",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00000101T000000Z\nRRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=29;COUNT=3"
+    },
+    {
+      "id": "y0-yearly-easter",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00000101T000000Z\nRRULE:FREQ=YEARLY;BYEASTER=0;COUNT=3"
+    },
+    {
+      "id": "y0-set-rdate-at-zero-instant",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00001231T000000Z\nRRULE:FREQ=DAILY;COUNT=3\nRDATE:00010101T000000Z",
+      "set": true
+    },
+    {
+      "id": "y0-set-exdate-at-zero-instant",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00001231T000000Z\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE:00010101T000000Z",
+      "set": true
+    },
+    {
+      "id": "ctl-y1-monthly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00010101T000001Z\nRRULE:FREQ=MONTHLY;COUNT=3"
+    },
+    {
+      "id": "ctl-y4-weekly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:00040101T000000Z\nRRULE:FREQ=WEEKLY;COUNT=3"
+    },
+    {
+      "id": "ctl-y400-yearly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:04000101T000000Z\nRRULE:FREQ=YEARLY;COUNT=3"
+    },
+    {
+      "id": "ctl-y400-monthly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:04000101T000000Z\nRRULE:FREQ=MONTHLY;BYDAY=1MO;COUNT=3"
+    },
+    {
+      "id": "ctl-y399-400-daily",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:03991231T000000Z\nRRULE:FREQ=DAILY;COUNT=3"
+    },
+    {
+      "id": "ctl-y399-400-yearly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:03990101T000000Z\nRRULE:FREQ=YEARLY;COUNT=3"
+    },
+    {
+      "id": "ctl-y2000-monthly",
+      "source": "crashes-and-races",
+      "rule": "DTSTART:20000101T000000Z\nRRULE:FREQ=MONTHLY;COUNT=3"
+    }
+  ]
+}

@@ -1,4 +1,20 @@
 {
+  "accept_commit": "360b529d752aee39bdb2f47b2ade2f5cd1653237",
+  "acceptance_history": [
+    {
+      "accept_commit": "360b529d752aee39bdb2f47b2ade2f5cd1653237",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-08T01:58:21.006933+00:00",
+      "accepted_by": "kgale",
+      "accepted_from_commit": "0d501cbd4bcac97ad75e6bd03cb8a96d26e9fbde"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-08T01:58:21.006933+00:00",
+  "accepted_by": "kgale",
+  "accepted_from_commit": "0d501cbd4bcac97ad75e6bd03cb8a96d26e9fbde",
+  "contracts": "none",
+  "contracts_rationale": "No interfaces are added or changed: the mission fixes iterator behaviour behind the existing exported API (spec C-001), so there is no contract to specify.",
   "create_return_branch": "fix/crashes-and-races",
   "created_at": "2026-12-07T23:39:29.886183+00:00",
   "flattened": false,
@@ -7,15 +23,24 @@
   "mission_base_sha": "b8c11422db6d59d9d9aacc9d9cf68789e807df64",
   "mission_branch": "kitty/mission-crashes-and-races-01M99E0V",
   "mission_id": "01M99E0VPP1M0K6843Y86WP87A",
-  "mission_number": null,
+  "mission_number": 8,
   "mission_slug": "crashes-and-races-01M99E0V",
   "mission_type": "software-dev",
   "pr_bound": true,
   "purpose_context": "Public kentonium3/rrule-go#27 (P1) and #28 (P2), milestone 1.11.1. A rule starting in year 0 panics for MONTHLY and WEEKLY and skips year 0 for YEARLY; iterating one RRule or Set from several goroutines races because Set.Iterator sorts its date slices in place and the RRule iterator writes an unused field. Golden baseline v1.11.0.",
   "purpose_tldr": "Fix the year-0 DTSTART panic and make concurrent iteration of one RRule or Set race-free, for patch release v1.11.1.",
   "slug": "crashes-and-races-01M99E0V",
+  "status_phase": "1",
   "target_branch": "fix/crashes-and-races",
   "topology": "single_branch",
-  "topology_settled": false,
+  "topology_decision": {
+    "code_lane_count": 2,
+    "from": "single_branch",
+    "rule": "wp_count_le_2",
+    "target_protected": false,
+    "to": "single_branch",
+    "wp_count": 2
+  },
+  "topology_settled": true,
   "topology_source": "default"
 }

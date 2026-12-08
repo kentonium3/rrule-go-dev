@@ -1,0 +1,4 @@
+     14 github.com/kentonium3/rrule-go.(*rIterator).emit()
+     14 github.com/kentonium3/rrule-go.(*rIterator).finish()
+      7 github.com/kentonium3/rrule-go.(*timeSlice).Swap()
+      7 github.com/kentonium3/rrule-go.timeSlice.Swap()

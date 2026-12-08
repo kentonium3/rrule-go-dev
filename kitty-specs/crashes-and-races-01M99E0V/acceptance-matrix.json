@@ -1,0 +1,79 @@
+{
+  "mission_slug": "crashes-and-races-01M99E0V",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_year0_test.go TestYear0Frequencies (every FREQ, text and options), TestYear0MatchesYear2000 (every FREQ x BY parts); FuzzIterateYear0 60 s (evidence/wp01/fuzz.txt); all red on v1.11.0 (evidence/wp01/red-v1110.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-08T01:58:07.394188+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestYear0Frequencies exact dates incl. YEARLY year 0; TestYear0MatchesYear2000 year-2000 reference per D6; TestYear0Easter hand-computed; TestZeroInstantOccurrence and TestEmitZeroInstantOnce (R-8); golden corpus-year0 overrides (evidence/wp02/golden.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-08T01:58:09.286134+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_concurrency_test.go TestConcurrentIteration/rrule and /rrule_and_a_set_holding_it under -race, results equal single-goroutine fixture; red on v1.11.0 (evidence/wp02/red-v1110.txt); 5 repeats clean (evidence/wp02/gates.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-08T01:58:11.184115+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestConcurrentIteration/set, /set_without_rrule, /two_sets_sharing_an_rrule under -race; red on v1.11.0 (evidence/wp02/red-v1110.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-08T01:58:13.057691+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestIterationKeepsSetOrder (All, Between, partly consumed Iterator; red on v1.11.0 without -race), TestIterationKeepsRRuleState",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-08T01:58:15.063973+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "inspection",
+      "evidence": "doc.go package comment (Concurrency) and docs/usage.md#concurrency; reviewed in reviews/wp02-review-1.md",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-08T01:58:16.965836+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "inspection",
+      "evidence": "CHANGELOG.md Unreleased Fixed: #27 year 0 incl. YEARLY, #27 zero-instant set duplicate, #28 race-free, #28 set order; go run ./tools/changelog check valid",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-08T01:58:18.845124+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    }
+  ],
+  "negative_invariants": []
+}

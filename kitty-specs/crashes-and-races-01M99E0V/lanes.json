@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "mission_slug": "crashes-and-races-01M99E0V",
+  "mission_id": "01M99E0VPP1M0K6843Y86WP87A",
+  "mission_branch": "kitty/mission-crashes-and-races-01M99E0V",
+  "target_branch": "fix/crashes-and-races",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "doc.go",
+        "docs/limitations.md",
+        "docs/repro/10-crashes-and-races/**",
+        "docs/usage.md",
+        "rrule.go",
+        "rrule_concurrency_test.go",
+        "rrule_fuzz_test.go",
+        "rrule_test.go",
+        "rrule_year0_test.go",
+        "rruleset.go"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-07T23:54:23.095315+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "a1407bc22ea4cf3af13cdd633f200a09b4505b92"
+}

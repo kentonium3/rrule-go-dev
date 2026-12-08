@@ -1,0 +1,25 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/466 completed
+fuzz: elapsed: 1s, gathering baseline coverage: 466/466 completed, now fuzzing with 32 workers
+fuzz: elapsed: 3s, execs: 875769 (291857/sec), new interesting: 4 (total: 470)
+fuzz: elapsed: 6s, execs: 1958803 (361012/sec), new interesting: 5 (total: 471)
+fuzz: elapsed: 9s, execs: 3032713 (357745/sec), new interesting: 7 (total: 473)
+fuzz: elapsed: 12s, execs: 4081897 (349934/sec), new interesting: 7 (total: 473)
+fuzz: elapsed: 15s, execs: 5147896 (355395/sec), new interesting: 7 (total: 473)
+fuzz: elapsed: 18s, execs: 6202521 (351525/sec), new interesting: 7 (total: 473)
+fuzz: elapsed: 21s, execs: 7269894 (355656/sec), new interesting: 7 (total: 473)
+fuzz: elapsed: 24s, execs: 8333703 (354680/sec), new interesting: 8 (total: 474)
+fuzz: elapsed: 27s, execs: 9397257 (354561/sec), new interesting: 8 (total: 474)
+fuzz: elapsed: 30s, execs: 10457781 (353572/sec), new interesting: 8 (total: 474)
+fuzz: elapsed: 33s, execs: 11514335 (352108/sec), new interesting: 8 (total: 474)
+fuzz: elapsed: 36s, execs: 12578947 (354925/sec), new interesting: 8 (total: 474)
+fuzz: elapsed: 39s, execs: 13619503 (346815/sec), new interesting: 9 (total: 475)
+fuzz: elapsed: 42s, execs: 14679641 (353425/sec), new interesting: 9 (total: 475)
+fuzz: elapsed: 45s, execs: 15740559 (353334/sec), new interesting: 9 (total: 475)
+fuzz: elapsed: 48s, execs: 16809177 (356455/sec), new interesting: 9 (total: 475)
+fuzz: elapsed: 51s, execs: 17869834 (353561/sec), new interesting: 9 (total: 475)
+fuzz: elapsed: 54s, execs: 18931235 (353817/sec), new interesting: 10 (total: 476)
+fuzz: elapsed: 57s, execs: 19986576 (351708/sec), new interesting: 10 (total: 476)
+fuzz: elapsed: 1m0s, execs: 21050903 (354830/sec), new interesting: 10 (total: 476)
+fuzz: elapsed: 1m0s, execs: 21050903 (0/sec), new interesting: 10 (total: 476)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.147s

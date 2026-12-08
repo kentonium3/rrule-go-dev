@@ -1,0 +1,29 @@
+$ go test -race -count=1 -run 'TestConcurrentIteration' ./   (v1.11.0 source + new test files)
+     16 WARNING: DATA RACE
+      2 FAIL
+      1 --- FAIL: TestConcurrentIteration (0.01s)
+      1 FAIL	github.com/kentonium3/rrule-go	0.021s
+$ go test -count=1 -run 'TestIterationKeeps' ./   (v1.11.0 source + new test files, no -race)
+--- FAIL: TestIterationKeepsSetOrder (0.00s)
+    --- FAIL: TestIterationKeepsSetOrder/All (0.00s)
+    --- FAIL: TestIterationKeepsSetOrder/Between (0.00s)
+    --- FAIL: TestIterationKeepsSetOrder/Iterator,_two_values (0.00s)
+--- PASS: TestIterationKeepsRRuleState (0.00s)
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.002s
+FAIL
+$ go test -race -count=1 -run 'TestConcurrentIteration/rrule' ./   (v1.11.0 source + new test files)
+      1 FAIL	github.com/kentonium3/rrule-go	0.018s
+     13 WARNING: DATA RACE
+$ go test -race -count=1 -run 'TestConcurrentIteration/set$' ./   (v1.11.0 source + new test files)
+      1 FAIL	github.com/kentonium3/rrule-go	0.010s
+      9 WARNING: DATA RACE
+$ go test -race -count=1 -run 'TestConcurrentIteration/set_without_rrule' ./   (v1.11.0 source + new test files)
+      1 FAIL	github.com/kentonium3/rrule-go	0.009s
+      6 WARNING: DATA RACE
+$ go test -race -count=1 -run 'TestConcurrentIteration/rrule_and_a_set_holding_it' ./   (v1.11.0 source + new test files)
+      1 FAIL	github.com/kentonium3/rrule-go	0.012s
+     13 WARNING: DATA RACE
+$ go test -race -count=1 -run 'TestConcurrentIteration/two_sets_sharing_an_rrule' ./   (v1.11.0 source + new test files)
+      1 FAIL	github.com/kentonium3/rrule-go	0.012s
+      9 WARNING: DATA RACE
