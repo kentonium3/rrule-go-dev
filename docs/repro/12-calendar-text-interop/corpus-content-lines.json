@@ -1,7 +1,7 @@
 {
  "baseline": "v1.11.1",
  "provenance": {
-  "note": "Content-line, resolver, DATE-value and RFC-rule rows for v1.12.0 (calendar-text interoperability). Expected results are in overrides.json, written by hand; same_as names an equivalent control row."
+  "note": "Content-line, resolver, DATE-value and RFC-rule rows for v1.12.0 (calendar-text interoperability). Expected results are in overrides.json, written by hand; same_as names an equivalent control row. Rows with source ascii-case-fold were added for v1.12.1 (ASCII-only case folding; RRULE without a colon)."
  },
  "cases": [
   {
@@ -423,6 +423,89 @@
    "id": "cl-e6-rdate",
    "source": "calendar-text-interop",
    "rule": "DTSTART:20260101T090000Z\nRDATE;X-A=\"a:20260105T090000Z",
+   "set": true
+  },
+  {
+   "id": "fold-nonascii-freq-rule",
+   "source": "ascii-case-fold",
+   "rule": "FREQ=DAıLY;COUNT=2"
+  },
+  {
+   "id": "fold-nonascii-byday-rule",
+   "source": "ascii-case-fold",
+   "rule": "FREQ=WEEKLY;BYDAY=ſU;COUNT=2"
+  },
+  {
+   "id": "fold-nonascii-wkst-rule",
+   "source": "ascii-case-fold",
+   "rule": "FREQ=WEEKLY;WKST=ſU;COUNT=2"
+  },
+  {
+   "id": "fold-nonascii-dtstart-part-rule",
+   "source": "ascii-case-fold",
+   "rule": "FREQ=DAILY;COUNT=2;DTſTART=20270101T090000Z"
+  },
+  {
+   "id": "fold-nonascii-until-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE:FREQ=DAILY;UNTıL=20270105T000000Z",
+   "set": true
+  },
+  {
+   "id": "fold-nonascii-freq-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE:FREQ=DAıLY;COUNT=2",
+   "set": true
+  },
+  {
+   "id": "fold-nonascii-property-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE:FREQ=DAILY;COUNT=1\nDTſTART:20270105T090000Z",
+   "set": true
+  },
+  {
+   "id": "nocolon-rule",
+   "source": "ascii-case-fold",
+   "rule": "RRULE;FREQ=DAILY;COUNT=2"
+  },
+  {
+   "id": "nocolon-param-rule",
+   "source": "ascii-case-fold",
+   "rule": "RRULE;X-A=1;FREQ=DAILY;COUNT=2"
+  },
+  {
+   "id": "nocolon-rule2",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE;FREQ=DAILY;COUNT=2"
+  },
+  {
+   "id": "nocolon-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE;FREQ=DAILY;COUNT=2",
+   "set": true
+  },
+  {
+   "id": "nocolon-param-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE;X-A=1;FREQ=DAILY;COUNT=2",
+   "set": true
+  },
+  {
+   "id": "fold-nonascii-param-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART;TZıD=America/New_York:20270101T090000\nRRULE:FREQ=DAILY;COUNT=1",
+   "set": true
+  },
+  {
+   "id": "nocolon-nested-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE:RRULE;FREQ=DAILY;COUNT=2",
+   "set": true
+  },
+  {
+   "id": "nocolon-nested-lower-set",
+   "source": "ascii-case-fold",
+   "rule": "DTSTART:20270101T090000Z\nRRULE:rrule;freq=daily;count=2",
    "set": true
   }
  ]
