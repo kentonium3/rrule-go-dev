@@ -31,8 +31,26 @@ valid rule instead of being rejected. It does not crash or hang. Low likelihood,
 the RFC and the rule that every change from v1.11.1 is listed, so it is in scope.
 
 **Fix.** Fold ASCII letters only (`a`-`z` to `A`-`Z`) wherever v1.12.0 upper-cases names,
-parameter names or values to compare them. Error texts that print upper-cased input keep their
-v1.11.1 form. Text with non-ASCII letters then fails exactly as in v1.11.1, with v1.11.1's text.
+parameter names or values to recognise them. The sites, in `str.go`: rule-part names and the
+FREQ, WKST, BYDAY, UNTIL and DTSTART values (`strToROptionWithLenient`); the VALUE parameter and
+date values (`parseDates`, `parseDtStart`); property names (`splitContentLine`); parameter names
+(`paramParts`); and the RRULE name in single-rule text (`ruleText`, now an ASCII-only
+comparison). The two `bad format` messages in `splitContentLine` only print an unparseable line,
+as v1.11.1 did, and keep `strings.ToUpper`. TZID values are never folded.
+
+**Result.** A name or value containing U+0131 or U+017F is no longer a keyword. It behaves as
+any other unrecognised name or value does in v1.12.0:
+- an unknown rule part or value is rejected (`unknown RRULE property: UNTıL`,
+  `undefined frequency: DAıLY`, `undefined weekday: ſU`);
+- an unknown parameter is ignored, as RFC 5545 requires, so `DTSTART;TZıD=America/New_York:…`
+  is read in the default location;
+- an unknown property in set text is ignored or rejected as in v1.12.0;
+- `VALUE=DATE-TıME` is an unsupported VALUE.
+
+**Diagnostics.** ASCII input keeps v1.12.0's results and error texts exactly; for example
+`FREQ=bogus` still reports `undefined frequency: BOGUS`. A rejected value that contains
+non-ASCII letters prints them as written instead of Unicode-upper-cased: `FREQ=é` reports
+`é` (v1.12.0 printed `É`).
 
 ## 2. An RRULE line without a colon
 
@@ -49,15 +67,26 @@ read as parameters.
 parameters: "as earlier versions passed it on". That matched v1.11.1's set parser, but v1.12.0
 also routes single-rule text through it.
 
-**Fix.**
-- Single-rule entry points: an RRULE line with parameters and no colon outside quotes fails
-  with v1.11.1's text, `wrong format`, in both modes. This includes
-  `RRULE;X-A=1;FREQ=…`, which v1.12.0 reports as `unknown RRULE property: X-A`.
-- Set text, default parsing: such a line fails with
+**Fix.** `propertyValue` reports a missing colon to its callers instead of passing the text on.
+Quote errors are lexed first and keep precedence: `RRULE;X-A="a:FREQ=DAILY` still reports
+`RRULE: unterminated quoted parameter value`. A quoted colon is not a separator
+(`RRULE;X-A="a:b";FREQ=DAILY` has no colon); a colon after quoted parameters is
+(`RRULE;X-A="a:b":FREQ=DAILY` is valid).
+- Single-rule entry points, both shapes (one RRULE line in `ruleText`; DTSTART plus RRULE lines
+  in the multi-line branch of `strToROption`), both modes: `wrong format`, v1.11.1's text. This
+  includes `RRULE;X-A=1;FREQ=…`, which v1.12.0 reports as `unknown RRULE property: X-A`.
+- Set text, `Lenient`: the legacy reading, as v1.11.1: the text after the name is parsed as the
+  rule, so `RRULE;FREQ=DAILY;COUNT=2` is accepted and `RRULE;X-A=1` still fails with
+  `unknown RRULE property: X-A`.
+- Set text, default parsing: the legacy reading first. If it fails, its error is returned
+  unchanged (v1.11.0's convention: errors earlier versions raised keep their text and do not
+  wrap). If it succeeds, the line fails with
   `invalid RRULE line "<line>": RRULE has no ':' before its value (RFC 5545 section 3.1)`,
-  wrapping `ErrNonConformingRule`, so the documented strict-then-lenient fallback still works.
-- Set text, `Lenient`: accepted as in v1.11.1, keeping the Lenient promise.
-- EXRULE is unchanged: it is ignored, and its legacy check keeps v1.11.1's behaviour.
+  wrapping `ErrNonConformingRule`, so the strict-then-lenient fallback still works.
+  `conformanceError` gains a section, defaulting to 3.3.10 so every existing text is unchanged,
+  and the `ErrNonConformingRule` doc comment names section 3.1 for this case.
+- EXRULE is unchanged: it is ignored, and its legacy check keeps the legacy reading and its
+  case-sensitive keys.
 
 This narrows what default parsing accepts in set text. The Vikunja lead is told before release
 (their filter refuses such text already).
@@ -68,7 +97,9 @@ the same RFC rule. Rejecting them in default parsing would be a separate decisio
 
 ## Acceptance
 
-- Each row of section 1 fails in both modes at every entry point, with v1.11.1's error text.
+- Each row of section 1 behaves as in the Result list, in both modes, at every entry point:
+  the single-rule shapes, `StrToRRuleSet`, `StrSliceToRRuleSet…`, `Parser.RRuleSet` and
+  `RRuleSetFromLines`, plus WKST, parameter names, VALUE, property names and RDATE/EXDATE values.
 - `freq=daily`, `byday=su` and the other ASCII lower-case forms still parse (v1.12.0 behaviour).
 - The section 2 table holds for every entry point and mode.
 - A test fails on v1.12.0 before each fix.
@@ -82,7 +113,8 @@ the same RFC rule. Rejecting them in default parsing would be a separate decisio
   single-rule section 2 rows must equal v1.11.1 without an override, and the default-mode set
   row gets an override. Because v1.12.0 passes this comparator with the same 73 overrides,
   passing it again proves every existing corpus row is unchanged from v1.12.0.
-- `FuzzParseContentLines`: its lower-case invariant applies to ASCII text only, and still holds.
+- `FuzzParseContentLines` keeps its ASCII, TZID, quote and EXRULE exclusions and runs for
+  60 s on the machine's Go (1.27); Go 1.16.15 runs the unit tests.
 - `go test ./...`, `-race`, `go vet`, gofmt, Go 1.16.15, changelog check.
 
 ## Changelog
@@ -92,4 +124,8 @@ the same RFC rule. Rejecting them in default parsing would be a separate decisio
 - single-rule text without a colon is rejected again, as in v1.11.1.
 
 `### Changed`:
-- default set parsing rejects an RRULE line without a colon; `Lenient` still accepts it.
+- default set parsing rejects an RRULE line without a colon; `Lenient` still accepts it;
+- a rejected value with non-ASCII letters prints them as written.
+
+Design reviewed 2026-12-12 by Codex (gpt-6.1-sol, read-only): four major and two minor findings,
+folded in above. The named point-cut agents are not available in this session.
