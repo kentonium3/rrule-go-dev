@@ -82,7 +82,13 @@ directives:
       as RFC 5545 section 3.3.10 requires (D17 (b), amended 2026-12-12 by D23);
       Lenient's change is a named exception to the Vikunja agreement that
       Lenient evaluates v1.10.0 input identically (D19 (a));
-      BYSECOND=60 is accepted and never occurs (D18). VTIMEZONE parsing, PERIOD
+      BYSECOND=60 is accepted and never occurs (D18). Any line break followed
+      by one space or tab is a fold in both modes, and an indented line after
+      an ignored line joins it (D24 (a), a named Lenient exception); a
+      date-only EXDATE excludes every occurrence on its date when DTSTART has
+      a time (D25 (b), a named Lenient exception); adding the resolver field
+      breaks unkeyed Parser{true} literals, disclosed with the keyed migration
+      (D26 (a)), all Kent 2026-12-12. VTIMEZONE parsing, PERIOD
       values and several RRULEs in one set are out of scope. The golden
       comparison may differ from v1.11.1 only for the listed changes. Notify
       the Vikunja lead of every acceptance change before release. Brief:

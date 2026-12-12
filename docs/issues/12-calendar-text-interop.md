@@ -45,6 +45,16 @@ Measured on main (v1.11.1 library code) on 2026-12-11, through `Parser{}.RRuleSe
 - **D18 (a).** BYSECOND=60 is accepted in both modes and produces no occurrences, because Go time
   has no leap seconds. BYSECOND=0,60 behaves like BYSECOND=0. A rule whose only seconds are 60 must
   terminate without occurrences: the plan proves this against the unreachable-set guard from v1.8.3.
+- **D24 (a), 2026-12-12.** Any line break (CRLF, LF or CR) followed by one space or tab is a fold, in
+  both modes. The only input whose result changes is a set in which an indented line follows a line
+  rrule-go ignores (an unknown property or EXRULE): it is now joined to that line. A named exception
+  to the Vikunja agreement; Vikunja unfolds CalDAV text itself and is unaffected.
+- **D25 (b), 2026-12-12.** A date-only EXDATE (VALUE=DATE, no TZID) excludes every occurrence on that
+  date, in the occurrence's zone, when DTSTART has a time. Today it matches nothing. libical and
+  ical.js do the same. A named exception to the Vikunja agreement; Vikunja refuses EXDATE on tasks.
+- **D26 (a), 2026-12-12.** Adding the resolver field to `Parser` stops unkeyed `Parser{true}`
+  literals from compiling; keyed `Parser{Lenient: true}` is unaffected. The changelog gives the
+  migration.
 
 ## Expected
 
@@ -76,8 +86,9 @@ Measured on main (v1.11.1 library code) on 2026-12-11, through `Parser{}.RRuleSe
 3. **DATE in sets.** How a DATE RDATE or EXDATE is represented without changing exported types, how
    a DATE EXDATE excludes an occurrence, and whether DATE and DATE-TIME values may mix in one set.
 4. **Strict versus Lenient.** Which of the new tolerances belong to both modes. Lenient must still
-   accept and evaluate identically everything v1.10.0 accepted, apart from D19's named exception
-   (time parts ignored with a DATE DTSTART).
+   accept and evaluate identically everything v1.10.0 accepted, apart from the named exceptions
+   D19 (time parts ignored with a DATE DTSTART), D24 (an indented line after an ignored line is
+   joined to it) and D25 (a date-only EXDATE with a timed DTSTART).
 5. **Case-insensitive values that change meaning.** Confirm no value is case-sensitive under the RFC
    (TZID values are case-sensitive names; X- values are opaque).
 6. **What stays out.** VTIMEZONE parsing, RDATE PERIOD values, and several RRULEs in one set remain
@@ -98,11 +109,13 @@ Measured on main (v1.11.1 library code) on 2026-12-11, through `Parser{}.RRuleSe
 
 ## Compatibility
 
-- **API:** existing exported identifiers and signatures unchanged. New: the TZID resolver.
+- **API:** existing exported identifiers and signatures unchanged. New: the TZID resolver. Unkeyed
+  `Parser{true}` literals stop compiling (D26 (a)).
 - **Golden comparison:** every rule and set gives byte-identical occurrences and `String()` output to
   v1.11.1, apart from the intended changes: input that is rejected today and accepted after; DATE
-  RDATE and EXDATE in `String()`; DATE-DTSTART rules with time parts (D17 (b), D19 (a)); and
-  BYSECOND=60.
+  RDATE and EXDATE in `String()`; DATE-DTSTART rules with time parts (D17 (b), D19 (a));
+  BYSECOND=60; date-only EXDATEs with a timed DTSTART (D25 (b)); and indented lines after ignored
+  lines (D24 (a)).
 - **Parsing:** acceptance widens in both modes; no form newly fails. Under
   the Vikunja agreement, tell the Vikunja lead the exact changes before the release.
 
