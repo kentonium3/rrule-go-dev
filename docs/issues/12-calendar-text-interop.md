@@ -33,13 +33,15 @@ Measured on main (v1.11.1 library code) on 2026-12-11, through `Parser{}.RRuleSe
 
 ## Decisions taken (Kent, 2026-12-11)
 
-- **D17 (a).** With a DATE DTSTART, the default parser rejects BYHOUR, BYMINUTE and BYSECOND, as
-  v1.11.0 does for other forbidden forms. Lenient accepts them and ignores them, so the occurrences
-  are the dates. The Lenient half changes the output of a form Lenient already accepts, which the
-  Vikunja agreement (Lenient evaluates v1.10.0 input identically for all of v1.x) does not allow
-  without an exception. That exception is decision D19, open; the plan must not depend on its answer
-  for anything else. Vikunja reports that this change alters none of its evaluations today: it strips
-  DTSTART itself and passes Lenient only the RRULE text.
+- **D17 (b), amended 2026-12-12 by D23.** With a DATE DTSTART, both modes accept BYHOUR, BYMINUTE
+  and BYSECOND and ignore them, so the occurrences are the dates. RFC 5545 §3.3.10 says these rule
+  parts "MUST NOT be specified" there and that they "MUST be ignored" when they are; this is why
+  v1.11.0 left the form out of its rejections. (D17 was first answered as (a), reject in the default
+  parser, on a card that wrongly presented (a) as the RFC reading.)
+- **D19 (a), 2026-12-12.** The change alters the output of a form Lenient already accepts, so it is
+  a named exception to the Vikunja agreement (Lenient evaluates v1.10.0 input identically for all of
+  v1.x). Vikunja reports that it alters none of its evaluations today: it strips DTSTART itself and
+  passes Lenient only the RRULE text.
 - **D18 (a).** BYSECOND=60 is accepted in both modes and produces no occurrences, because Go time
   has no leap seconds. BYSECOND=0,60 behaves like BYSECOND=0. A rule whose only seconds are 60 must
   terminate without occurrences: the plan proves this against the unreachable-set guard from v1.8.3.
@@ -74,8 +76,8 @@ Measured on main (v1.11.1 library code) on 2026-12-11, through `Parser{}.RRuleSe
 3. **DATE in sets.** How a DATE RDATE or EXDATE is represented without changing exported types, how
    a DATE EXDATE excludes an occurrence, and whether DATE and DATE-TIME values may mix in one set.
 4. **Strict versus Lenient.** Which of the new tolerances belong to both modes. Lenient must still
-   accept and evaluate identically everything v1.10.0 accepted, apart from D19's named exception if
-   Kent approves it.
+   accept and evaluate identically everything v1.10.0 accepted, apart from D19's named exception
+   (time parts ignored with a DATE DTSTART).
 5. **Case-insensitive values that change meaning.** Confirm no value is case-sensitive under the RFC
    (TZID values are case-sensitive names; X- values are opaque).
 6. **What stays out.** VTIMEZONE parsing, RDATE PERIOD values, and several RRULEs in one set remain
@@ -99,9 +101,9 @@ Measured on main (v1.11.1 library code) on 2026-12-11, through `Parser{}.RRuleSe
 - **API:** existing exported identifiers and signatures unchanged. New: the TZID resolver.
 - **Golden comparison:** every rule and set gives byte-identical occurrences and `String()` output to
   v1.11.1, apart from the intended changes: input that is rejected today and accepted after; DATE
-  RDATE and EXDATE in `String()`; DATE-DTSTART rules with time parts (D17, subject to D19); and
+  RDATE and EXDATE in `String()`; DATE-DTSTART rules with time parts (D17 (b), D19 (a)); and
   BYSECOND=60.
-- **Parsing:** acceptance widens in both modes, and the default parser rejects one more form. Under
+- **Parsing:** acceptance widens in both modes; no form newly fails. Under
   the Vikunja agreement, tell the Vikunja lead the exact changes before the release.
 
 ## Likelihood

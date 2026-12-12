@@ -78,9 +78,10 @@ directives:
       caller-supplied resolver maps TZIDs Go cannot load (an authorized exported
       addition; the plan justifies its shape); RDATE and EXDATE DATE values stay
       DATE; Set.String() output parses back. Kent's decisions: with a DATE
-      DTSTART the default parser rejects BYHOUR, BYMINUTE and BYSECOND and
-      Lenient ignores them (D17; the Lenient half awaits D19, an exception to
-      the Vikunja agreement that Lenient evaluates v1.10.0 input identically);
+      DTSTART both modes accept BYHOUR, BYMINUTE and BYSECOND and ignore them,
+      as RFC 5545 section 3.3.10 requires (D17 (b), amended 2026-12-12 by D23);
+      Lenient's change is a named exception to the Vikunja agreement that
+      Lenient evaluates v1.10.0 input identically (D19 (a));
       BYSECOND=60 is accepted and never occurs (D18). VTIMEZONE parsing, PERIOD
       values and several RRULEs in one set are out of scope. The golden
       comparison may differ from v1.11.1 only for the listed changes. Notify
