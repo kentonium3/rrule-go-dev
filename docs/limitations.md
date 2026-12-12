@@ -67,8 +67,9 @@ in the applicable parsing location. Read without a TZID, it is written back as a
 DATE, and as an EXDATE it excludes every occurrence on its date. An RDATE is
 written as a DATE only when its midnight is midnight in the zone of the set's
 DTSTART, because a DATE reads back in that zone; otherwise (a DTSTART given inside
-the RRULE in another zone, or one changed with `DTStart`) it is written as a UTC
-date-time. Read with a TZID
+the RRULE in another zone, or one changed with `DTStart`) it is written as a
+date-time in its own zone, as in earlier versions. If that zone has no loadable
+name, such as a fixed zone, the text does not parse back, as before. Read with a TZID
 it is written back as a midnight date-time, as in earlier versions. Dates added
 with `RDate`, `ExDate`, `SetRDates` or `SetExDates` are written as date-times.
 

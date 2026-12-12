@@ -46,8 +46,8 @@ not establish public availability. Future intentions belong in the
   `Set.String()` in that form instead of as a midnight date-time, so it reads back
   as a DATE value. An RDATE whose midnight differs from midnight in the set's
   DTSTART zone (for example beside a DTSTART given inside the RRULE in another
-  zone) is written as a UTC date-time instead, because a DATE would read back in
-  the DTSTART's zone. Values added
+  zone) is still written as a date-time in its own zone, as before, because a
+  DATE would read back in the DTSTART's zone. Values added
   with `RDate`, `ExDate`, `SetRDates` or `SetExDates` are written as before.
 - **With a DATE DTSTART, BYHOUR, BYMINUTE and BYSECOND have no effect**, as RFC
   5545 section 3.3.10 requires. `DTSTART;VALUE=DATE:20270101` with

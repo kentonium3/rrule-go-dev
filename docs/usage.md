@@ -106,7 +106,7 @@ names the TZID and both causes:
 
 An RDATE or EXDATE written as a DATE, without a TZID, is written back as a DATE
 (an RDATE only while its midnight is midnight in the zone of the set's DTSTART, in
-which a DATE reads back; otherwise it is written as a UTC date-time):
+which a DATE reads back; otherwise it is written as a date-time in its own zone):
 
 ```go
 set, _ := rrule.StrToRRuleSet("DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;VALUE=DATE:20260102")

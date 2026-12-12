@@ -296,7 +296,7 @@ func TestDateRDateFollowsWrittenAnchor(t *testing.T) {
 		}
 		want := s.All()
 		text := s.String()
-		if !strings.Contains(text, "RDATE:20260110T050000Z") || !strings.Contains(text, "EXDATE;VALUE=DATE:20260102") {
+		if !strings.Contains(text, "RDATE;TZID=America/New_York:20260110T000000") || !strings.Contains(text, "EXDATE;VALUE=DATE:20260102") {
 			t.Errorf("lenient=%v: text %q", p.Lenient, text)
 		}
 		again, err := p.RRuleSetFromLines(strings.Split(text, "\n"), ny)
@@ -329,23 +329,28 @@ func TestDateRDateFollowsWrittenAnchor(t *testing.T) {
 	}
 }
 
-// The fallback reads back whatever the reader's zones: a fixed zone or a
-// resolver-supplied zone is never named. A location equal to the DTSTART's
-// but not the same value keeps DATE.
+// The fallback keeps the RDATE's zone, so its date still meets a DATE
+// EXDATE, east of UTC and in year 0 too. A location equal to the DTSTART's
+// but not the same value keeps DATE. A resolver-supplied zone is resolved
+// again by the same Parser.
 func TestDateRDateFallbackReadsBack(t *testing.T) {
 	fixed := time.FixedZone("InternalEast", -5*3600)
-	etc, err := time.LoadLocation("Etc/UTC")
-	if err != nil {
-		t.Skip(err)
+	etc, err1 := time.LoadLocation("Etc/UTC")
+	tokyo, err2 := time.LoadLocation("Asia/Tokyo")
+	if err1 != nil || err2 != nil {
+		t.Skip(err1, err2)
 	}
 	for _, c := range []struct {
-		loc  *time.Location
-		want string
+		loc   *time.Location
+		lines []string
+		want  string
 	}{
-		{fixed, "RDATE:20260110T050000Z"},
-		{etc, "RDATE;VALUE=DATE:20260110"},
+		{etc, []string{"RDATE;VALUE=DATE:20260110"}, "RDATE;VALUE=DATE:20260110"},
+		{tokyo, []string{"RDATE;VALUE=DATE:20260110", "EXDATE;VALUE=DATE:20260110"}, "RDATE;TZID=Asia/Tokyo:20260110T000000"},
+		{tokyo, []string{"RDATE;VALUE=DATE:20260110", "EXDATE;VALUE=DATE:20260109"}, "RDATE;TZID=Asia/Tokyo:20260110T000000"},
+		{tokyo, []string{"RDATE;VALUE=DATE:00000101", "EXDATE;VALUE=DATE:00000101"}, "RDATE;TZID=Asia/Tokyo:00000101T000000"},
 	} {
-		lines := []string{"RRULE:FREQ=DAILY;COUNT=1;DTSTART=20260101T090000Z", "RDATE;VALUE=DATE:20260110"}
+		lines := append([]string{"RRULE:FREQ=DAILY;COUNT=1;DTSTART=20260101T090000Z"}, c.lines...)
 		s, err := Parser{}.RRuleSetFromLines(lines, c.loc)
 		if err != nil {
 			t.Fatal(err)

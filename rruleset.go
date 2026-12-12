@@ -64,8 +64,9 @@ func parsedAt(ps []*parsedTime, i int) *parsedTime {
 // EXDATE matches by civil date, so its zone does not matter. An RDATE keeps
 // DATE only when midnight on its date in the DTSTART's zone is the same
 // instant; otherwise (an inline DTSTART in another zone, or one set in code)
-// it is written as a UTC date-time, which reads back as that instant whatever
-// zone, resolver or default location the reader has.
+// it is written in its own zone as earlier versions did, which keeps its date
+// for DATE EXDATE matching. As before, a zone without a loadable name (a fixed
+// zone, say) does not read back from that form.
 func (set *Set) dateValueString(t time.Time, p *parsedTime, exdate bool) string {
 	if p.valid(t) {
 		tzid := p.tzid
@@ -78,7 +79,6 @@ func (set *Set) dateValueString(t time.Time, p *parsedTime, exdate bool) string 
 			if exdate || set.dtstart.IsZero() || set.readsBackAsDate(t, p) {
 				return ";VALUE=DATE:" + p.nominal.utc().Format(DateFormat)
 			}
-			return ":" + t.UTC().Format(DateTimeFormat)
 		case tzid != "" && p.form != timeFormUTC:
 			return ";TZID=" + tzidParam(tzid) + ":" + p.nominal.utc().Format(LocalDateTimeFormat)
 		}
