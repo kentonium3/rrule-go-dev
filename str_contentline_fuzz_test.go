@@ -6,13 +6,14 @@ package rrule
 import (
 	"encoding/json"
 	"io/ioutil"
+	"os"
 	"strings"
 	"testing"
 	"time"
 	"unicode/utf8"
 )
 
-// FuzzParseContentLines checks the content-line reader (research R-12) on
+// FuzzParseContentLines checks the content-line reader on
 // mutated calendar text, in both modes and through every entry point:
 //   - no input panics (rules are parsed and printed, not evaluated);
 //   - the CRLF form of LF text gives the same result;
@@ -20,18 +21,33 @@ import (
 //     nothing;
 //   - lower-case ASCII text gives the same result as the text, outside TZID
 //     and quoted values;
-//   - accepted sets with a DTSTART round-trip (R-10a).
+//   - accepted sets with a DTSTART round-trip.
 //
-// Seeds are the rows of every golden corpus. Run with
+// Seeds are the inline cases below and, where present, the rows of the golden
+// corpora, which live in the kentonium3/rrule-go-dev development repository.
+// Run with
 //
 //	go test -run=^$ -fuzz=FuzzParseContentLines -fuzztime=60s
 func FuzzParseContentLines(f *testing.F) {
+	for i, s := range []string{
+		"DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=3",
+		"DTSTART;TZID=\"America/New_York\":20260101T090000\nRRULE:FREQ=WEEK\n LY;BYDAY=MO,WE",
+		"dtstart;value=date:20260101\nrrule:freq=daily;count=2;byhour=9\nexdate;value=date:20260102",
+		"DTSTART;X-FOO=bar:20260101T090000Z\nRRULE;X-A=1:FREQ=MONTHLY;BYSECOND=0,60;COUNT=2",
+		"DTSTART:20260101T090000Z\nX-IGNORED:a\n b\nRDATE;VALUE=DATE:20260110,20260111",
+		"FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1;COUNT=2",
+	} {
+		f.Add(s, uint16(i*7), uint8(i))
+	}
 	for _, path := range []string{
 		"docs/repro/05-07-backlog/golden/corpus-forms.json",
 		"docs/repro/09-parser-conformance/corpus-conformance.json",
 		"docs/repro/12-calendar-text-interop/corpus-content-lines.json",
 	} {
 		b, err := ioutil.ReadFile(path)
+		if os.IsNotExist(err) {
+			continue
+		}
 		if err != nil {
 			f.Fatal(err)
 		}
@@ -132,8 +148,10 @@ func fuzzAccepted(result string) bool { return strings.HasPrefix(result, "ok ") 
 
 // fuzzOccurrences gives the first ten occurrences of a set with no RRULE.
 // A rule is not evaluated: a mutated rule whose BY parts never match scans
-// to the end of time even with a COUNT (a known limit, docs/issues/03), so
-// rules' occurrences are compared by the corpus round-trip test instead.
+// to the end of time even with a COUNT (a known limit; see "Search cost and
+// materialization" in docs/limitations.md), so rules' occurrences are compared
+// by the corpus round-trip test in the kentonium3/rrule-go-dev development
+// repository instead.
 func fuzzOccurrences(s *Set) string {
 	if s.GetRRule() != nil {
 		return "rule"
