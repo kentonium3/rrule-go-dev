@@ -316,9 +316,13 @@ func TestContentLineStillRejected(t *testing.T) {
 	rejected := []string{
 		// A lower-case VALUE that is still unsupported.
 		"DTSTART;value=period:20260101T090000Z\nRRULE:FREQ=DAILY",
-		// A TZID value keeps its case, and zone names are case-sensitive on
-		// the systems CI runs; only failure is asserted.
-		"DTSTART;TZID=america/new_YORK:20260101T090000\nRRULE:FREQ=DAILY",
+	}
+	// A TZID value keeps its case and goes to time.LoadLocation as written.
+	// Zone names are case-sensitive where the zone database is (Linux,
+	// Windows' embedded copy) but not on a case-insensitive file system such
+	// as macOS's default, so the parser must fail exactly when Go does.
+	if _, err := time.LoadLocation("america/new_YORK"); err != nil {
+		rejected = append(rejected, "DTSTART;TZID=america/new_YORK:20260101T090000\nRRULE:FREQ=DAILY")
 	}
 	for _, in := range rejected {
 		for _, m := range contentLineModes {
