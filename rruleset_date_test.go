@@ -384,8 +384,9 @@ func TestDateRDateFallbackReadsBack(t *testing.T) {
 	}
 }
 
-// A date the new DTSTART zone skipped would read back as another date and
-// escape a DATE EXDATE, so the RDATE keeps its own zone.
+// A date skipped in either zone would read back as another civil date and
+// change what a DATE EXDATE excludes, so the RDATE keeps its own zone. Apia
+// skipped 2011-12-30; Kiritimati's midnight that day is Apia's on the 29th.
 func TestDateRDateSkippedDateInAnchorZone(t *testing.T) {
 	k, err1 := time.LoadLocation("Pacific/Kiritimati")
 	a, err2 := time.LoadLocation("Pacific/Apia")
@@ -393,32 +394,34 @@ func TestDateRDateSkippedDateInAnchorZone(t *testing.T) {
 		t.Skip(err1, err2)
 	}
 	p := Parser{}
-	newSet := func() *Set {
-		s, err := p.RRuleSetFromLines([]string{"RDATE;VALUE=DATE:20111230", "EXDATE;VALUE=DATE:20111230"}, k)
+	for _, z := range []struct{ read, anchor *time.Location }{{k, a}, {a, k}} {
+		newSet := func() *Set {
+			s, err := p.RRuleSetFromLines([]string{"RDATE;VALUE=DATE:20111230", "EXDATE;VALUE=DATE:20111230"}, z.read)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return s
+		}
+		viaDTStart := newSet()
+		viaDTStart.DTStart(time.Date(2026, 1, 1, 9, 0, 0, 0, z.anchor))
+		viaRRule := newSet()
+		r, err := NewRRule(ROption{Freq: DAILY, Count: 1, Dtstart: time.Date(2026, 1, 1, 9, 0, 0, 0, z.anchor)})
 		if err != nil {
 			t.Fatal(err)
 		}
-		return s
-	}
-	viaDTStart := newSet()
-	viaDTStart.DTStart(time.Date(2026, 1, 1, 9, 0, 0, 0, a))
-	viaRRule := newSet()
-	r, err := NewRRule(ROption{Freq: DAILY, Count: 1, Dtstart: time.Date(2026, 1, 1, 9, 0, 0, 0, a)})
-	if err != nil {
-		t.Fatal(err)
-	}
-	viaRRule.RRule(r)
-	for name, s := range map[string]*Set{"DTStart": viaDTStart, "RRule": viaRRule} {
-		text := s.String()
-		if !strings.Contains(text, "RDATE;TZID=Pacific/Kiritimati:20111230T000000") {
-			t.Errorf("%s: text %q", name, text)
-		}
-		again, err := p.RRuleSetFromLines(strings.Split(text, "\n"), k)
-		if err != nil {
-			t.Fatalf("%s: %v", name, err)
-		}
-		if !sameInstants(again.All(), s.All()) {
-			t.Errorf("%s: round trip %v, want %v (text %q)", name, again.All(), s.All(), text)
+		viaRRule.RRule(r)
+		for name, s := range map[string]*Set{"DTStart": viaDTStart, "RRule": viaRRule} {
+			text := s.String()
+			if strings.Contains(text, "RDATE;VALUE=DATE") {
+				t.Errorf("%v->%v %s: text %q", z.read, z.anchor, name, text)
+			}
+			again, err := p.RRuleSetFromLines(strings.Split(text, "\n"), z.read)
+			if err != nil {
+				t.Fatalf("%v->%v %s: %v", z.read, z.anchor, name, err)
+			}
+			if !sameInstants(again.All(), s.All()) {
+				t.Errorf("%v->%v %s: round trip %v, want %v (text %q)", z.read, z.anchor, name, again.All(), s.All(), text)
+			}
 		}
 	}
 }
