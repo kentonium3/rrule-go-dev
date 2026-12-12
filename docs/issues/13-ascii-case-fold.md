@@ -77,6 +77,9 @@ Quote errors are lexed first and keep precedence: `RRULE;X-A="a:FREQ=DAILY` stil
 - Single-rule entry points, both shapes (one RRULE line in `ruleText`; DTSTART plus RRULE lines
   in the multi-line branch of `strToROption`), both modes: `wrong format`, v1.11.1's text. This
   includes `RRULE;X-A=1;FREQ=…`, which v1.12.0 reports as `unknown RRULE property: X-A`.
+- An RRULE value in set text that itself starts with `RRULE;` (`RRULE:RRULE;FREQ=DAILY`) is
+  single-rule text to the inner parse: `wrong format` in both modes, as v1.11.1 (v1.12.0
+  accepted it; found in the pre-merge review).
 - Set text, `Lenient`: the legacy reading, as v1.11.1: the text after the name is parsed as the
   rule, so `RRULE;FREQ=DAILY;COUNT=2` is accepted and `RRULE;X-A=1` still fails with
   `unknown RRULE property: X-A`.

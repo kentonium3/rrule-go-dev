@@ -33,7 +33,8 @@ not establish public availability. Future intentions belong in the
 - **An RRULE line without a colon is rejected again by `StrToRRule`,
   `StrToROption`, `Parser.RRule` and `Parser.ROption`.** v1.12.0 read
   `RRULE;FREQ=DAILY;COUNT=2` as a rule there; it fails with `wrong format`, as in
-  v1.11.1, in both parsing modes.
+  v1.11.1, in both parsing modes. The same holds for such a line inside an RRULE
+  value in set text (`RRULE:RRULE;FREQ=DAILY`), which v1.12.0 also accepted.
 
 ## [1.12.0] - 2026-12-12
 

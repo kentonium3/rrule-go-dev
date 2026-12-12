@@ -14,7 +14,9 @@ fall back to `Parser{Lenient: true}` as described under v1.11.0, or rewrite it w
 the colon. The single-rule functions reject it in both modes, as v1.11.1 did.
 
 Names and values with the letters `ı` (U+0131) or `ſ` (U+017F) no longer read as
-keywords. No calendar client writes them; nothing else changes.
+keywords. No calendar client writes them. An error that prints a rejected value
+with other non-ASCII letters now shows them as written (`undefined frequency: é`
+instead of `É`).
 
 ## v1.12.0: calendar text
 

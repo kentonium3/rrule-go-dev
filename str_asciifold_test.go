@@ -147,6 +147,18 @@ func TestRRuleWithoutColon(t *testing.T) {
 			t.Errorf("lenient=%v: set unterminated quote: %v", p.Lenient, err)
 		}
 	}
+	// An RRULE value that is itself RRULE text without a colon fails as in
+	// v1.11.1, in both modes and both set functions.
+	for _, p := range []Parser{{}, lenient} {
+		const in = "DTSTART:20270101T090000Z\nRRULE:RRULE;FREQ=DAILY;COUNT=2"
+		const want = `invalid RRULE line "RRULE:RRULE;FREQ=DAILY;COUNT=2": wrong format`
+		if _, err := p.RRuleSet(in); err == nil || err.Error() != want {
+			t.Errorf("lenient=%v nested RRULE: %v", p.Lenient, err)
+		}
+		if _, err := p.RRuleSetFromLines(strings.Split(in, "\n"), time.UTC); err == nil || err.Error() != want {
+			t.Errorf("lenient=%v nested RRULE from lines: %v", p.Lenient, err)
+		}
+	}
 	// EXRULE stays ignored, with its legacy reading.
 	for _, p := range []Parser{{}, lenient} {
 		if _, err := p.RRuleSet("DTSTART:20270101T090000Z\nRRULE:FREQ=DAILY;COUNT=1\nEXRULE;FREQ=DAILY"); err != nil {
