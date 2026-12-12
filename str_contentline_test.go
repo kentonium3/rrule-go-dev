@@ -578,3 +578,21 @@ func TestContentLineUnfoldsOnce(t *testing.T) {
 		}
 	}
 }
+
+// Continuation elements are joined once per logical line, so the work grows
+// linearly with the input.
+func TestElementLinesContinuationsLinear(t *testing.T) {
+	ss := []string{"X-IGNORED:"}
+	for i := 0; i < 2000; i++ {
+		ss = append(ss, " "+strings.Repeat("a", 74))
+	}
+	ss = append(ss, "RDATE:20260101T000000Z", " ", "\tb\r\nX-Y:1\r\n z")
+	lines := elementLines(ss)
+	if len(lines) != 3 || len(lines[0]) != len("X-IGNORED:")+2000*74 ||
+		lines[1] != "RDATE:20260101T000000Zb" || lines[2] != "X-Y:1z" {
+		t.Fatalf("lines %d %q %q", len(lines), lines[len(lines)-2], lines[len(lines)-1])
+	}
+	if allocs := testing.AllocsPerRun(5, func() { elementLines(ss) }); allocs > 50 {
+		t.Errorf("%v allocations for 2000 continuations", allocs)
+	}
+}

@@ -36,11 +36,11 @@ func (set *Set) Recurrence() []string {
 	}
 
 	for i, item := range set.rdate {
-		res = append(res, "RDATE"+set.dateValueString(item, parsedAt(set.rdateParsed, i)))
+		res = append(res, "RDATE"+set.dateValueString(item, parsedAt(set.rdateParsed, i), false))
 	}
 
 	for i, item := range set.exdate {
-		res = append(res, "EXDATE"+set.dateValueString(item, parsedAt(set.exdateParsed, i)))
+		res = append(res, "EXDATE"+set.dateValueString(item, parsedAt(set.exdateParsed, i), true))
 	}
 	return res
 }
@@ -59,7 +59,12 @@ func parsedAt(ps []*parsedTime, i int) *parsedTime {
 // same resolver. Everything else, UTC values included, is written as earlier
 // versions did. Metadata is used only while it still describes the stored
 // time.
-func (set *Set) dateValueString(t time.Time, p *parsedTime) string {
+//
+// A DATE value is read back in the zone of the DTSTART written before it. An
+// EXDATE matches by civil date, so its zone does not matter; an RDATE keeps
+// DATE only when it is in the DTSTART's zone (an inline DTSTART, or one set in
+// code, may differ) and is otherwise written as a date-time, as before.
+func (set *Set) dateValueString(t time.Time, p *parsedTime, exdate bool) string {
 	if p.valid(t) {
 		tzid := p.tzid
 		if p.form == timeFormFloating && set.parsedStart != nil && set.parsedStart.tzid != "" &&
@@ -67,7 +72,8 @@ func (set *Set) dateValueString(t time.Time, p *parsedTime) string {
 			tzid = set.parsedStart.tzid
 		}
 		switch {
-		case p.form == timeFormDate && !p.hasTZID:
+		case p.form == timeFormDate && !p.hasTZID &&
+			(exdate || set.dtstart.IsZero() || t.Location() == set.dtstart.Location()):
 			return ";VALUE=DATE:" + p.nominal.utc().Format(DateFormat)
 		case tzid != "" && p.form != timeFormUTC:
 			return ";TZID=" + tzidParam(tzid) + ":" + p.nominal.utc().Format(LocalDateTimeFormat)

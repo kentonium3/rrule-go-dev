@@ -64,7 +64,10 @@ with a space or tab).
 
 RDATE and EXDATE accept DATE and DATE-TIME values. A DATE value becomes midnight
 in the applicable parsing location. Read without a TZID, it is written back as a
-DATE, and as an EXDATE it excludes every occurrence on its date; read with a TZID
+DATE, and as an EXDATE it excludes every occurrence on its date. An RDATE is
+written as a DATE only when it is in the zone of the set's DTSTART, because a DATE
+reads back in that zone; otherwise (a DTSTART given inside the RRULE in another
+zone, or one changed with `DTStart`) it is written as a date-time. Read with a TZID
 it is written back as a midnight date-time, as in earlier versions. Dates added
 with `RDate`, `ExDate`, `SetRDates` or `SetExDates` are written as date-times.
 

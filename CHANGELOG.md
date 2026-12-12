@@ -44,8 +44,10 @@ not establish public availability. Future intentions belong in the
 - **DATE RDATE and EXDATE values are written as DATE.** A value read as
   `RDATE;VALUE=DATE:20260110` (without a TZID) is now written back by
   `Set.String()` in that form instead of as a midnight date-time, so it reads back
-  as a DATE value. Values added with `RDate`, `ExDate`, `SetRDates` or
-  `SetExDates` are written as before.
+  as a DATE value. An RDATE read in a zone other than the set's DTSTART (for
+  example beside a DTSTART given inside the RRULE) is still written as a
+  date-time, because a DATE would read back in the DTSTART's zone. Values added
+  with `RDate`, `ExDate`, `SetRDates` or `SetExDates` are written as before.
 - **With a DATE DTSTART, BYHOUR, BYMINUTE and BYSECOND have no effect**, as RFC
   5545 section 3.3.10 requires. `DTSTART;VALUE=DATE:20270101` with
   `RRULE:FREQ=DAILY;BYHOUR=9` now gives occurrences at midnight, not 09:00; the

@@ -273,3 +273,70 @@ func TestDateResolverInheritedZone(t *testing.T) {
 			"2026-01-01T09:00:00-05:00,2026-01-03T09:00:00-05:00,2026-01-10T09:00:00-05:00")
 	}
 }
+
+// A DATE RDATE is read in the location in force where it is parsed. When the
+// set's DTSTART is written in another zone (an inline DTSTART in a different
+// zone, or a DTSTART changed in code), writing the value as DATE would move
+// it, so it is written as a date-time, as v1.11.1 did. A DATE EXDATE matches
+// by civil date alone and stays DATE.
+func TestDateRDateFollowsWrittenAnchor(t *testing.T) {
+	ny, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Skip(err)
+	}
+	lines := []string{
+		"RRULE:FREQ=DAILY;COUNT=3;DTSTART=20260101T090000Z",
+		"RDATE;VALUE=DATE:20260110",
+		"EXDATE;VALUE=DATE:20260102",
+	}
+	for _, p := range []Parser{{}, {Lenient: true}} {
+		s, err := p.RRuleSetFromLines(lines, ny)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := s.All()
+		text := s.String()
+		if !strings.Contains(text, "RDATE;TZID=America/New_York:20260110T000000") || !strings.Contains(text, "EXDATE;VALUE=DATE:20260102") {
+			t.Errorf("lenient=%v: text %q", p.Lenient, text)
+		}
+		again, err := p.RRuleSetFromLines(strings.Split(text, "\n"), ny)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := again.All(); !sameInstants(got, want) {
+			t.Errorf("lenient=%v: round trip %v, want %v", p.Lenient, got, want)
+		}
+		if again.String() != text {
+			t.Errorf("lenient=%v: text not stable: %q then %q", p.Lenient, text, again.String())
+		}
+	}
+
+	// Changing the DTSTART zone in code after parsing.
+	s, err := StrToRRuleSet("DTSTART;TZID=America/New_York:20260101T090000\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;VALUE=DATE:20260110")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if text := s.String(); !strings.Contains(text, "RDATE;VALUE=DATE:20260110") {
+		t.Errorf("same zone: %q", text)
+	}
+	s.DTStart(time.Date(2026, 1, 1, 14, 0, 0, 0, time.UTC))
+	again, err := StrToRRuleSet(s.String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := again.All(), s.All(); !sameInstants(got, want) {
+		t.Errorf("after DTStart: round trip %v, want %v (text %q)", got, want, s.String())
+	}
+}
+
+func sameInstants(a, b []time.Time) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if !a[i].Equal(b[i]) {
+			return false
+		}
+	}
+	return true
+}

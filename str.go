@@ -1157,6 +1157,15 @@ func elementLines(ss []string) []string {
 		return ss
 	}
 	lines := make([]string, 0, len(ss))
+	// tail holds the continuations of the last line, joined once when the
+	// line ends, so many continuation elements cost linear time.
+	var tail []string
+	flush := func() {
+		if len(tail) > 0 {
+			lines[len(lines)-1] += strings.Join(tail, "")
+			tail = tail[:0]
+		}
+	}
 	for _, el := range ss {
 		switch {
 		case strings.HasSuffix(el, "\r\n"):
@@ -1167,19 +1176,24 @@ func elementLines(ss []string) []string {
 		continues := len(lines) > 0 && len(el) > 0 && (el[0] == ' ' || el[0] == '\t')
 		if !hasLineBreak(el) {
 			if continues {
-				lines[len(lines)-1] += el[1:]
+				tail = append(tail, el[1:])
 			} else {
+				flush()
 				lines = append(lines, el)
 			}
 			continue
 		}
 		parts := logicalLines(el)
 		if continues {
-			lines[len(lines)-1] += parts[0][1:]
+			tail = append(tail, parts[0][1:])
 			parts = parts[1:]
 		}
-		lines = append(lines, parts...)
+		if len(parts) > 0 {
+			flush()
+			lines = append(lines, parts...)
+		}
 	}
+	flush()
 	return lines
 }
 
