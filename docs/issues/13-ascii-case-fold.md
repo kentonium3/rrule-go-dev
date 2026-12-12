@@ -134,3 +134,19 @@ the same RFC rule. Rejecting them in default parsing would be a separate decisio
 
 Design reviewed 2026-12-12 by Codex (gpt-6.1-sol, read-only): four major and two minor findings,
 folded in above. The named point-cut agents are not available in this session.
+
+## Review record
+
+Vehicle: kitty-light. Implemented by Claude Opus 5.5 (claude-opus-5-5). Both review
+checkpoints were run by Codex (gpt-6.1-sol, read-only), a different vendor's model, on
+2026-12-12. The named point-cut agents were not available in this session.
+
+- Post-plan (design) review: four major and two minor findings, all folded into this brief.
+- Pre-merge review, round 1: one major and one minor finding. The major one, `RRULE:RRULE;FREQ=…`
+  in set text, was resolved by documenting and testing it: the patch gives v1.11.1's result.
+  The minor one was fixed in MIGRATION.md.
+- Pre-merge review, round 2: no findings.
+
+Evidence: the new tests fail on v1.12.0. Unit, `-race`, Go 1.16.15 and `go vet` pass. The
+golden comparator passes against v1.11.1 with 75 overrides (73 plus two). `FuzzParseContentLines`
+passed a 60 s run (18.4M executions).
