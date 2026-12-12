@@ -25,7 +25,10 @@ error, occurrences and exhaustion.
   content-line form, resolver rows, DATE RDATE and EXDATE rows (a date-only EXDATE against
   timed occurrences, in UTC, New York and HOURLY), DATE-DTSTART rules with time parts for each
   frequency, BYSECOND=60 for each frequency and ending, an indented line after an ignored
-  line, and unterminated quoted values.
+  line, and unterminated quoted values. Rows with source `ascii-case-fold` were added for
+  v1.12.1: names and values with U+0131 or U+017F, and RRULE lines without a colon; all but
+  two equal v1.11.1 and are not listed. v1.12.0 passes with the other 73 overrides, so a
+  candidate that passes shows every earlier row unchanged from v1.12.0.
 - `overrides.json`: the rows expected to change, each with its reason. Expected results are
   written by hand from RFC 5545 and the specification's scenarios; where a row is an
   equivalent form of a control row, `same_as` names the control, and the row must equal the

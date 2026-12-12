@@ -44,7 +44,9 @@ any other unrecognised name or value does in v1.12.0:
   `undefined frequency: DAıLY`, `undefined weekday: ſU`);
 - an unknown parameter is ignored, as RFC 5545 requires, so `DTSTART;TZıD=America/New_York:…`
   is read in the default location;
-- an unknown property in set text is ignored or rejected as in v1.12.0;
+- an unknown property in set text is ignored, as `DTéSTART:` is in v1.11.1 and v1.12.0.
+  (v1.11.1 rejected `DTſTART:` before any DTSTART line, but only because it upper-cased the
+  whole line and garbled the name; after a DTSTART line it ignored it.)
 - `VALUE=DATE-TıME` is an unsupported VALUE.
 
 **Diagnostics.** ASCII input keeps v1.12.0's results and error texts exactly; for example

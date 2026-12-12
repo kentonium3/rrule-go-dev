@@ -570,6 +570,28 @@
     "2027-01-15T00:00:00Z",
     "2027-01-22T00:00:00Z"
    ]
+  },
+  {
+   "id": "nocolon-set",
+   "modes": [
+    "default"
+   ],
+   "reason": "v1.12.1: default set parsing rejects an RRULE line with no colon before its value (RFC 5545 section 3.1); Lenient reads it as v1.11.1 did",
+   "expected_error": "invalid RRULE line \"RRULE;FREQ=DAILY;COUNT=2\": RRULE has no ':' before its value (RFC 5545 section 3.1)",
+   "expected_string": "",
+   "expected_occurrences": [],
+   "expected_exhausted": false,
+   "expected_nonconforming": true
+  },
+  {
+   "id": "fold-nonascii-param-set",
+   "reason": "v1.12.1: TZıD is not TZID (ASCII-only case folding), so it is an unknown parameter, which v1.12.0 ignores (RFC 5545 section 3.2): DTSTART is floating, read in the default location; v1.11.1 rejected every unknown parameter",
+   "expected_error": "",
+   "expected_string": "DTSTART:20270101T090000\nRRULE:FREQ=DAILY;COUNT=1",
+   "expected_occurrences": [
+    "2027-01-01T09:00:00Z"
+   ],
+   "expected_exhausted": true
   }
  ]
 }
