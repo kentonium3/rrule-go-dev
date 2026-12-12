@@ -61,9 +61,11 @@ func parsedAt(ps []*parsedTime, i int) *parsedTime {
 // time.
 //
 // A DATE value is read back in the zone of the DTSTART written before it. An
-// EXDATE matches by civil date, so its zone does not matter; an RDATE keeps
-// DATE only when it is in the DTSTART's zone (an inline DTSTART, or one set in
-// code, may differ) and is otherwise written as a date-time, as before.
+// EXDATE matches by civil date, so its zone does not matter. An RDATE keeps
+// DATE only when midnight on its date in the DTSTART's zone is the same
+// instant; otherwise (an inline DTSTART in another zone, or one set in code)
+// it is written as a UTC date-time, which reads back as that instant whatever
+// zone, resolver or default location the reader has.
 func (set *Set) dateValueString(t time.Time, p *parsedTime, exdate bool) string {
 	if p.valid(t) {
 		tzid := p.tzid
@@ -72,14 +74,24 @@ func (set *Set) dateValueString(t time.Time, p *parsedTime, exdate bool) string 
 			tzid = set.parsedStart.tzid
 		}
 		switch {
-		case p.form == timeFormDate && !p.hasTZID &&
-			(exdate || set.dtstart.IsZero() || t.Location() == set.dtstart.Location()):
-			return ";VALUE=DATE:" + p.nominal.utc().Format(DateFormat)
+		case p.form == timeFormDate && !p.hasTZID:
+			if exdate || set.dtstart.IsZero() || set.readsBackAsDate(t, p) {
+				return ";VALUE=DATE:" + p.nominal.utc().Format(DateFormat)
+			}
+			return ":" + t.UTC().Format(DateTimeFormat)
 		case tzid != "" && p.form != timeFormUTC:
 			return ";TZID=" + tzidParam(tzid) + ":" + p.nominal.utc().Format(LocalDateTimeFormat)
 		}
 	}
 	return timeToRFCDatetimeStr(t)
+}
+
+// readsBackAsDate reports whether a DATE RDATE, written as DATE, reads back
+// as the stored instant: midnight on its date in the DTSTART's zone.
+func (set *Set) readsBackAsDate(t time.Time, p *parsedTime) bool {
+	loc := set.dtstart.Location()
+	return t.Location() == loc ||
+		time.Date(p.nominal.year, p.nominal.month, p.nominal.day, 0, 0, 0, 0, loc).Equal(t)
 }
 
 // affectsOutput reports whether an RDATE or EXDATE value's metadata can

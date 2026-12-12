@@ -296,7 +296,7 @@ func TestDateRDateFollowsWrittenAnchor(t *testing.T) {
 		}
 		want := s.All()
 		text := s.String()
-		if !strings.Contains(text, "RDATE;TZID=America/New_York:20260110T000000") || !strings.Contains(text, "EXDATE;VALUE=DATE:20260102") {
+		if !strings.Contains(text, "RDATE:20260110T050000Z") || !strings.Contains(text, "EXDATE;VALUE=DATE:20260102") {
 			t.Errorf("lenient=%v: text %q", p.Lenient, text)
 		}
 		again, err := p.RRuleSetFromLines(strings.Split(text, "\n"), ny)
@@ -326,6 +326,56 @@ func TestDateRDateFollowsWrittenAnchor(t *testing.T) {
 	}
 	if got, want := again.All(), s.All(); !sameInstants(got, want) {
 		t.Errorf("after DTStart: round trip %v, want %v (text %q)", got, want, s.String())
+	}
+}
+
+// The fallback reads back whatever the reader's zones: a fixed zone or a
+// resolver-supplied zone is never named. A location equal to the DTSTART's
+// but not the same value keeps DATE.
+func TestDateRDateFallbackReadsBack(t *testing.T) {
+	fixed := time.FixedZone("InternalEast", -5*3600)
+	etc, err := time.LoadLocation("Etc/UTC")
+	if err != nil {
+		t.Skip(err)
+	}
+	for _, c := range []struct {
+		loc  *time.Location
+		want string
+	}{
+		{fixed, "RDATE:20260110T050000Z"},
+		{etc, "RDATE;VALUE=DATE:20260110"},
+	} {
+		lines := []string{"RRULE:FREQ=DAILY;COUNT=1;DTSTART=20260101T090000Z", "RDATE;VALUE=DATE:20260110"}
+		s, err := Parser{}.RRuleSetFromLines(lines, c.loc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := s.String()
+		if !strings.Contains(text, c.want) {
+			t.Errorf("%v: text %q, want %s", c.loc, text, c.want)
+		}
+		again, err := Parser{}.RRuleSetFromLines(strings.Split(text, "\n"), c.loc)
+		if err != nil {
+			t.Fatalf("%v: %v", c.loc, err)
+		}
+		if !sameInstants(again.All(), s.All()) {
+			t.Errorf("%v: round trip %v, want %v", c.loc, again.All(), s.All())
+		}
+	}
+
+	// A resolver-backed DTSTART replaced in code.
+	p := Parser{Resolver: TZIDResolverFunc(func(string) (*time.Location, error) { return fixed, nil })}
+	s, err := p.RRuleSet("DTSTART;TZID=Custom:20260101T090000\nRRULE:FREQ=DAILY;COUNT=1\nRDATE;VALUE=DATE:20260110")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.DTStart(time.Date(2026, 1, 1, 9, 0, 0, 0, time.UTC))
+	again, err := p.RRuleSet(s.String())
+	if err != nil {
+		t.Fatalf("%q: %v", s.String(), err)
+	}
+	if !sameInstants(again.All(), s.All()) {
+		t.Errorf("resolver: round trip %v, want %v (text %q)", again.All(), s.All(), s.String())
 	}
 }
 

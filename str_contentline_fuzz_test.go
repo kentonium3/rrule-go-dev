@@ -85,8 +85,9 @@ func FuzzParseContentLines(f *testing.F) {
 
 			// Lower case, where it cannot touch a TZID value, a quoted value
 			// or a multi-byte character. EXRULE is left out: its ignored
-			// legacy check keeps case-sensitive keys on purpose.
-			upper := strings.ToUpper(text)
+			// legacy check keeps case-sensitive keys on purpose. The names are
+			// looked for after unfolding, as a fold may split them.
+			upper := strings.ToUpper(strings.Join(logicalLines(text), "\n"))
 			if fuzzASCII(text) && !strings.Contains(upper, "TZID") && !strings.Contains(upper, "EXRULE") && !strings.Contains(text, `"`) {
 				if got := fuzzResult(p, strings.ToLower(text)); fuzzAccepted(got) != fuzzAccepted(want) ||
 					fuzzAccepted(want) && got != want {
