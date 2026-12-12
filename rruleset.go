@@ -87,11 +87,17 @@ func (set *Set) dateValueString(t time.Time, p *parsedTime, exdate bool) string 
 }
 
 // readsBackAsDate reports whether a DATE RDATE, written as DATE, reads back
-// as the stored instant: midnight on its date in the DTSTART's zone.
+// as the stored instant on the same date: midnight on its date in the
+// DTSTART's zone. A date that zone skipped normalizes to another date and does
+// not qualify, because DATE EXDATEs match by date.
 func (set *Set) readsBackAsDate(t time.Time, p *parsedTime) bool {
 	loc := set.dtstart.Location()
-	return t.Location() == loc ||
-		time.Date(p.nominal.year, p.nominal.month, p.nominal.day, 0, 0, 0, 0, loc).Equal(t)
+	if t.Location() == loc {
+		return true
+	}
+	m := time.Date(p.nominal.year, p.nominal.month, p.nominal.day, 0, 0, 0, 0, loc)
+	y, mo, d := m.Date()
+	return m.Equal(t) && y == p.nominal.year && mo == p.nominal.month && d == p.nominal.day
 }
 
 // affectsOutput reports whether an RDATE or EXDATE value's metadata can
