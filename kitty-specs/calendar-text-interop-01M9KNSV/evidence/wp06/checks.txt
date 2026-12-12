@@ -1,0 +1,9 @@
+$ go run ./tools/changelog check
+CHANGELOG.md: valid
+$ go test ./...
+ok  	github.com/kentonium3/rrule-go	0.765s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.003s
+ok  	github.com/kentonium3/rrule-go/tools/features	0.015s
+$ go vet ./...
+vet-ok
+gofmt: []

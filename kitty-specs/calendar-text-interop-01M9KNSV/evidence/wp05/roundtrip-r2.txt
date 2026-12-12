@@ -1,0 +1,2 @@
+    str_roundtrip_test.go:92: round trip: 1167 sets compared in full, 23 by String() only; full by location: map[fixed:22 named:34 tzif:22 utc:1089]
+ok  	github.com/kentonium3/rrule-go	0.101s

@@ -1,0 +1,232 @@
+=== RUN   TestContentLineSets
+=== RUN   TestContentLineSets/crlf/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineSets/crlf/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineSets/fold-crlf-space/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;\r\n COUNT=2\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineSets/fold-crlf-space/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;\r\n COUNT=2\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineSets/lower-case/default
+    str_contentline_test.go:137: RRuleSet("dtstart:20260101t090000z\nrrule:freq=daily;count=2"): DTSTART: DTSTART: parsing time "20260101t090000z" as "20060102T150405Z": cannot parse "t090000z" as "T"
+=== RUN   TestContentLineSets/lower-case/lenient
+    str_contentline_test.go:137: RRuleSet("dtstart:20260101t090000z\nrrule:freq=daily;count=2"): DTSTART: DTSTART: parsing time "20260101t090000z" as "20060102T150405Z": cannot parse "t090000z" as "T"
+=== RUN   TestContentLineSets/x-param/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;X-FOO=bar:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART unsupported parameter: X-FOO=bar
+=== RUN   TestContentLineSets/x-param/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;X-FOO=bar:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART unsupported parameter: X-FOO=bar
+=== RUN   TestContentLineSets/quoted-tzid/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;TZID=\"America/New_York\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: unknown time zone "America/New_York"
+=== RUN   TestContentLineSets/quoted-tzid/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;TZID=\"America/New_York\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: unknown time zone "America/New_York"
+=== RUN   TestContentLineSets/bare-cr/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\rRRULE:FREQ=DAILY;COUNT=2\r"): DTSTART: DTSTART unsupported parameter: 20260101T090000ZRRULE
+=== RUN   TestContentLineSets/bare-cr/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\rRRULE:FREQ=DAILY;COUNT=2\r"): DTSTART: DTSTART unsupported parameter: 20260101T090000ZRRULE
+=== RUN   TestContentLineSets/mixed-endings/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2\nEXDATE:20260102T090000Z\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineSets/mixed-endings/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2\nEXDATE:20260102T090000Z\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineSets/fold-lf-space/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=WEEKLY;BYDAY=MO,\n WE;COUNT=4"): invalid RRULE line "RRULE:FREQ=WEEKLY;BYDAY=MO,": undefined weekday: 
+=== RUN   TestContentLineSets/fold-lf-space/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=WEEKLY;BYDAY=MO,\n WE;COUNT=4"): invalid RRULE line "RRULE:FREQ=WEEKLY;BYDAY=MO,": undefined weekday: 
+=== RUN   TestContentLineSets/fold-cr-tab/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\rRRULE:FREQ=WEEKLY;BYDAY=MO,\r\tWE;COUNT=4"): DTSTART: DTSTART unsupported parameter: 20260101T090000ZRRULE
+=== RUN   TestContentLineSets/fold-cr-tab/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\rRRULE:FREQ=WEEKLY;BYDAY=MO,\r\tWE;COUNT=4"): DTSTART: DTSTART unsupported parameter: 20260101T090000ZRRULE
+=== RUN   TestContentLineSets/fold-in-tzid/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;TZID=America/New_\r\n York:20260101T090000\r\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART: parsing time "TZID=America/New_\x0d" as "20060102T150405Z": cannot parse "TZID=America/New_\x0d" as "2006"
+=== RUN   TestContentLineSets/fold-in-tzid/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;TZID=America/New_\r\n York:20260101T090000\r\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART: parsing time "TZID=America/New_\x0d" as "20060102T150405Z": cannot parse "TZID=America/New_\x0d" as "2006"
+=== RUN   TestContentLineSets/fold-after-name/default
+    str_contentline_test.go:137: RRuleSet("DTSTART\r\n ;TZID=America/New_York:20260101T090000\r\nRRULE:FREQ=DAILY;COUNT=2"): bad format DTSTART
+=== RUN   TestContentLineSets/fold-after-name/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART\r\n ;TZID=America/New_York:20260101T090000\r\nRRULE:FREQ=DAILY;COUNT=2"): bad format DTSTART
+=== RUN   TestContentLineSets/fold-utf8-split/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;X-NAME=\"Caf\xc3\r\n \xa9\":20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART: parsing time "X-NAME=\"Caf\xc3\x0d" as "20060102T150405Z": cannot parse "X-NAME=\"Caf\xc3\x0d" as "2006"
+=== RUN   TestContentLineSets/fold-utf8-split/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;X-NAME=\"Caf\xc3\r\n \xa9\":20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART: parsing time "X-NAME=\"Caf\xc3\x0d" as "20060102T150405Z": cannot parse "X-NAME=\"Caf\xc3\x0d" as "2006"
+=== RUN   TestContentLineSets/wkst-byday-lower/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\nRRULE:freq=monthly;wkst=su;byday=-1su;count=3"): invalid RRULE line "RRULE:freq=monthly;wkst=su;byday=-1su;count=3": unknown RRULE property: freq
+=== RUN   TestContentLineSets/wkst-byday-lower/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\nRRULE:freq=monthly;wkst=su;byday=-1su;count=3"): invalid RRULE line "RRULE:freq=monthly;wkst=su;byday=-1su;count=3": unknown RRULE property: freq
+=== RUN   TestContentLineSets/tzid-param-lower/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;tzid=America/New_York:20260101T090000\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART unsupported parameter: tzid=America/New_York
+=== RUN   TestContentLineSets/tzid-param-lower/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;tzid=America/New_York:20260101T090000\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART unsupported parameter: tzid=America/New_York
+=== RUN   TestContentLineSets/value-date-lower/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;value=date:20260101\nRRULE:FREQ=DAILY;COUNT=3"): DTSTART: DTSTART unsupported parameter: value=date
+=== RUN   TestContentLineSets/value-date-lower/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;value=date:20260101\nRRULE:FREQ=DAILY;COUNT=3"): DTSTART: DTSTART unsupported parameter: value=date
+=== RUN   TestContentLineSets/unknown-params-everywhere/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;FOO=bar:20260101T090000Z\nRRULE;X-A=b:FREQ=DAILY;COUNT=3\nRDATE;X-B=c;FOO=d:20260110T090000Z\nEXDATE;LANGUAGE=en:20260102T090000Z"): DTSTART: DTSTART unsupported parameter: FOO=bar
+=== RUN   TestContentLineSets/unknown-params-everywhere/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;FOO=bar:20260101T090000Z\nRRULE;X-A=b:FREQ=DAILY;COUNT=3\nRDATE;X-B=c;FOO=d:20260110T090000Z\nEXDATE;LANGUAGE=en:20260102T090000Z"): DTSTART: DTSTART unsupported parameter: FOO=bar
+=== RUN   TestContentLineSets/quoted-x-param/default
+    str_contentline_test.go:137: RRuleSet("DTSTART;X-A=\"a;b:c,d\":20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART bad format
+=== RUN   TestContentLineSets/quoted-x-param/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART;X-A=\"a;b:c,d\":20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"): DTSTART: DTSTART bad format
+=== RUN   TestContentLineSets/repeated-tzid/default
+=== RUN   TestContentLineSets/repeated-tzid/lenient
+=== RUN   TestContentLineSets/indented-rrule-after-dtstart/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;\n\tCOUNT=2"): bad format COUNT=2
+=== RUN   TestContentLineSets/indented-rrule-after-dtstart/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;\n\tCOUNT=2"): bad format COUNT=2
+=== RUN   TestContentLineSets/trailing-space/default
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z \nRRULE:FREQ=DAILY;COUNT=2 "): DTSTART: DTSTART: parsing time "20260101T090000Z ": extra text: " "
+=== RUN   TestContentLineSets/trailing-space/lenient
+    str_contentline_test.go:137: RRuleSet("DTSTART:20260101T090000Z \nRRULE:FREQ=DAILY;COUNT=2 "): DTSTART: DTSTART: parsing time "20260101T090000Z ": extra text: " "
+--- FAIL: TestContentLineSets (0.00s)
+    --- FAIL: TestContentLineSets/crlf/default (0.00s)
+    --- FAIL: TestContentLineSets/crlf/lenient (0.00s)
+    --- FAIL: TestContentLineSets/fold-crlf-space/default (0.00s)
+    --- FAIL: TestContentLineSets/fold-crlf-space/lenient (0.00s)
+    --- FAIL: TestContentLineSets/lower-case/default (0.00s)
+    --- FAIL: TestContentLineSets/lower-case/lenient (0.00s)
+    --- FAIL: TestContentLineSets/x-param/default (0.00s)
+    --- FAIL: TestContentLineSets/x-param/lenient (0.00s)
+    --- FAIL: TestContentLineSets/quoted-tzid/default (0.00s)
+    --- FAIL: TestContentLineSets/quoted-tzid/lenient (0.00s)
+    --- FAIL: TestContentLineSets/bare-cr/default (0.00s)
+    --- FAIL: TestContentLineSets/bare-cr/lenient (0.00s)
+    --- FAIL: TestContentLineSets/mixed-endings/default (0.00s)
+    --- FAIL: TestContentLineSets/mixed-endings/lenient (0.00s)
+    --- FAIL: TestContentLineSets/fold-lf-space/default (0.00s)
+    --- FAIL: TestContentLineSets/fold-lf-space/lenient (0.00s)
+    --- FAIL: TestContentLineSets/fold-cr-tab/default (0.00s)
+    --- FAIL: TestContentLineSets/fold-cr-tab/lenient (0.00s)
+    --- FAIL: TestContentLineSets/fold-in-tzid/default (0.00s)
+    --- FAIL: TestContentLineSets/fold-in-tzid/lenient (0.00s)
+    --- FAIL: TestContentLineSets/fold-after-name/default (0.00s)
+    --- FAIL: TestContentLineSets/fold-after-name/lenient (0.00s)
+    --- FAIL: TestContentLineSets/fold-utf8-split/default (0.00s)
+    --- FAIL: TestContentLineSets/fold-utf8-split/lenient (0.00s)
+    --- FAIL: TestContentLineSets/wkst-byday-lower/default (0.00s)
+    --- FAIL: TestContentLineSets/wkst-byday-lower/lenient (0.00s)
+    --- FAIL: TestContentLineSets/tzid-param-lower/default (0.00s)
+    --- FAIL: TestContentLineSets/tzid-param-lower/lenient (0.00s)
+    --- FAIL: TestContentLineSets/value-date-lower/default (0.00s)
+    --- FAIL: TestContentLineSets/value-date-lower/lenient (0.00s)
+    --- FAIL: TestContentLineSets/unknown-params-everywhere/default (0.00s)
+    --- FAIL: TestContentLineSets/unknown-params-everywhere/lenient (0.00s)
+    --- FAIL: TestContentLineSets/quoted-x-param/default (0.00s)
+    --- FAIL: TestContentLineSets/quoted-x-param/lenient (0.00s)
+    --- PASS: TestContentLineSets/repeated-tzid/default (0.00s)
+    --- PASS: TestContentLineSets/repeated-tzid/lenient (0.00s)
+    --- FAIL: TestContentLineSets/indented-rrule-after-dtstart/default (0.00s)
+    --- FAIL: TestContentLineSets/indented-rrule-after-dtstart/lenient (0.00s)
+    --- FAIL: TestContentLineSets/trailing-space/default (0.00s)
+    --- FAIL: TestContentLineSets/trailing-space/lenient (0.00s)
+=== RUN   TestContentLineFoldKeepsSecondSpace
+    str_contentline_test.go:154: default: single-space fold: DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+    str_contentline_test.go:154: lenient: single-space fold: DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+--- FAIL: TestContentLineFoldKeepsSecondSpace (0.00s)
+=== RUN   TestContentLineFromLinesContinuation
+    str_contentline_test.go:173: RRuleSetFromLines(["DTSTART:20260101T090000Z" "RRULE:FREQ=WEEKLY;BYDAY=MO," " WE;COUNT=4"]): invalid RRULE line "RRULE:FREQ=WEEKLY;BYDAY=MO,": undefined weekday: 
+--- FAIL: TestContentLineFromLinesContinuation (0.00s)
+=== RUN   TestContentLineRuleEntryPoints
+=== RUN   TestContentLineRuleEntryPoints/lower-bare/default
+    str_contentline_test.go:204: ROption("freq=daily;count=2;dtstart=20260101t090000z"): unknown RRULE property: freq
+=== RUN   TestContentLineRuleEntryPoints/lower-bare/lenient
+    str_contentline_test.go:204: ROption("freq=daily;count=2;dtstart=20260101t090000z"): unknown RRULE property: freq
+=== NAME  TestContentLineRuleEntryPoints
+    str_contentline_test.go:224: lower-bare: StrToRRule: unknown RRULE property: freq
+    str_contentline_test.go:227: lower-bare: StrToROption: unknown RRULE property: freq
+    str_contentline_test.go:230: lower-bare: StrToROptionInLocation: unknown RRULE property: freq
+=== RUN   TestContentLineRuleEntryPoints/lower-prefixed/default
+    str_contentline_test.go:204: ROption("rrule:freq=daily;count=2;dtstart=20260101t090000z"): unknown RRULE property: rrule:freq
+=== RUN   TestContentLineRuleEntryPoints/lower-prefixed/lenient
+    str_contentline_test.go:204: ROption("rrule:freq=daily;count=2;dtstart=20260101t090000z"): unknown RRULE property: rrule:freq
+=== NAME  TestContentLineRuleEntryPoints
+    str_contentline_test.go:224: lower-prefixed: StrToRRule: unknown RRULE property: rrule:freq
+    str_contentline_test.go:227: lower-prefixed: StrToROption: unknown RRULE property: rrule:freq
+    str_contentline_test.go:230: lower-prefixed: StrToROptionInLocation: unknown RRULE property: rrule:freq
+=== RUN   TestContentLineRuleEntryPoints/trailing-crlf/default
+=== RUN   TestContentLineRuleEntryPoints/trailing-crlf/lenient
+=== RUN   TestContentLineRuleEntryPoints/rrule-param/default
+    str_contentline_test.go:204: ROption("RRULE;X-A=1:FREQ=DAILY;COUNT=2;DTSTART=20260101T090000Z"): wrong format
+=== RUN   TestContentLineRuleEntryPoints/rrule-param/lenient
+    str_contentline_test.go:204: ROption("RRULE;X-A=1:FREQ=DAILY;COUNT=2;DTSTART=20260101T090000Z"): wrong format
+=== NAME  TestContentLineRuleEntryPoints
+    str_contentline_test.go:224: rrule-param: StrToRRule: wrong format
+    str_contentline_test.go:227: rrule-param: StrToROption: wrong format
+    str_contentline_test.go:230: rrule-param: StrToROptionInLocation: wrong format
+=== RUN   TestContentLineRuleEntryPoints/two-line-crlf/default
+    str_contentline_test.go:204: ROption("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineRuleEntryPoints/two-line-crlf/lenient
+    str_contentline_test.go:204: ROption("DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=2\r\n"): DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== NAME  TestContentLineRuleEntryPoints
+    str_contentline_test.go:224: two-line-crlf: StrToRRule: DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+    str_contentline_test.go:227: two-line-crlf: StrToROption: DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+    str_contentline_test.go:230: two-line-crlf: StrToROptionInLocation: DTSTART: DTSTART: parsing time "20260101T090000Z\x0d": extra text: "\x0d"
+=== RUN   TestContentLineRuleEntryPoints/two-line-folded/default
+    str_contentline_test.go:204: ROption("DTSTART;TZID=\"America/New_York\";X-A=b:20260101T090000\r\nrrule:freq=daily;\r\n count=2"): invalid RRULE string
+=== RUN   TestContentLineRuleEntryPoints/two-line-folded/lenient
+    str_contentline_test.go:204: ROption("DTSTART;TZID=\"America/New_York\";X-A=b:20260101T090000\r\nrrule:freq=daily;\r\n count=2"): invalid RRULE string
+=== NAME  TestContentLineRuleEntryPoints
+    str_contentline_test.go:224: two-line-folded: StrToRRule: invalid RRULE string
+    str_contentline_test.go:227: two-line-folded: StrToROption: invalid RRULE string
+    str_contentline_test.go:230: two-line-folded: StrToROptionInLocation: invalid RRULE string
+=== RUN   TestContentLineRuleEntryPoints/two-line-lower-date/default
+    str_contentline_test.go:204: ROption("dtstart;value=date:20260101\nrrule:freq=daily;count=2"): DTSTART: DTSTART unsupported parameter: value=date
+=== RUN   TestContentLineRuleEntryPoints/two-line-lower-date/lenient
+    str_contentline_test.go:204: ROption("dtstart;value=date:20260101\nrrule:freq=daily;count=2"): DTSTART: DTSTART unsupported parameter: value=date
+=== NAME  TestContentLineRuleEntryPoints
+    str_contentline_test.go:224: two-line-lower-date: StrToRRule: DTSTART: DTSTART unsupported parameter: value=date
+    str_contentline_test.go:227: two-line-lower-date: StrToROption: DTSTART: DTSTART unsupported parameter: value=date
+    str_contentline_test.go:230: two-line-lower-date: StrToROptionInLocation: DTSTART: DTSTART unsupported parameter: value=date
+=== RUN   TestContentLineRuleEntryPoints/fold-in-value/default
+    str_contentline_test.go:204: ROption("FREQ=WEEKLY;BYDAY=MO,\r\n WE;COUNT=4;DTSTART=20260101T090000Z"): bad format FREQ=WEEKLY;BYDAY=MO,
+=== RUN   TestContentLineRuleEntryPoints/fold-in-value/lenient
+    str_contentline_test.go:204: ROption("FREQ=WEEKLY;BYDAY=MO,\r\n WE;COUNT=4;DTSTART=20260101T090000Z"): bad format FREQ=WEEKLY;BYDAY=MO,
+=== NAME  TestContentLineRuleEntryPoints
+    str_contentline_test.go:224: fold-in-value: StrToRRule: bad format FREQ=WEEKLY;BYDAY=MO,
+    str_contentline_test.go:227: fold-in-value: StrToROption: bad format FREQ=WEEKLY;BYDAY=MO,
+    str_contentline_test.go:230: fold-in-value: StrToROptionInLocation: bad format FREQ=WEEKLY;BYDAY=MO,
+--- FAIL: TestContentLineRuleEntryPoints (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/lower-bare/default (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/lower-bare/lenient (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/lower-prefixed/default (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/lower-prefixed/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/trailing-crlf/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/trailing-crlf/lenient (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/rrule-param/default (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/rrule-param/lenient (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/two-line-crlf/default (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/two-line-crlf/lenient (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/two-line-folded/default (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/two-line-folded/lenient (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/two-line-lower-date/default (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/two-line-lower-date/lenient (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/fold-in-value/default (0.00s)
+    --- FAIL: TestContentLineRuleEntryPoints/fold-in-value/lenient (0.00s)
+=== RUN   TestContentLineHelpers
+    str_contentline_test.go:251: StrToDtStart("TZID=\"America/New_York\":20260101T090000") = 0001-01-01 00:00:00 +0000 UTC, unknown time zone "America/New_York"; want 2026-01-01 09:00:00 -0500 EST
+    str_contentline_test.go:251: StrToDtStart("tzid=America/New_York:20260101T090000") = 0001-01-01 00:00:00 +0000 UTC, DTSTART unsupported parameter: tzid=America/New_York; want 2026-01-01 09:00:00 -0500 EST
+    str_contentline_test.go:251: StrToDtStart("X-FOO=bar:20260101T090000Z") = 0001-01-01 00:00:00 +0000 UTC, DTSTART unsupported parameter: X-FOO=bar; want 2026-01-01 09:00:00 +0000 UTC
+    str_contentline_test.go:251: StrToDtStart("20260101t090000z") = 0001-01-01 00:00:00 +0000 UTC, DTSTART: parsing time "20260101t090000z" as "20060102T150405Z": cannot parse "t090000z" as "T"; want 2026-01-01 09:00:00 +0000 UTC
+    str_contentline_test.go:251: StrToDtStart("20260101T090000Z\r\n") = 0001-01-01 00:00:00 +0000 UTC, DTSTART: parsing time "20260101T090000Z\x0d\x0a": extra text: "\x0d\x0a"; want 2026-01-01 09:00:00 +0000 UTC
+    str_contentline_test.go:270: StrToDates("TZID=\"America/New_York\";X-A=b:20260101T090000,20260102T090000") = [], bad dates param: unknown time zone "America/New_York"; want [2026-01-01 09:00:00 -0500 EST 2026-01-02 09:00:00 -0500 EST]
+    str_contentline_test.go:270: StrToDates("TZID=\"America/New_York\";X-A=b:20260101T090000,20260102T090000") = [], bad dates param: unknown time zone "America/New_York"; want [2026-01-01 09:00:00 -0500 EST 2026-01-02 09:00:00 -0500 EST]
+    str_contentline_test.go:270: StrToDates("value=date-time:20260101t090000z") = [], bad dates param: unsupported: value=date-time; want [2026-01-01 09:00:00 +0000 UTC]
+    str_contentline_test.go:270: StrToDates("value=date-time:20260101t090000z") = [], bad dates param: unsupported: value=date-time; want [2026-01-01 09:00:00 +0000 UTC]
+    str_contentline_test.go:270: StrToDates("VALUE=DATE:20260101\r\n") = [], strToTime failed: parsing time "20260101\x0d\x0a" as "20060102T150405Z": cannot parse "\x0d\x0a" as "T"; want [2026-01-01 00:00:00 +0000 UTC]
+    str_contentline_test.go:270: StrToDates("VALUE=DATE:20260101\r\n") = [], strToTime failed: parsing time "20260101\x0d\x0a" as "20060102T150405Z": cannot parse "\x0d\x0a" as "T"; want [2026-01-01 00:00:00 +0000 UTC]
+--- FAIL: TestContentLineHelpers (0.00s)
+=== RUN   TestContentLineStillRejected
+--- PASS: TestContentLineStillRejected (0.00s)
+=== RUN   TestContentLineIndentedAfterIgnoredLine
+    str_contentline_test.go:336: default: invalid RRULE line " RRULE:FREQ=DAILY;COUNT=2": unknown RRULE property: :FREQ
+--- FAIL: TestContentLineIndentedAfterIgnoredLine (0.00s)
+=== RUN   TestContentLineNonASCIIName
+    str_contentline_test.go:368: default: "ɐ:" panicked: runtime error: slice bounds out of range [4:3]
+    str_contentline_test.go:368: lenient: "ɐ:" panicked: runtime error: slice bounds out of range [4:3]
+    str_contentline_test.go:368: default: "ɐɐɐ:x" panicked: runtime error: slice bounds out of range [10:8]
+    str_contentline_test.go:368: lenient: "ɐɐɐ:x" panicked: runtime error: slice bounds out of range [10:8]
+    str_contentline_test.go:368: default: "DTSTART:20260101T090000Z\nɐ:" panicked: runtime error: slice bounds out of range [4:3]
+    str_contentline_test.go:368: lenient: "DTSTART:20260101T090000Z\nɐ:" panicked: runtime error: slice bounds out of range [4:3]
+--- FAIL: TestContentLineNonASCIIName (0.00s)
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.003s
+FAIL

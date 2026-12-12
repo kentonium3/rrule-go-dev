@@ -1,0 +1,10 @@
+go version go1.25.14 linux/amd64
+ok  	github.com/kentonium3/rrule-go	0.630s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.004s
+ok  	github.com/kentonium3/rrule-go/tools/features	0.007s
+ok  	github.com/kentonium3/rrule-go	149.145s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	1.016s
+ok  	github.com/kentonium3/rrule-go/tools/features	1.051s
+vet-ok
+gofmt: []
+ok  	github.com/kentonium3/rrule-go	0.500s

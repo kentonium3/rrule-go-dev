@@ -1,0 +1,13 @@
+--- FAIL: TestRoundTripCorpora (0.10s)
+    str_roundtrip_test.go:63: cl-resolver-floating-set lenient=false: reparse of "DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=CustomEast:20260110T090000": strToDates failed: bad dates param: TZID "CustomEast": unknown tim
+    str_roundtrip_test.go:63: cl-resolver-floating-set lenient=true: reparse of "DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=CustomEast:20260110T090000": strToDates failed: bad dates param: TZID "CustomEast": unknown time
+    str_roundtrip_test.go:75: cl-resolver-utc-value-set lenient=false: occurrences changed for "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=Eastern Standard Time:20260110T090000\nEXDATE;TZID=Eastern Standard Time:20260102T090000":
+         first 2026-01-01T09:00:00Z,2026-01-10T09:00:00Z
+        second 2026-01-01T09:00:00Z,2026-01-02T09:00:00Z,2026-01-10T09:00:00-05:00
+    str_roundtrip_test.go:75: cl-resolver-utc-value-set lenient=true: occurrences changed for "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=Eastern Standard Time:20260110T090000\nEXDATE;TZID=Eastern Standard Time:20260102T090000":
+         first 2026-01-01T09:00:00Z,2026-01-10T09:00:00Z
+        second 2026-01-01T09:00:00Z,2026-01-02T09:00:00Z,2026-01-10T09:00:00-05:00
+    str_roundtrip_test.go:80: round trip: 1115 sets compared in full, 23 by String() only
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.105s
+FAIL

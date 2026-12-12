@@ -1,0 +1,28 @@
+=== RUN   TestResolverStory2
+--- PASS: TestResolverStory2 (0.00s)
+=== RUN   TestResolverNilLocation
+--- PASS: TestResolverNilLocation (0.00s)
+=== RUN   TestResolverNotCalledForLoadableNames
+--- PASS: TestResolverNotCalledForLoadableNames (0.00s)
+=== RUN   TestResolverSpecialNames
+--- PASS: TestResolverSpecialNames (0.00s)
+=== RUN   TestResolverEveryPath
+--- PASS: TestResolverEveryPath (0.00s)
+=== RUN   TestParserComparable
+--- PASS: TestParserComparable (0.00s)
+=== RUN   TestResolverConcurrent
+--- PASS: TestResolverConcurrent (0.01s)
+=== RUN   ExampleParser
+--- PASS: ExampleParser (0.00s)
+=== RUN   ExampleParser_resolver
+--- PASS: ExampleParser_resolver (0.00s)
+=== RUN   ExampleRRule
+--- PASS: ExampleRRule (0.00s)
+=== RUN   ExampleSet
+--- PASS: ExampleSet (0.00s)
+=== RUN   ExampleStrToRRule
+--- PASS: ExampleStrToRRule (0.00s)
+=== RUN   ExampleStrToRRuleSet
+--- PASS: ExampleStrToRRuleSet (0.00s)
+PASS
+ok  	github.com/kentonium3/rrule-go	0.016s

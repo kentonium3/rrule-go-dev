@@ -1,0 +1,11 @@
+=== RUN   TestContentLineExruleKeysKeepCase
+    str_contentline_test.go:442: default: RRuleSet: EXRULE: DTSTART conflicts with shared DTSTART
+    str_contentline_test.go:442: lenient: RRuleSet: EXRULE: DTSTART conflicts with shared DTSTART
+--- FAIL: TestContentLineExruleKeysKeepCase (0.00s)
+=== RUN   TestElementLinesPlainInputNotCopied
+    str_contentline_test.go:461: plain input was copied
+    str_contentline_test.go:464: elementLines allocates 1 times on plain input
+--- FAIL: TestElementLinesPlainInputNotCopied (0.00s)
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.004s
+FAIL

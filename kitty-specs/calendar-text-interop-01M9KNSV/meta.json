@@ -1,0 +1,47 @@
+{
+  "accept_commit": "02955a0879a4605aa7fd1542e8b4ec2310c8423e",
+  "acceptance_history": [
+    {
+      "accept_commit": "02955a0879a4605aa7fd1542e8b4ec2310c8423e",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-12T05:34:40.843557+00:00",
+      "accepted_by": "kgale",
+      "accepted_from_commit": "51aaf228bfce1247778d3d214a1500ed2dee09bf"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-12T05:34:40.843557+00:00",
+  "accepted_by": "kgale",
+  "accepted_from_commit": "51aaf228bfce1247778d3d214a1500ed2dee09bf",
+  "coordination_branch": "kitty/mission-calendar-text-interop-01M9KNSV",
+  "create_return_branch": "feat/calendar-text-interop",
+  "created_at": "2026-12-11T23:07:53.565453+00:00",
+  "flattened": false,
+  "friendly_name": "Calendar-text interoperability",
+  "mid8": "01M9KNSV",
+  "mission_base_sha": "d003af4e81d82a5981527a2535c1cc41e7f1ef96",
+  "mission_branch": "kitty/mission-calendar-text-interop-01M9KNSV",
+  "mission_id": "01M9KNSVTFYQEM2FD440FVBF9V",
+  "mission_number": 9,
+  "mission_slug": "calendar-text-interop-01M9KNSV",
+  "mission_type": "software-dev",
+  "pr_bound": true,
+  "purpose_context": "Calendar clients and CalDAV servers send recurrence text with CRLF line endings, folded lines, mixed case, extra parameters and time zone names Go cannot load; rrule-go rejects all of these today. This mission makes the parsers accept what RFC 5545 allows, lets callers map unknown time zone names, keeps DATE values in RDATE and EXDATE, and makes Set.String() output parse back, for release v1.12.0.",
+  "purpose_tldr": "Parse recurrence text as calendar applications export it, and write sets that parse back.",
+  "slug": "calendar-text-interop-01M9KNSV",
+  "status_phase": "1",
+  "target_branch": "feat/calendar-text-interop",
+  "topology": "lanes_with_coord",
+  "topology_decision": {
+    "code_lane_count": 6,
+    "from": "single_branch",
+    "rule": "lanes_with_coord",
+    "target_protected": false,
+    "to": "lanes_with_coord",
+    "wp_count": 6
+  },
+  "topology_settled": true,
+  "topology_source": "default",
+  "vcs": "git",
+  "vcs_locked_at": "2026-12-12T03:03:39.308580+00:00"
+}

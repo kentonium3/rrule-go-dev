@@ -1,0 +1,17 @@
+    rruleset_date_test.go:205: lenient=false String("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=Eastern Standard Time:20260110T090000Z\nEXDATE;TZID=Eastern Standard Time:20260102T0
+    rruleset_date_test.go:205: lenient=false round trip of "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=Eastern Standard Time:20260110T090000Z\nEXDATE;TZID=Eastern Standard Time:202
+    rruleset_date_test.go:205: lenient=true String("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=Eastern Standard Time:20260110T090000Z\nEXDATE;TZID=Eastern Standard Time:20260102T09
+    rruleset_date_test.go:205: lenient=true round trip of "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=Eastern Standard Time:20260110T090000Z\nEXDATE;TZID=Eastern Standard Time:2026
+    rruleset_date_test.go:228: lenient=false "DTSTART:20260102T010000Z\nRRULE:FREQ=DAILY;COUNT=1\nRDATE;TZID=America/New_York:20260101T200000\nEXDATE;VALUE=DATE:20260101": All = []
+    rruleset_date_test.go:232: lenient=false Between = []
+    rruleset_date_test.go:235: lenient=false After = 0001-01-01 00:00:00 +0000 UTC
+    rruleset_date_test.go:238: lenient=false Before = 0001-01-01 00:00:00 +0000 UTC
+    rruleset_date_test.go:228: lenient=true "DTSTART:20260102T010000Z\nRRULE:FREQ=DAILY;COUNT=1\nRDATE;TZID=America/New_York:20260101T200000\nEXDATE;VALUE=DATE:20260101": All = []
+    rruleset_date_test.go:232: lenient=true Between = []
+    rruleset_date_test.go:235: lenient=true After = 0001-01-01 00:00:00 +0000 UTC
+    rruleset_date_test.go:238: lenient=true Before = 0001-01-01 00:00:00 +0000 UTC
+    rruleset_date_test.go:253: [RDATE;TZID=America/New_York:20260101T200000 RDATE:20260102T010000Z]: []
+    rruleset_date_test.go:270: lenient=false String("DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nRDATE:20260110T090000\nEXDATE:20260102T090000"):
+    rruleset_date_test.go:270: lenient=false reparse("DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=InternalEast:20260110T090000\nEXDATE;TZID=InternalEast:20260102
+    rruleset_date_test.go:270: lenient=true String("DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nRDATE:20260110T090000\nEXDATE:20260102T090000"):
+    rruleset_date_test.go:270: lenient=true reparse("DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=InternalEast:20260110T090000\nEXDATE;TZID=InternalEast:20260102T

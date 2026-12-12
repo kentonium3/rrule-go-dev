@@ -1,0 +1,398 @@
+=== RUN   TestClockReachability
+=== RUN   TestClockReachability/hourly/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hourly/string/All elapsed=28.314µs
+=== RUN   TestClockReachability/hourly/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hourly/string/After elapsed=25.949µs
+=== RUN   TestClockReachability/hourly/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hourly/string/Iterator elapsed=15.219µs
+=== RUN   TestClockReachability/hourly/string/Setters
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:133: operation=hourly/string/Setters elapsed=21.421µs
+=== RUN   TestClockReachability/hourly/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hourly/option/All elapsed=12.584µs
+=== RUN   TestClockReachability/hourly/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hourly/option/After elapsed=12.894µs
+=== RUN   TestClockReachability/hourly/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hourly/option/Iterator elapsed=15.71µs
+=== RUN   TestClockReachability/hourly/option/Setters
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:133: operation=hourly/option/Setters elapsed=18.846µs
+=== RUN   TestClockReachability/minutely/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minutely/string/All elapsed=51.578µs
+=== RUN   TestClockReachability/minutely/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minutely/string/After elapsed=35.727µs
+=== RUN   TestClockReachability/minutely/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minutely/string/Iterator elapsed=34.255µs
+=== RUN   TestClockReachability/minutely/string/Setters
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:133: operation=minutely/string/Setters elapsed=82.676µs
+=== RUN   TestClockReachability/minutely/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minutely/option/All elapsed=34.335µs
+=== RUN   TestClockReachability/minutely/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minutely/option/After elapsed=36.499µs
+=== RUN   TestClockReachability/minutely/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minutely/option/Iterator elapsed=36.74µs
+=== RUN   TestClockReachability/minutely/option/Setters
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:133: operation=minutely/option/Setters elapsed=62.968µs
+=== RUN   TestClockReachability/secondly/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=secondly/string/All elapsed=1.420948ms
+=== RUN   TestClockReachability/secondly/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=secondly/string/After elapsed=1.450835ms
+=== RUN   TestClockReachability/secondly/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=secondly/string/Iterator elapsed=1.441016ms
+=== RUN   TestClockReachability/secondly/string/Setters
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:133: operation=secondly/string/Setters elapsed=2.845875ms
+=== RUN   TestClockReachability/secondly/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=secondly/option/All elapsed=1.426429ms
+=== RUN   TestClockReachability/secondly/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=secondly/option/After elapsed=1.417121ms
+=== RUN   TestClockReachability/secondly/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=secondly/option/Iterator elapsed=1.425687ms
+=== RUN   TestClockReachability/secondly/option/Setters
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:133: operation=secondly/option/Setters elapsed=2.886621ms
+=== RUN   TestClockReachability/until/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=until/string/All elapsed=14.327µs
+=== RUN   TestClockReachability/until/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=until/string/After elapsed=20.789µs
+=== RUN   TestClockReachability/until/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=until/string/Iterator elapsed=13.145µs
+=== RUN   TestClockReachability/until/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=until/option/All elapsed=17.283µs
+=== RUN   TestClockReachability/until/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=until/option/After elapsed=16.592µs
+=== RUN   TestClockReachability/until/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=until/option/Iterator elapsed=20.198µs
+=== RUN   TestClockReachability/hour-control/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hour-control/string/All elapsed=44.053µs
+=== RUN   TestClockReachability/hour-control/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hour-control/string/After elapsed=22.152µs
+=== RUN   TestClockReachability/hour-control/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hour-control/string/Iterator elapsed=17.763µs
+=== RUN   TestClockReachability/hour-control/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hour-control/option/All elapsed=23.384µs
+=== RUN   TestClockReachability/hour-control/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hour-control/option/After elapsed=19.476µs
+=== RUN   TestClockReachability/hour-control/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=hour-control/option/Iterator elapsed=14.748µs
+=== RUN   TestClockReachability/minute-control/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minute-control/string/All elapsed=18.785µs
+=== RUN   TestClockReachability/minute-control/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minute-control/string/After elapsed=16.491µs
+=== RUN   TestClockReachability/minute-control/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minute-control/string/Iterator elapsed=18.625µs
+=== RUN   TestClockReachability/minute-control/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minute-control/option/All elapsed=16.711µs
+=== RUN   TestClockReachability/minute-control/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minute-control/option/After elapsed=28.334µs
+=== RUN   TestClockReachability/minute-control/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=minute-control/option/Iterator elapsed=14.818µs
+=== RUN   TestClockReachability/second-control/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=second-control/string/All elapsed=17.122µs
+=== RUN   TestClockReachability/second-control/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=second-control/string/After elapsed=18.295µs
+=== RUN   TestClockReachability/second-control/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=second-control/string/Iterator elapsed=19.938µs
+=== RUN   TestClockReachability/second-control/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=second-control/option/All elapsed=16.852µs
+=== RUN   TestClockReachability/second-control/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=second-control/option/After elapsed=19.136µs
+=== RUN   TestClockReachability/second-control/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=second-control/option/Iterator elapsed=20.479µs
+=== RUN   TestClockReachability/joint-minute/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-minute/string/All elapsed=34.084µs
+=== RUN   TestClockReachability/joint-minute/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-minute/string/After elapsed=35.587µs
+=== RUN   TestClockReachability/joint-minute/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-minute/string/Iterator elapsed=36.87µs
+=== RUN   TestClockReachability/joint-minute/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-minute/option/All elapsed=35.617µs
+=== RUN   TestClockReachability/joint-minute/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-minute/option/After elapsed=37.801µs
+=== RUN   TestClockReachability/joint-minute/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-minute/option/Iterator elapsed=36.168µs
+=== RUN   TestClockReachability/joint-second/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-second/string/All elapsed=1.419627ms
+=== RUN   TestClockReachability/joint-second/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-second/string/After elapsed=1.399779ms
+=== RUN   TestClockReachability/joint-second/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-second/string/Iterator elapsed=1.433322ms
+=== RUN   TestClockReachability/joint-second/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-second/option/All elapsed=1.439734ms
+=== RUN   TestClockReachability/joint-second/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-second/option/After elapsed=1.442108ms
+=== RUN   TestClockReachability/joint-second/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=joint-second/option/Iterator elapsed=1.456405ms
+=== RUN   TestClockReachability/mixed/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=mixed/string/All elapsed=16.962µs
+=== RUN   TestClockReachability/mixed/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=mixed/string/After elapsed=18.024µs
+=== RUN   TestClockReachability/mixed/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=mixed/string/Iterator elapsed=26.029µs
+=== RUN   TestClockReachability/mixed/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=mixed/option/All elapsed=15.489µs
+=== RUN   TestClockReachability/mixed/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=mixed/option/After elapsed=17.183µs
+=== RUN   TestClockReachability/mixed/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=mixed/option/Iterator elapsed=18.024µs
+=== RUN   TestClockReachability/local/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=local/string/All elapsed=16.792µs
+=== RUN   TestClockReachability/local/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=local/string/After elapsed=19.477µs
+=== RUN   TestClockReachability/local/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=local/string/Iterator elapsed=13.686µs
+=== RUN   TestClockReachability/local/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=local/option/All elapsed=17.423µs
+=== RUN   TestClockReachability/local/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=local/option/After elapsed=18.505µs
+=== RUN   TestClockReachability/local/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=local/option/Iterator elapsed=22.042µs
+=== RUN   TestClockReachability/carry/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=carry/string/All elapsed=21.771µs
+=== RUN   TestClockReachability/carry/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=carry/string/After elapsed=19.226µs
+=== RUN   TestClockReachability/carry/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=carry/string/Iterator elapsed=14.007µs
+=== RUN   TestClockReachability/carry/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=carry/option/All elapsed=17.433µs
+=== RUN   TestClockReachability/carry/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=carry/option/After elapsed=14.146µs
+=== RUN   TestClockReachability/carry/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=carry/option/Iterator elapsed=13.746µs
+=== RUN   TestClockReachability/filtered-hour/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-hour/string/All elapsed=14.327µs
+=== RUN   TestClockReachability/filtered-hour/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-hour/string/After elapsed=17.984µs
+=== RUN   TestClockReachability/filtered-hour/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-hour/string/Iterator elapsed=25.438µs
+=== RUN   TestClockReachability/filtered-hour/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-hour/option/All elapsed=21.551µs
+=== RUN   TestClockReachability/filtered-hour/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-hour/option/After elapsed=17.382µs
+=== RUN   TestClockReachability/filtered-hour/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-hour/option/Iterator elapsed=15.659µs
+=== RUN   TestClockReachability/filtered-minute/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-minute/string/All elapsed=18.665µs
+=== RUN   TestClockReachability/filtered-minute/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-minute/string/After elapsed=21.27µs
+=== RUN   TestClockReachability/filtered-minute/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-minute/string/Iterator elapsed=21.981µs
+=== RUN   TestClockReachability/filtered-minute/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-minute/option/All elapsed=15.8µs
+=== RUN   TestClockReachability/filtered-minute/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-minute/option/After elapsed=16.982µs
+=== RUN   TestClockReachability/filtered-minute/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-minute/option/Iterator elapsed=22.272µs
+=== RUN   TestClockReachability/filtered-second/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-second/string/All elapsed=16.02µs
+=== RUN   TestClockReachability/filtered-second/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-second/string/After elapsed=16.011µs
+=== RUN   TestClockReachability/filtered-second/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-second/string/Iterator elapsed=20.308µs
+=== RUN   TestClockReachability/filtered-second/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-second/option/All elapsed=17.272µs
+=== RUN   TestClockReachability/filtered-second/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-second/option/After elapsed=18.986µs
+=== RUN   TestClockReachability/filtered-second/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=filtered-second/option/Iterator elapsed=16.862µs
+=== RUN   TestClockReachability/last-hour/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-hour/string/All elapsed=19.467µs
+=== RUN   TestClockReachability/last-hour/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-hour/string/After elapsed=18.395µs
+=== RUN   TestClockReachability/last-hour/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-hour/string/Iterator elapsed=18.886µs
+=== RUN   TestClockReachability/last-hour/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-hour/option/All elapsed=13.345µs
+=== RUN   TestClockReachability/last-hour/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-hour/option/After elapsed=17.393µs
+=== RUN   TestClockReachability/last-hour/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-hour/option/Iterator elapsed=16.05µs
+=== RUN   TestClockReachability/last-minute/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-minute/string/All elapsed=37.731µs
+=== RUN   TestClockReachability/last-minute/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-minute/string/After elapsed=79.47µs
+=== RUN   TestClockReachability/last-minute/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-minute/string/Iterator elapsed=34.235µs
+=== RUN   TestClockReachability/last-minute/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-minute/option/All elapsed=37.45µs
+=== RUN   TestClockReachability/last-minute/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-minute/option/After elapsed=82.295µs
+=== RUN   TestClockReachability/last-minute/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-minute/option/Iterator elapsed=37.61µs
+=== RUN   TestClockReachability/last-second/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-second/string/All elapsed=1.444083ms
+=== RUN   TestClockReachability/last-second/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-second/string/After elapsed=4.208904ms
+=== RUN   TestClockReachability/last-second/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-second/string/Iterator elapsed=1.405439ms
+=== RUN   TestClockReachability/last-second/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-second/option/All elapsed=1.404938ms
+=== RUN   TestClockReachability/last-second/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-second/option/After elapsed=4.181542ms
+=== RUN   TestClockReachability/last-second/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=last-second/option/Iterator elapsed=1.398987ms
+=== RUN   TestClockReachability/buffered/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=buffered/string/All elapsed=16.461µs
+=== RUN   TestClockReachability/buffered/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=buffered/string/After elapsed=21.02µs
+=== RUN   TestClockReachability/buffered/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=buffered/string/Iterator elapsed=16.672µs
+=== RUN   TestClockReachability/buffered/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=buffered/option/All elapsed=15.128µs
+=== RUN   TestClockReachability/buffered/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=buffered/option/After elapsed=17.042µs
+=== RUN   TestClockReachability/buffered/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=buffered/option/Iterator elapsed=14.317µs
+=== RUN   TestClockReachability/horizon/string/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=horizon/string/All elapsed=13.605µs
+=== RUN   TestClockReachability/horizon/string/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=horizon/string/After elapsed=15.028µs
+=== RUN   TestClockReachability/horizon/string/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=horizon/string/Iterator elapsed=31.429µs
+=== RUN   TestClockReachability/horizon/option/All
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=horizon/option/All elapsed=10.981µs
+=== RUN   TestClockReachability/horizon/option/After
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=horizon/option/After elapsed=12.864µs
+=== RUN   TestClockReachability/horizon/option/Iterator
+    rrule_reachability_test.go:67:     rrule_reachability_test.go:169: operation=horizon/option/Iterator elapsed=28.604µs
+--- PASS: TestClockReachability (0.27s)
+    --- PASS: TestClockReachability/hourly/string/All (0.00s)
+    --- PASS: TestClockReachability/hourly/string/After (0.00s)
+    --- PASS: TestClockReachability/hourly/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/hourly/string/Setters (0.00s)
+    --- PASS: TestClockReachability/hourly/option/All (0.00s)
+    --- PASS: TestClockReachability/hourly/option/After (0.00s)
+    --- PASS: TestClockReachability/hourly/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/hourly/option/Setters (0.00s)
+    --- PASS: TestClockReachability/minutely/string/All (0.00s)
+    --- PASS: TestClockReachability/minutely/string/After (0.00s)
+    --- PASS: TestClockReachability/minutely/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/minutely/string/Setters (0.00s)
+    --- PASS: TestClockReachability/minutely/option/All (0.00s)
+    --- PASS: TestClockReachability/minutely/option/After (0.00s)
+    --- PASS: TestClockReachability/minutely/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/minutely/option/Setters (0.00s)
+    --- PASS: TestClockReachability/secondly/string/All (0.00s)
+    --- PASS: TestClockReachability/secondly/string/After (0.00s)
+    --- PASS: TestClockReachability/secondly/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/secondly/string/Setters (0.00s)
+    --- PASS: TestClockReachability/secondly/option/All (0.00s)
+    --- PASS: TestClockReachability/secondly/option/After (0.00s)
+    --- PASS: TestClockReachability/secondly/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/secondly/option/Setters (0.00s)
+    --- PASS: TestClockReachability/until/string/All (0.00s)
+    --- PASS: TestClockReachability/until/string/After (0.00s)
+    --- PASS: TestClockReachability/until/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/until/option/All (0.00s)
+    --- PASS: TestClockReachability/until/option/After (0.00s)
+    --- PASS: TestClockReachability/until/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/hour-control/string/All (0.00s)
+    --- PASS: TestClockReachability/hour-control/string/After (0.00s)
+    --- PASS: TestClockReachability/hour-control/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/hour-control/option/All (0.00s)
+    --- PASS: TestClockReachability/hour-control/option/After (0.00s)
+    --- PASS: TestClockReachability/hour-control/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/minute-control/string/All (0.00s)
+    --- PASS: TestClockReachability/minute-control/string/After (0.00s)
+    --- PASS: TestClockReachability/minute-control/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/minute-control/option/All (0.00s)
+    --- PASS: TestClockReachability/minute-control/option/After (0.00s)
+    --- PASS: TestClockReachability/minute-control/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/second-control/string/All (0.00s)
+    --- PASS: TestClockReachability/second-control/string/After (0.00s)
+    --- PASS: TestClockReachability/second-control/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/second-control/option/All (0.00s)
+    --- PASS: TestClockReachability/second-control/option/After (0.00s)
+    --- PASS: TestClockReachability/second-control/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/joint-minute/string/All (0.00s)
+    --- PASS: TestClockReachability/joint-minute/string/After (0.00s)
+    --- PASS: TestClockReachability/joint-minute/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/joint-minute/option/All (0.00s)
+    --- PASS: TestClockReachability/joint-minute/option/After (0.00s)
+    --- PASS: TestClockReachability/joint-minute/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/joint-second/string/All (0.00s)
+    --- PASS: TestClockReachability/joint-second/string/After (0.00s)
+    --- PASS: TestClockReachability/joint-second/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/joint-second/option/All (0.00s)
+    --- PASS: TestClockReachability/joint-second/option/After (0.00s)
+    --- PASS: TestClockReachability/joint-second/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/mixed/string/All (0.00s)
+    --- PASS: TestClockReachability/mixed/string/After (0.00s)
+    --- PASS: TestClockReachability/mixed/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/mixed/option/All (0.00s)
+    --- PASS: TestClockReachability/mixed/option/After (0.00s)
+    --- PASS: TestClockReachability/mixed/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/local/string/All (0.00s)
+    --- PASS: TestClockReachability/local/string/After (0.00s)
+    --- PASS: TestClockReachability/local/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/local/option/All (0.00s)
+    --- PASS: TestClockReachability/local/option/After (0.00s)
+    --- PASS: TestClockReachability/local/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/carry/string/All (0.00s)
+    --- PASS: TestClockReachability/carry/string/After (0.00s)
+    --- PASS: TestClockReachability/carry/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/carry/option/All (0.00s)
+    --- PASS: TestClockReachability/carry/option/After (0.00s)
+    --- PASS: TestClockReachability/carry/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/filtered-hour/string/All (0.00s)
+    --- PASS: TestClockReachability/filtered-hour/string/After (0.00s)
+    --- PASS: TestClockReachability/filtered-hour/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/filtered-hour/option/All (0.00s)
+    --- PASS: TestClockReachability/filtered-hour/option/After (0.00s)
+    --- PASS: TestClockReachability/filtered-hour/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/filtered-minute/string/All (0.00s)
+    --- PASS: TestClockReachability/filtered-minute/string/After (0.00s)
+    --- PASS: TestClockReachability/filtered-minute/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/filtered-minute/option/All (0.00s)
+    --- PASS: TestClockReachability/filtered-minute/option/After (0.00s)
+    --- PASS: TestClockReachability/filtered-minute/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/filtered-second/string/All (0.00s)
+    --- PASS: TestClockReachability/filtered-second/string/After (0.00s)
+    --- PASS: TestClockReachability/filtered-second/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/filtered-second/option/All (0.00s)
+    --- PASS: TestClockReachability/filtered-second/option/After (0.00s)
+    --- PASS: TestClockReachability/filtered-second/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/last-hour/string/All (0.00s)
+    --- PASS: TestClockReachability/last-hour/string/After (0.00s)
+    --- PASS: TestClockReachability/last-hour/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/last-hour/option/All (0.00s)
+    --- PASS: TestClockReachability/last-hour/option/After (0.00s)
+    --- PASS: TestClockReachability/last-hour/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/last-minute/string/All (0.00s)
+    --- PASS: TestClockReachability/last-minute/string/After (0.00s)
+    --- PASS: TestClockReachability/last-minute/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/last-minute/option/All (0.00s)
+    --- PASS: TestClockReachability/last-minute/option/After (0.00s)
+    --- PASS: TestClockReachability/last-minute/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/last-second/string/All (0.00s)
+    --- PASS: TestClockReachability/last-second/string/After (0.01s)
+    --- PASS: TestClockReachability/last-second/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/last-second/option/All (0.00s)
+    --- PASS: TestClockReachability/last-second/option/After (0.01s)
+    --- PASS: TestClockReachability/last-second/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/buffered/string/All (0.00s)
+    --- PASS: TestClockReachability/buffered/string/After (0.00s)
+    --- PASS: TestClockReachability/buffered/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/buffered/option/All (0.00s)
+    --- PASS: TestClockReachability/buffered/option/After (0.00s)
+    --- PASS: TestClockReachability/buffered/option/Iterator (0.00s)
+    --- PASS: TestClockReachability/horizon/string/All (0.00s)
+    --- PASS: TestClockReachability/horizon/string/After (0.00s)
+    --- PASS: TestClockReachability/horizon/string/Iterator (0.00s)
+    --- PASS: TestClockReachability/horizon/option/All (0.00s)
+    --- PASS: TestClockReachability/horizon/option/After (0.00s)
+    --- PASS: TestClockReachability/horizon/option/Iterator (0.00s)
+=== RUN   TestRFCStory4
+--- PASS: TestRFCStory4 (0.00s)
+=== RUN   TestRFCDateStartIgnoresTimeParts
+--- PASS: TestRFCDateStartIgnoresTimeParts (0.00s)
+=== RUN   TestRFCDateTimeStartKeepsTimeParts
+--- PASS: TestRFCDateTimeStartKeepsTimeParts (0.00s)
+=== RUN   TestRFCDateStartSurfacesUnchanged
+--- PASS: TestRFCDateStartSurfacesUnchanged (0.00s)
+=== RUN   TestRFCLeapSecond
+--- PASS: TestRFCLeapSecond (0.00s)
+=== RUN   TestRFCRebuilds
+--- PASS: TestRFCRebuilds (0.00s)
+=== RUN   TestRFCRuleToStr
+--- PASS: TestRFCRuleToStr (0.00s)
+=== RUN   TestRFCSetToString
+--- PASS: TestRFCSetToString (0.00s)
+PASS
+ok  	github.com/kentonium3/rrule-go	0.274s

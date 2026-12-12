@@ -1,0 +1,8 @@
+PASS
+ok  	github.com/kentonium3/rrule-go	10.134s
+PASS
+ok  	github.com/kentonium3/rrule-go	10.136s
+PASS
+ok  	github.com/kentonium3/rrule-go	10.160s
+PASS
+ok  	github.com/kentonium3/rrule-go	10.116s

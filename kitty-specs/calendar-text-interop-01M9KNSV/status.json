@@ -1,0 +1,256 @@
+{
+  "event_count": 72,
+  "last_event_id": "01M9MBZ7AFBM6MME95HCH6QA8W",
+  "materialized_at": "2026-12-12T05:35:17.839060+00:00",
+  "mission_number": "9",
+  "mission_slug": "calendar-text-interop-01M9KNSV",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 6,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 2,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9MBZ25GH4RXX3NW7ZSSHJSE",
+      "last_transition_at": "2026-12-12T05:35:12.560576+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-12T03:28:47Z – claude – shell_pid=3818409 – Out-of-map edit: parser_test.go TestUnchangedPaths pinned case-sensitive RRULE part names (v1.11.0 C-005); FR-003/FR-004 reverse that on purpose, so the test now pins lower case parsing and an unknown name reported as written.",
+        "- 2026-12-12T03:28:49Z – claude – shell_pid=3818409 – Deviation (D-1, durable): no contentLine struct; splitContentLine + splitParamsValue + splitParams + paramParts feed the existing text parsers, which keeps v1.11.1 error texts for still-rejected input (e.g. DTSTART:2026:0101 -> 'unsupported parameter: 2026').",
+        "- 2026-12-12T03:28:50Z – claude – shell_pid=3818409 – Deviation (D-1): VALUE other than DATE/DATE-TIME keeps v1.11.1's text ('DTSTART unsupported parameter: VALUE=PERIOD', 'bad dates param: unsupported: VALUE=PERIOD') instead of data-model E-2, because the input was already rejected. E-6 texts: 'DTSTART unterminated quoted parameter value', 'bad dates param: unterminated quoted parameter value', 'RRULE: …', 'EXRULE: …'.",
+        "- 2026-12-12T03:28:52Z – claude – shell_pid=3818409 – Deviation (D-1): research R-3 upper-cased the whole RRULE value; that changed error text for rejected numeric values (TestCheckOrder BYHOUR=x). Now only part names and FREQ, WKST, BYDAY, UNTIL, DTSTART values are upper-cased; unknown part names reported as written.",
+        "- 2026-12-12T03:28:53Z – claude – shell_pid=3818409 – Finding: v1.11.1 panics (slice bounds out of range) on set text, or two-line rule text, whose property name upper-cases to more bytes (U+0250). Fixed at the root here; regression TestContentLineNonASCIIName (red: 6 panics on v1.11.1). Surfaced to Kent.",
+        "- 2026-12-12T03:28:55Z – claude – shell_pid=3818409 – Benchmarks (sanity only, WP05 does the formal run): interleaved 4x3 medians vs base within -3%..+11% with run-to-run noise of the same size on this host; see evidence/wp01/bench-summary.txt.",
+        "Ready for review: reader, all entry points, both modes; non-ASCII name panic fixed",
+        "- 2026-12-12T03:41:13Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4020319 – Review 1 (Codex gpt-6.1-sol, REJECT: 1 major, 2 minor) addressed in commit after 3f870a0: helpers unfold, E-6 texts, one terminator per element. Unterminated-quote errors were a missed E-6, not a deviation.",
+        "Review 1 findings addressed",
+        "- 2026-12-12T03:47:43Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4062740 – Review 2 (Codex gpt-6.1-sol, REJECT: 1 major, 1 minor) addressed in b66d4f7. D-1: the ignored EXRULE's consistency check keeps v1.11.1's case-sensitive DTSTART/UNTIL keys (EXRULE stays outside FR-003's case-insensitivity because it is ignored and any change would narrow accepted input). elementLines returns the caller's slice for plain input (0 allocs, tested).",
+        "Review 2 findings addressed",
+        "Review 3 passed (Codex gpt-6.1-sol); two minor test gaps closed in c75af04 before approval"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "/home/kgale/repos/rrule-go-dev/.worktrees/calendar-text-interop-01M9KNSV-coord/kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP01-content-line-reader/review-cycle-3.md",
+        "reference": "review-cycle://calendar-text-interop-01M9KNSV/WP01-content-line-reader/review-cycle-3.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 4062740,
+      "shell_pid_created_at": "1797047258.49",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done",
+        "T005": "done",
+        "T006": "done",
+        "T007": "done"
+      }
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9MBZ44SW3Y7K9D8HSFB0MMM",
+      "last_transition_at": "2026-12-12T05:35:14.585091+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-12T03:57:28Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4084475 – Out-of-map edits, as the WP prompt lists: parser.go (Resolver field, doc comments, config) and str.go (parseConfig.resolver; resolver threaded into parseDtStart/parseDates; resolver name in DTSTART output). resolver.go is the recorded file-list deviation in tasks.md. civil_time.go gains hasTZID and tzid.",
+        "- 2026-12-12T03:57:30Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4084475 – D-1: UNTIL is read with no resolver (it takes no parameters). An unquoted TZID such as x,y is resolved as read rather than rejected; RFC 5545 would read it as a value list, but no requirement asks for rejection and v1.11.1 failed it only because LoadLocation did. Output quotes it.",
+        "- 2026-12-12T03:57:31Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4084475 – Red: the new test file cannot compile on the unfixed tree (evidence red-compile.txt); the no-resolver scenario passes unchanged on v1.11.1 code (red-noresolver-v1.11.1.txt), as the byte-identical requirement wants.",
+        "Ready for review",
+        "Review passed (Codex gpt-6.1-sol), no findings"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "feedback_path": "/home/kgale/repos/rrule-go-dev/.worktrees/calendar-text-interop-01M9KNSV-coord/kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP02-tzid-resolver/review-cycle-1.md",
+        "reference": "review-cycle://calendar-text-interop-01M9KNSV/WP02-tzid-resolver/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 4102233,
+      "shell_pid_created_at": "1797047857.1",
+      "subtasks": {
+        "T008": "done",
+        "T009": "done",
+        "T010": "done",
+        "T011": "done",
+        "T012": "done",
+        "T013": "done"
+      }
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9MBZ55AQB6VX5DS7SYFBWZK",
+      "last_transition_at": "2026-12-12T05:35:15.626059+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-12T04:03:17Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4108714 – Out-of-map edit (recorded in the prompt): str.go set parser now calls set.rDate/set.exDate with each value's parsedTime; nothing else in str.go. Red: 5 failing tests on the WP01+WP02 base (output and D25 rows); one wrong expectation of mine (a set with no RRULE emitting DTSTART) corrected to v1.11.1 behaviour. Extra test: concurrent iteration of a DATE-EXDATE set under -race.",
+        "Ready for review",
+        "- 2026-12-12T04:08:58Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4133805 – Review 1 (Codex gpt-6.1-sol, REJECT: 3 major) fixed in 62c0d85. D-1: (1) resolver TZID output only for local-time forms; a UTC value prints as before. (2) the DATE-EXDATE civil-date check runs per representation before dedup, so an instant survives if any source's civil date is allowed, independent of input order. (3) the output table gains a row: a floating value whose location is the resolved DTSTART's location prints the DTSTART's TZID as read (otherwise the zone's Go name may not reparse).",
+        "Review 1 findings addressed",
+        "Review 2 passed (Codex gpt-6.1-sol), no findings"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "/home/kgale/repos/rrule-go-dev/.worktrees/calendar-text-interop-01M9KNSV-coord/kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP03-date-values/review-cycle-2.md",
+        "reference": "review-cycle://calendar-text-interop-01M9KNSV/WP03-date-values/review-cycle-2.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 4147849,
+      "shell_pid_created_at": "1797048536.51",
+      "subtasks": {
+        "T014": "done",
+        "T015": "done",
+        "T016": "done",
+        "T017": "done",
+        "T018": "done",
+        "T019": "done"
+      }
+    },
+    "WP04": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9MBZ33JKZ9YB24HVKSM1752",
+      "last_transition_at": "2026-12-12T05:35:13.522680+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-12T03:36:04Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=3988263 – Out-of-map edits: parser_test.go (TestUnchangedPaths DATE-start case, TestOptionsParsingChecksRanges, TestMixedFaults) and rrule_test.go (TestInvalidRRules 'Bysecond over' now 61). Each pinned v1.11.1 behaviour FR-012..FR-014 reverse on purpose. TestMixedFaults' lenient leap-second sub-case has no equivalent fault left (strict and NewRRule now share the 0-60 range), so it now pins that Lenient builds the empty rule.",
+        "- 2026-12-12T03:36:06Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=3988263 – Implementation: both R-8 and R-9 in buildRRule (empty flag; Iterator returns a closed func when set). Every rebuild path (Set.RRule, Set.DTStart, RRule.DTStart/dtStart, Until, NewRRule from copied ROption) already calls buildRRule; TestRFCRebuilds covers each. No str.go change.",
+        "Ready for review",
+        "Review passed (Codex gpt-6.1-sol); minor+nit applied in cdd8ca1 before approval"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "feedback_path": "/home/kgale/repos/rrule-go-dev/.worktrees/calendar-text-interop-01M9KNSV-coord/kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP04-rfc-rules/review-cycle-1.md",
+        "reference": "review-cycle://calendar-text-interop-01M9KNSV/WP04-rfc-rules/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 4016433,
+      "shell_pid_created_at": "1797046576.4",
+      "subtasks": {
+        "T020": "done",
+        "T021": "done",
+        "T022": "done",
+        "T023": "done",
+        "T024": "done"
+      }
+    },
+    "WP05": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 2,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9MBZ67MP8N3XJEWXDAY26V2",
+      "last_transition_at": "2026-12-12T05:35:16.724118+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-12T04:45:44Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=4158256 – Implemented 705d0d6 (claude-opus-5-5, 2026-12-12). Comparator RESULT PASS: 76 new rows, 70 overrides incl. 6 inherited rows (option-007, set-error-bysecond-60, existing-error-02, datestart-byhour, datestart-byminute-bysecond, datestart-byhour-set); 8/8 sensitivity. Round trip 1167 full + 23 String-only, red on pre-fix WP03 f015179. Fuzz 60s clean (17.7M execs). Benchmarks pinned, 20 interleaved runs: +2.3/+3.3/+3.6/+6.7%. Go 1.16.15 test+vet ok. SC-002 counts recorded privately (real captures carry no VTODO recurrence lines; synthetic set 10/10, labelled synthetic). D-1: resolver used only for text naming a table zone; comparator expectations generated from hand-written values (evidence/wp05/gen_corpus.py); samples output kept private per DoD. Out-of-map edits, found while verifying: parser.go/str.go unfold before TrimSpace (fuzz found a fold in leading white space changing the result; regression seed testdata/fuzz/FuzzParseContentLines/c7499a435e6ff179); str.go/rruleset.go parseDates keeps metadata only when it affects output and strToROption scans once for line breaks (NFR-002: set-5-lines was +15%).",
+        "Ready for review: 705d0d6",
+        "- 2026-12-12T05:12:17Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=221165 – Review 1 fixes d7a264e (claude-opus-5-5, 2026-12-12): round-trip test JSON tags (fixed 22, tzif 22 sets now exercised; fails on location errors; per-kind coverage asserted); samples class() is a fixed label allowlist; lenient benchmarks compared with v1.11.1. Implementer additions: data-model E-2 implemented (WP01 had kept v1.11.1 texts; E-2 rows now overrides cl-e2-dtstart/rdate/exdate; WP01 tests pinning old texts updated; red evidence red-e2-r2.txt); Parser doc drops the internal decision ID and names the three RFC rules Lenient follows; StrToDates doc. Perf: IndexByte/byte loops in plainLines, splitContentLine, ruleText; bench now -2.9%..+4.1%. Comparator PASS (77 rows, 73 overrides), round trip, fuzz 60s, Go 1.16.15 ok.",
+        "Review 1 addressed: d7a264e",
+        "- 2026-12-12T05:25:28Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=734719 – Review 2 fix b5680b5 (claude-opus-5-5, 2026-12-12): trimmedLines unfolds exactly once, then trims and splits plainly (RRuleSet, multi-line ROption). Regression TestContentLineUnfoldsOnce, red on d7a264e (evidence red-unfold-once-r3.txt). Gates, Go 1.16.15, comparator PASS, round trip, fuzz 60s, bench +1.4..+6.4% (r3 evidence).",
+        "Review 2 addressed: b5680b5",
+        "Review 3 passed (Codex gpt-6.1-sol), no findings"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "/home/kgale/repos/rrule-go-dev/.worktrees/calendar-text-interop-01M9KNSV-coord/kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP05-verification/review-cycle-3.md",
+        "reference": "review-cycle://calendar-text-interop-01M9KNSV/WP05-verification/review-cycle-3.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 791021,
+      "shell_pid_created_at": "1797053126.79",
+      "subtasks": {
+        "T025": "done",
+        "T026": "done",
+        "T027": "done",
+        "T028": "done",
+        "T029": "done",
+        "T030": "done",
+        "T031": "done"
+      }
+    },
+    "WP06": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9MBZ7AFBM6MME95HCH6QA8W",
+      "last_transition_at": "2026-12-12T05:35:17.839060+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-12T05:28:23Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=799253 – Implemented 354b2d9 (claude-opus-5-5, 2026-12-12): CHANGELOG Unreleased (Added/Changed/Fixed; Lenient exceptions named; keyed-literal migration; new error texts; U+0250 panic fix per Kent's D27 (a)), docs/usage.md Calendar text section (examples run on the candidate: evidence/wp06/doc-examples.txt), docs/limitations.md (leap second, case, DATE output resolved; VTIMEZONE, PERIOD, round-trip scope stated). Out-of-map edit: MIGRATION.md v1.12.0 section (Lenient now has three named exceptions; the v1.11.0 text promised identical evaluation) and removal of the stale BYSECOND=60 example. Milestone 1.12.0 has no public issues yet, so entries link the milestone. C-004 list (all 73 override rows, both modes, before/after) saved privately for the orchestrator. changelog check, go test, vet, gofmt clean.",
+        "Ready for review: 354b2d9",
+        "- 2026-12-12T05:31:16Z – claude:claude-opus-5-5:implementer-ivan – shell_pid=826865 – Review 1 fixes a64592c (claude-opus-5-5, 2026-12-12): migration rewrite keeps BY parts with a midnight DATE-TIME DTSTART and DATE-TIME UNTIL, verified identical to v1.11.1 (evidence/wp06/migration-check.txt); time parts described as absent; BYSECOND=60 notes qualified for DATE DTSTART; round-trip scope limited to parsed sets.",
+        "Review 1 addressed: a64592c",
+        "Review 2 passed (Codex gpt-6.1-sol); minor applied in 5cb006d"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "/home/kgale/repos/rrule-go-dev/.worktrees/calendar-text-interop-01M9KNSV-coord/kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP06-changelog-and-docs/review-cycle-2.md",
+        "reference": "review-cycle://calendar-text-interop-01M9KNSV/WP06-changelog-and-docs/review-cycle-2.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 834428,
+      "shell_pid_created_at": "1797053474.82",
+      "subtasks": {
+        "T032": "done",
+        "T033": "done",
+        "T034": "done",
+        "T035": "done",
+        "T036": "done"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+go test -run='^$' -fuzz='^FuzzParseContentLines$' -fuzztime=60s -fuzzminimizetime=5s .
+fuzz: elapsed: 0s, gathering baseline coverage: 0/1423 completed
+fuzz: elapsed: 1s, gathering baseline coverage: 1423/1423 completed, now fuzzing with 32 workers
+fuzz: elapsed: 3s, execs: 360533 (120177/sec), new interesting: 1 (total: 1424)
+fuzz: elapsed: 6s, execs: 1351133 (330128/sec), new interesting: 4 (total: 1427)
+fuzz: elapsed: 9s, execs: 2170741 (273189/sec), new interesting: 6 (total: 1429)
+fuzz: elapsed: 12s, execs: 2985842 (271732/sec), new interesting: 6 (total: 1429)
+fuzz: elapsed: 15s, execs: 3936688 (316917/sec), new interesting: 6 (total: 1429)
+fuzz: elapsed: 18s, execs: 4756267 (273248/sec), new interesting: 7 (total: 1430)
+fuzz: elapsed: 21s, execs: 5604876 (282875/sec), new interesting: 7 (total: 1430)
+fuzz: elapsed: 24s, execs: 6550179 (315031/sec), new interesting: 10 (total: 1433)
+fuzz: elapsed: 27s, execs: 7370843 (273365/sec), new interesting: 12 (total: 1435)
+fuzz: elapsed: 30s, execs: 8254156 (294671/sec), new interesting: 12 (total: 1435)
+fuzz: elapsed: 33s, execs: 9168998 (304913/sec), new interesting: 13 (total: 1436)
+fuzz: elapsed: 36s, execs: 9993764 (274984/sec), new interesting: 15 (total: 1438)
+fuzz: elapsed: 39s, execs: 10945663 (317295/sec), new interesting: 15 (total: 1438)
+fuzz: elapsed: 42s, execs: 11765222 (273147/sec), new interesting: 16 (total: 1439)
+fuzz: elapsed: 45s, execs: 12550724 (261820/sec), new interesting: 17 (total: 1440)
+fuzz: elapsed: 48s, execs: 13567392 (338785/sec), new interesting: 17 (total: 1440)
+fuzz: elapsed: 51s, execs: 14403653 (278827/sec), new interesting: 17 (total: 1440)
+fuzz: elapsed: 54s, execs: 15259547 (285321/sec), new interesting: 19 (total: 1442)
+fuzz: elapsed: 57s, execs: 16175783 (305483/sec), new interesting: 20 (total: 1443)
+fuzz: elapsed: 1m0s, execs: 17025543 (283190/sec), new interesting: 20 (total: 1443)
+fuzz: elapsed: 1m0s, execs: 17025543 (0/sec), new interesting: 20 (total: 1443)
+PASS
+ok  	github.com/kentonium3/rrule-go	60.363s

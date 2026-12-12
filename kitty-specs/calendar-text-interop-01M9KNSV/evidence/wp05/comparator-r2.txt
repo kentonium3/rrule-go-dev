@@ -1,0 +1,22 @@
+go run ./docs/repro/12-calendar-text-interop/main.go -baseline-tree <v1.11.1 module copy> -work <scratch>
+corpus-dst             default  rows=811  listed-changes=1   failures=0
+corpus-dst             lenient  rows=811  listed-changes=1   failures=0
+corpus-forms           default  rows=158  listed-changes=0   failures=0
+corpus-forms           lenient  rows=158  listed-changes=0   failures=0
+corpus-gap             default  rows=28   listed-changes=0   failures=0
+corpus-gap             lenient  rows=28   listed-changes=0   failures=0
+corpus-conformance     default  rows=162  listed-changes=5   failures=0
+corpus-conformance     lenient  rows=162  listed-changes=5   failures=0
+corpus-year0           default  rows=17   listed-changes=0   failures=0
+corpus-year0           lenient  rows=17   listed-changes=0   failures=0
+corpus-content-lines   default  rows=77   listed-changes=67  failures=0
+corpus-content-lines   lenient  rows=77   listed-changes=67  failures=0
+sensitivity inherited row occurrence       detected=true
+sensitivity inherited row String()         detected=true
+sensitivity inherited row error            detected=true
+sensitivity unlisted new row changed       detected=true
+sensitivity listed row String()            detected=true
+sensitivity listed row occurrence          detected=true
+sensitivity resolver row rejected          detected=true
+sensitivity rejected row now accepted      detected=true
+RESULT: PASS

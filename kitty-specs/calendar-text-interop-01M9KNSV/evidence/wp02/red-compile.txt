@@ -1,0 +1,6 @@
+# github.com/kentonium3/rrule-go [github.com/kentonium3/rrule-go.test]
+./parser_resolver_test.go:22:19: undefined: TZIDResolverFunc
+./parser_resolver_test.go:32:28: unknown field Resolver in struct literal of type Parser
+./parser_resolver_test.go:107:14: unknown field Resolver in struct literal of type Parser
+./parser_resolver_test.go:107:24: undefined: TZIDResolverFunc
+./parser_resolver_test.go:115:14: unknown field Resolver in struct literal of type Parser

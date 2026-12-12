@@ -1,0 +1,159 @@
+{
+  "mission_slug": "calendar-text-interop-01M9KNSV",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_contentline_test.go TestContentLineSets, TestContentLineRuleEntryPoints, TestContentLineHelpers (CRLF/LF/CR through every entry point); cl-crlf-*/cl-cr-* overrides; FuzzParseContentLines CRLF invariance 60 s (evidence/wp05/fuzz-60s-r3.txt); golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:05.447592+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestContentLineSets, TestContentLineFoldKeepsSecondSpace, TestContentLineFromLinesContinuation, TestContentLineIndentedAfterIgnoredLine (D24 a), TestContentLineUnfoldsOnce (red on d7a264e, evidence/wp05/red-unfold-once-r3.txt); fuzz fold-insertion invariance; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:07.647133+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestContentLineSets lower-case names, TestContentLineExruleKeysKeepCase, TestContentLineNonASCIIName (v1.11.1 panic fixed); cl-lower-* overrides and inherited existing-error-02; fuzz lower-case invariance; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:09.815066+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestContentLineSets/TestContentLineRuleEntryPoints lower-case FREQ/WKST/BYDAY/VALUE and T/Z; TestContentLineRepeatedValue; cl-lower-values-set, cl-lower-rule overrides; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:12.116273+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestContentLineSets X- and unknown parameters ignored; TestContentLineStillRejected and TestContentLineUnsupportedValue (E-2 names property and value, red evidence/wp05/red-e2-r2.txt); cl-xparam-set, cl-param-rule, cl-e2-* overrides; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:14.324541+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestContentLineSets quoted TZID and quoted values with ; : ,; E-6 cl-e6-* overrides; TestResolverSpecialNames; cl-quoted-tzid-set; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:16.520565+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "parser_resolver_test.go TestResolverStory2, TestResolverNilLocation (E-4), TestResolverNotCalledForLoadableNames, TestResolverEveryPath, TestResolverConcurrent; ExampleParser_resolver; cl-resolver-* overrides; cl-unknown-zone-set unchanged; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:18.739619+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestResolverSpecialNames, TestDateResolverValues, TestDateResolverUTCValue, TestDateResolverInheritedZone; cl-resolver-special-set, cl-resolver-floating-set, cl-resolver-utc-value-set overrides; str_roundtrip_test.go with resolver rows",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:20.965511+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Verify FR-009 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rruleset_date_test.go TestDateStory3, TestDateOutputTable, TestDatePublicSetters; cl-exdate-date-dated, cl-rdate-date, cl-mixed-rdate, cl-denver overrides; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:23.240239+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "Verify FR-010 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDateExdateMatchesCivilDate (D25 b), TestDateExdateDuplicateInstants, TestDateExdateConcurrent; cl-exdate-date-timed, -ny, -hourly, -duplicate overrides; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:25.436414+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-011",
+      "description": "Verify FR-011 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_roundtrip_test.go TestRoundTripCorpora: 1167 sets in full + 23 String-only over every corpus, both modes, all four location kinds (evidence/wp05/roundtrip-r3.txt; red on pre-fix WP03 evidence/wp05/roundtrip-red-pre-wp03-fix.txt); fuzz round-trip invariant",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:27.694132+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-012",
+      "description": "Verify FR-012 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "str_rfcrules_test.go TestRFCStory4, TestRFCDateStartIgnoresTimeParts (every FREQ, BYSETPOS), TestRFCDateTimeStartKeepsTimeParts, TestRFCDateStartSurfacesUnchanged; cl-datestart-* and inherited datestart-* overrides (default mode); golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:29.829468+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-013",
+      "description": "Verify FR-013 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Same tests in Parser{Lenient: true}; cl-datestart-* and datestart-byhour(-set), datestart-byminute-bysecond overrides in lenient mode; Lenient exception documented in CHANGELOG, MIGRATION.md v1.12.0 and Parser doc; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:32.048275+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-014",
+      "description": "Verify FR-014 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestRFCLeapSecond (every FREQ x COUNT/UNTIL/open, BYSECOND=0,60, NewRRule), TestRFCRebuilds; cl-leap-* overrides, inherited option-007 and set-error-bysecond-60; golden comparator RESULT PASS both modes (evidence/wp05/comparator-r3.txt)",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:34.232501+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-015",
+      "description": "Verify FR-015 is satisfied",
+      "proof_type": "manual_review",
+      "evidence": "CHANGELOG.md Unreleased (Added/Changed/Fixed), go run ./tools/changelog check valid (evidence/wp06/checks-r2.txt); WP06 Codex review 2 approve (reviews/wp06-review-2.md); completeness checked against overrides.json",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:orchestrator",
+      "verified_at": "2026-12-12T05:34:36.377635+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    }
+  ],
+  "negative_invariants": []
+}

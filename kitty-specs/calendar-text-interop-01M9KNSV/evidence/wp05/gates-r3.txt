@@ -1,0 +1,13 @@
+go version go1.25.14 linux/amd64
+ok  	github.com/kentonium3/rrule-go	0.782s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	0.003s
+ok  	github.com/kentonium3/rrule-go/tools/features	0.006s
+ok  	github.com/kentonium3/rrule-go	150.254s
+ok  	github.com/kentonium3/rrule-go/tools/changelog	1.015s
+ok  	github.com/kentonium3/rrule-go/tools/features	1.046s
+vet-ok
+gofmt: []
+== Go 1.16.15
+go version go1.16.15 linux/amd64
+ok  	github.com/kentonium3/rrule-go	0.705s
+vet116-ok
