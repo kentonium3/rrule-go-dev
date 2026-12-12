@@ -1,7 +1,7 @@
 # 13: Non-ASCII case folding, and RRULE text without a colon
 
 Reported 2026-12-12 by the Vikunja maintainers' review of the v1.12.0 upgrade. No public issue yet.
-Patch release v1.12.1, approved by Kent 2026-12-12. Vehicle: kitty-light.
+Patch release v1.12.1, approved by Kent 2026-12-12; released 2026-12-12 (public PR kentonium3/rrule-go#36). Vehicle: kitty-light.
 Golden baseline: v1.12.0, through the v1.11.1 comparator in `docs/repro/12-calendar-text-interop`
 (see Verification).
 
