@@ -26,15 +26,15 @@ Pending approval: 9 (D26).
 
 ## Reviewer output (verbatim)
 
-1. **High — R-6 / data model: missing TZID-presence metadata.** R-6 now requires DATE output only when “read without a TZID,” but the [metadata design](/home/kgale/repos/rrule-go-dev/kitty-specs/calendar-text-interop-01M9KNSV/data-model.md:18) stores `tzid` only for resolver-supplied locations. It cannot distinguish DATE values with a loadable TZID from those using the same default location. Example: with Denver DTSTART, `RDATE:20180223` and `RDATE;VALUE=DATE;TZID=America/Denver:20180223` have identical proposed descriptors but require different output. **Fix:** retain an independent `hasTZID` flag; test both together.
+1. **High — R-6 / data model: missing TZID-presence metadata.** R-6 now requires DATE output only when “read without a TZID,” but the [metadata design](../data-model.md:18) stores `tzid` only for resolver-supplied locations. It cannot distinguish DATE values with a loadable TZID from those using the same default location. Example: with Denver DTSTART, `RDATE:20180223` and `RDATE;VALUE=DATE;TZID=America/Denver:20180223` have identical proposed descriptors but require different output. **Fix:** retain an independent `hasTZID` flag; test both together.
 
-2. **Medium — [R-6](/home/kgale/repos/rrule-go-dev/kitty-specs/calendar-text-interop-01M9KNSV/research.md:159): resolver-backed DATE fallback breaks round trips.** Resolver names are preserved only for DATE-TIME; DATE with TZID falls back to `Location().String()`. If `Custom` resolves to `time.FixedZone("Internal", 3600)`, `RDATE;VALUE=DATE;TZID=Custom:20260102` prints an unresolvable `TZID=Internal`. Under D25(b), converting DATE EXDATE to DATE-TIME also loses whole-date exclusion on reparse. **Fix:** specify resolver-backed DATE output explicitly, and align D25’s DATE classification with serialization.
+2. **Medium — [R-6](../research.md:159): resolver-backed DATE fallback breaks round trips.** Resolver names are preserved only for DATE-TIME; DATE with TZID falls back to `Location().String()`. If `Custom` resolves to `time.FixedZone("Internal", 3600)`, `RDATE;VALUE=DATE;TZID=Custom:20260102` prints an unresolvable `TZID=Internal`. Under D25(b), converting DATE EXDATE to DATE-TIME also loses whole-date exclusion on reparse. **Fix:** specify resolver-backed DATE output explicitly, and align D25’s DATE classification with serialization.
 
-3. **Medium — [R-8 versus R-9](/home/kgale/repos/rrule-go-dev/kitty-specs/calendar-text-interop-01M9KNSV/research.md:213): precedence is unspecified.** For DATE DTSTART plus `FREQ=DAILY;COUNT=2;BYSECOND=60`, R-8 requires ignoring BYSECOND and producing two dates; R-9’s unconditional “only 60” flag requires no occurrences. **Fix:** discard DATE-start time parts before leap-second filtering/empty detection. Add this cross-case in both modes, including rebuilds.
+3. **Medium — [R-8 versus R-9](../research.md:213): precedence is unspecified.** For DATE DTSTART plus `FREQ=DAILY;COUNT=2;BYSECOND=60`, R-8 requires ignoring BYSECOND and producing two dates; R-9’s unconditional “only 60” flag requires no occurrences. **Fix:** discard DATE-start time parts before leap-second filtering/empty detection. Add this cross-case in both modes, including rebuilds.
 
-4. **Medium — [data-model invariant](/home/kgale/repos/rrule-go-dev/kitty-specs/calendar-text-interop-01M9KNSV/data-model.md:14): repeated parameters remain forbidden.** “TZID and VALUE each appear at most once” contradicts revised R-4 and the API contract. Implementing that invariant would still reject `TZID=UTC;TZID=UTC`. **Fix:** remove uniqueness; retain ordered legacy processing.
+4. **Medium — [data-model invariant](../data-model.md:14): repeated parameters remain forbidden.** “TZID and VALUE each appear at most once” contradicts revised R-4 and the API contract. Implementing that invariant would still reject `TZID=UTC;TZID=UTC`. **Fix:** remove uniqueness; retain ordered legacy processing.
 
-5. **Medium — [R-10a](/home/kgale/repos/rrule-go-dev/kitty-specs/calendar-text-interop-01M9KNSV/research.md:267): acceptance scope remains inconsistent.** R-10a narrows round trips, but spec story 3.3/FR-011 and R-10 still require every accepted set. `RRULE:FREQ=DAILY;COUNT=1` remains a counterexample. **Fix:** obtain the stated confirmation and update all acceptance/test wording. D24, D25 and D26 also remain open decisions affecting acceptance.
+5. **Medium — [R-10a](../research.md:267): acceptance scope remains inconsistent.** R-10a narrows round trips, but spec story 3.3/FR-011 and R-10 still require every accepted set. `RRULE:FREQ=DAILY;COUNT=1` remains a counterexample. **Fix:** obtain the stated confirmation and update all acceptance/test wording. D24, D25 and D26 also remain open decisions affecting acceptance.
 
 The DATE evaluation move otherwise fits the source: inline/separate/shared parsing carries metadata; option copies and `Until` rebuilds preserve it; `Set.RRule` propagates it; public `DTStart` deliberately clears it. Timesets, BYSETPOS, reachability guards and initial filters use internal fields, not `OrigOptions`. Add lifecycle regressions for these paths, especially restoring BYHOUR behavior after public `DTStart`.
 
@@ -44,10 +44,10 @@ The DATE evaluation move otherwise fits the source: inline/separate/shared parsi
 | 2 | Partial | R-4 preserves repeats; data-model uniqueness contradicts it (finding 4). |
 | 3 | Resolved in design | R-8 keeps time parts in `ROption`/`String()`, preserving BYSETPOS’s companion. |
 | 4 | Partial | R-10a supplies appropriate exclusions, but confirmation and acceptance alignment remain outstanding. |
-| 5 | Resolved in design | [R-5](/home/kgale/repos/rrule-go-dev/kitty-specs/calendar-text-interop-01M9KNSV/research.md:128) explicitly quotes `;`, `:` and `,`. |
+| 5 | Resolved in design | [R-5](../research.md:128) explicitly quotes `;`, `:` and `,`. |
 | 6 | Resolved in design | R-6 explicitly retains legacy UTC-TZID and floating output. |
 | 7 | Resolved in design | R-8 preserves parsing and defers existing range rejection to `NewRRule`. |
 | 8 | Resolved in design | R-8 explicitly specifies unrestricted sub-daily behavior after ignoring parts. |
-| 9 | Pending approval | [R-5/D26](/home/kgale/repos/rrule-go-dev/kitty-specs/calendar-text-interop-01M9KNSV/research.md:132) identifies the break; raising a decision does not resolve it. |
+| 9 | Pending approval | [R-5/D26](../research.md:132) identifies the break; raising a decision does not resolve it. |
 
 Source inspection only; no Go commands run and no files changed.
