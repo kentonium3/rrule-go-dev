@@ -1,0 +1,16 @@
+--- FAIL: TestContentLineUnfoldsOnce (0.00s)
+    str_contentline_test.go:560: default "\n": RRuleSet accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:568: default "\n": ROption accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:560: lenient "\n": RRuleSet accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:568: lenient "\n": ROption accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:560: default "\r\n": RRuleSet accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:568: default "\r\n": ROption accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:560: lenient "\r\n": RRuleSet accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:568: lenient "\r\n": ROption accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:560: default "\r": RRuleSet accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:568: default "\r": ROption accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:560: lenient "\r": RRuleSet accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+    str_contentline_test.go:568: lenient "\r": ROption accepted "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2"
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.002s
+FAIL

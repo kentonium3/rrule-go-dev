@@ -1,0 +1,36 @@
+=== RUN   TestResolverConcurrent
+--- PASS: TestResolverConcurrent (0.01s)
+=== RUN   TestParserConcurrentUse
+--- PASS: TestParserConcurrentUse (0.00s)
+=== RUN   TestConcurrentIteration
+=== RUN   TestConcurrentIteration/rrule
+=== RUN   TestConcurrentIteration/set
+=== RUN   TestConcurrentIteration/set_without_rrule
+=== RUN   TestConcurrentIteration/rrule_and_a_set_holding_it
+=== RUN   TestConcurrentIteration/two_sets_sharing_an_rrule
+--- PASS: TestConcurrentIteration (0.00s)
+    --- PASS: TestConcurrentIteration/rrule (0.00s)
+    --- PASS: TestConcurrentIteration/set (0.00s)
+    --- PASS: TestConcurrentIteration/set_without_rrule (0.00s)
+    --- PASS: TestConcurrentIteration/rrule_and_a_set_holding_it (0.00s)
+    --- PASS: TestConcurrentIteration/two_sets_sharing_an_rrule (0.00s)
+=== RUN   TestDateStory3
+--- PASS: TestDateStory3 (0.00s)
+=== RUN   TestDateOutputTable
+--- PASS: TestDateOutputTable (0.00s)
+=== RUN   TestDatePublicSetters
+--- PASS: TestDatePublicSetters (0.00s)
+=== RUN   TestDateResolverValues
+--- PASS: TestDateResolverValues (0.00s)
+=== RUN   TestDateExdateMatchesCivilDate
+--- PASS: TestDateExdateMatchesCivilDate (0.00s)
+=== RUN   TestDateExdateConcurrent
+--- PASS: TestDateExdateConcurrent (0.00s)
+=== RUN   TestRDateValueDateStr
+=== RUN   TestRDateValueDateStr/DefaultToUTC
+=== RUN   TestRDateValueDateStr/PreserveExplicitTimezone
+--- PASS: TestRDateValueDateStr (0.00s)
+    --- PASS: TestRDateValueDateStr/DefaultToUTC (0.00s)
+    --- PASS: TestRDateValueDateStr/PreserveExplicitTimezone (0.00s)
+PASS
+ok  	github.com/kentonium3/rrule-go	0.021s

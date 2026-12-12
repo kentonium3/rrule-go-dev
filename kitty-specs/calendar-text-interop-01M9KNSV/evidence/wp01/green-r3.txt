@@ -1,0 +1,136 @@
+=== RUN   TestContentLineSets
+=== RUN   TestContentLineSets/crlf/default
+=== RUN   TestContentLineSets/crlf/lenient
+=== RUN   TestContentLineSets/fold-crlf-space/default
+=== RUN   TestContentLineSets/fold-crlf-space/lenient
+=== RUN   TestContentLineSets/lower-case/default
+=== RUN   TestContentLineSets/lower-case/lenient
+=== RUN   TestContentLineSets/x-param/default
+=== RUN   TestContentLineSets/x-param/lenient
+=== RUN   TestContentLineSets/quoted-tzid/default
+=== RUN   TestContentLineSets/quoted-tzid/lenient
+=== RUN   TestContentLineSets/bare-cr/default
+=== RUN   TestContentLineSets/bare-cr/lenient
+=== RUN   TestContentLineSets/mixed-endings/default
+=== RUN   TestContentLineSets/mixed-endings/lenient
+=== RUN   TestContentLineSets/fold-lf-space/default
+=== RUN   TestContentLineSets/fold-lf-space/lenient
+=== RUN   TestContentLineSets/fold-cr-tab/default
+=== RUN   TestContentLineSets/fold-cr-tab/lenient
+=== RUN   TestContentLineSets/fold-in-tzid/default
+=== RUN   TestContentLineSets/fold-in-tzid/lenient
+=== RUN   TestContentLineSets/fold-after-name/default
+=== RUN   TestContentLineSets/fold-after-name/lenient
+=== RUN   TestContentLineSets/fold-utf8-split/default
+=== RUN   TestContentLineSets/fold-utf8-split/lenient
+=== RUN   TestContentLineSets/wkst-byday-lower/default
+=== RUN   TestContentLineSets/wkst-byday-lower/lenient
+=== RUN   TestContentLineSets/tzid-param-lower/default
+=== RUN   TestContentLineSets/tzid-param-lower/lenient
+=== RUN   TestContentLineSets/value-date-lower/default
+=== RUN   TestContentLineSets/value-date-lower/lenient
+=== RUN   TestContentLineSets/unknown-params-everywhere/default
+=== RUN   TestContentLineSets/unknown-params-everywhere/lenient
+=== RUN   TestContentLineSets/quoted-x-param/default
+=== RUN   TestContentLineSets/quoted-x-param/lenient
+=== RUN   TestContentLineSets/repeated-tzid/default
+=== RUN   TestContentLineSets/repeated-tzid/lenient
+=== RUN   TestContentLineSets/indented-rrule-after-dtstart/default
+=== RUN   TestContentLineSets/indented-rrule-after-dtstart/lenient
+=== RUN   TestContentLineSets/trailing-space/default
+=== RUN   TestContentLineSets/trailing-space/lenient
+--- PASS: TestContentLineSets (0.00s)
+    --- PASS: TestContentLineSets/crlf/default (0.00s)
+    --- PASS: TestContentLineSets/crlf/lenient (0.00s)
+    --- PASS: TestContentLineSets/fold-crlf-space/default (0.00s)
+    --- PASS: TestContentLineSets/fold-crlf-space/lenient (0.00s)
+    --- PASS: TestContentLineSets/lower-case/default (0.00s)
+    --- PASS: TestContentLineSets/lower-case/lenient (0.00s)
+    --- PASS: TestContentLineSets/x-param/default (0.00s)
+    --- PASS: TestContentLineSets/x-param/lenient (0.00s)
+    --- PASS: TestContentLineSets/quoted-tzid/default (0.00s)
+    --- PASS: TestContentLineSets/quoted-tzid/lenient (0.00s)
+    --- PASS: TestContentLineSets/bare-cr/default (0.00s)
+    --- PASS: TestContentLineSets/bare-cr/lenient (0.00s)
+    --- PASS: TestContentLineSets/mixed-endings/default (0.00s)
+    --- PASS: TestContentLineSets/mixed-endings/lenient (0.00s)
+    --- PASS: TestContentLineSets/fold-lf-space/default (0.00s)
+    --- PASS: TestContentLineSets/fold-lf-space/lenient (0.00s)
+    --- PASS: TestContentLineSets/fold-cr-tab/default (0.00s)
+    --- PASS: TestContentLineSets/fold-cr-tab/lenient (0.00s)
+    --- PASS: TestContentLineSets/fold-in-tzid/default (0.00s)
+    --- PASS: TestContentLineSets/fold-in-tzid/lenient (0.00s)
+    --- PASS: TestContentLineSets/fold-after-name/default (0.00s)
+    --- PASS: TestContentLineSets/fold-after-name/lenient (0.00s)
+    --- PASS: TestContentLineSets/fold-utf8-split/default (0.00s)
+    --- PASS: TestContentLineSets/fold-utf8-split/lenient (0.00s)
+    --- PASS: TestContentLineSets/wkst-byday-lower/default (0.00s)
+    --- PASS: TestContentLineSets/wkst-byday-lower/lenient (0.00s)
+    --- PASS: TestContentLineSets/tzid-param-lower/default (0.00s)
+    --- PASS: TestContentLineSets/tzid-param-lower/lenient (0.00s)
+    --- PASS: TestContentLineSets/value-date-lower/default (0.00s)
+    --- PASS: TestContentLineSets/value-date-lower/lenient (0.00s)
+    --- PASS: TestContentLineSets/unknown-params-everywhere/default (0.00s)
+    --- PASS: TestContentLineSets/unknown-params-everywhere/lenient (0.00s)
+    --- PASS: TestContentLineSets/quoted-x-param/default (0.00s)
+    --- PASS: TestContentLineSets/quoted-x-param/lenient (0.00s)
+    --- PASS: TestContentLineSets/repeated-tzid/default (0.00s)
+    --- PASS: TestContentLineSets/repeated-tzid/lenient (0.00s)
+    --- PASS: TestContentLineSets/indented-rrule-after-dtstart/default (0.00s)
+    --- PASS: TestContentLineSets/indented-rrule-after-dtstart/lenient (0.00s)
+    --- PASS: TestContentLineSets/trailing-space/default (0.00s)
+    --- PASS: TestContentLineSets/trailing-space/lenient (0.00s)
+=== RUN   TestContentLineFoldKeepsSecondSpace
+--- PASS: TestContentLineFoldKeepsSecondSpace (0.00s)
+=== RUN   TestContentLineFromLinesContinuation
+--- PASS: TestContentLineFromLinesContinuation (0.00s)
+=== RUN   TestContentLineRuleEntryPoints
+=== RUN   TestContentLineRuleEntryPoints/lower-bare/default
+=== RUN   TestContentLineRuleEntryPoints/lower-bare/lenient
+=== RUN   TestContentLineRuleEntryPoints/lower-prefixed/default
+=== RUN   TestContentLineRuleEntryPoints/lower-prefixed/lenient
+=== RUN   TestContentLineRuleEntryPoints/trailing-crlf/default
+=== RUN   TestContentLineRuleEntryPoints/trailing-crlf/lenient
+=== RUN   TestContentLineRuleEntryPoints/rrule-param/default
+=== RUN   TestContentLineRuleEntryPoints/rrule-param/lenient
+=== RUN   TestContentLineRuleEntryPoints/two-line-crlf/default
+=== RUN   TestContentLineRuleEntryPoints/two-line-crlf/lenient
+=== RUN   TestContentLineRuleEntryPoints/two-line-folded/default
+=== RUN   TestContentLineRuleEntryPoints/two-line-folded/lenient
+=== RUN   TestContentLineRuleEntryPoints/two-line-lower-date/default
+=== RUN   TestContentLineRuleEntryPoints/two-line-lower-date/lenient
+=== RUN   TestContentLineRuleEntryPoints/fold-in-value/default
+=== RUN   TestContentLineRuleEntryPoints/fold-in-value/lenient
+--- PASS: TestContentLineRuleEntryPoints (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/lower-bare/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/lower-bare/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/lower-prefixed/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/lower-prefixed/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/trailing-crlf/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/trailing-crlf/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/rrule-param/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/rrule-param/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/two-line-crlf/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/two-line-crlf/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/two-line-folded/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/two-line-folded/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/two-line-lower-date/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/two-line-lower-date/lenient (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/fold-in-value/default (0.00s)
+    --- PASS: TestContentLineRuleEntryPoints/fold-in-value/lenient (0.00s)
+=== RUN   TestContentLineHelpers
+--- PASS: TestContentLineHelpers (0.00s)
+=== RUN   TestContentLineStillRejected
+--- PASS: TestContentLineStillRejected (0.00s)
+=== RUN   TestContentLineIndentedAfterIgnoredLine
+--- PASS: TestContentLineIndentedAfterIgnoredLine (0.00s)
+=== RUN   TestContentLineNonASCIIName
+--- PASS: TestContentLineNonASCIIName (0.00s)
+=== RUN   TestContentLineFromLinesBlankLine
+--- PASS: TestContentLineFromLinesBlankLine (0.00s)
+=== RUN   TestContentLineExruleKeysKeepCase
+--- PASS: TestContentLineExruleKeysKeepCase (0.00s)
+=== RUN   TestElementLinesPlainInputNotCopied
+--- PASS: TestElementLinesPlainInputNotCopied (0.00s)
+PASS
+ok  	github.com/kentonium3/rrule-go	0.005s

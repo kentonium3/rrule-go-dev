@@ -1,0 +1,148 @@
+schema_version: 1
+mission_id: 01M9KNSVTFYQEM2FD440FVBF9V
+mission_slug: calendar-text-interop-01M9KNSV
+mission_number: 9
+friendly_name: Calendar-text interoperability
+mission_type: software-dev
+target_branch: feat/calendar-text-interop
+created_at: '2026-12-12T05:35:21.063589+00:00'
+created_by:
+  kind: runtime
+  id: spec-kitty-generator
+  display: Spec Kitty Generator
+provenance:
+  kind: runtime_post_completion
+  invoked_at: '2026-12-12T05:35:21.063589+00:00'
+  policy_resolved_from:
+    enabled: <default>
+    timing: <default>
+    failure_policy: <default>
+    write_record: <default>
+    generate_proposals: <default>
+    apply_proposals: <default>
+    permissions.write_record: <default>
+    permissions.inspect_mission_artifacts: <default>
+    permissions.propose_glossary_changes: <default>
+    permissions.propose_drg_changes: <default>
+    permissions.propose_doctrine_changes: <default>
+    permissions.apply_low_risk_changes: <default>
+    permissions.apply_structural_changes: <default>
+    precedence: <default>
+    generator: <default>
+policy_source:
+  enabled: <default>
+  timing: <default>
+  failure_policy: <default>
+  write_record: <default>
+  generate_proposals: <default>
+  apply_proposals: <default>
+  permissions.write_record: <default>
+  permissions.inspect_mission_artifacts: <default>
+  permissions.propose_glossary_changes: <default>
+  permissions.propose_drg_changes: <default>
+  permissions.propose_doctrine_changes: <default>
+  permissions.apply_low_risk_changes: <default>
+  permissions.apply_structural_changes: <default>
+  precedence: <default>
+  generator: <default>
+findings_status: has_findings
+helped:
+- id: h-001
+  category: implementation
+  summary: WP02 completed without rejection cycles
+  evidence_refs:
+  - e-011
+- id: h-002
+  category: implementation
+  summary: WP04 completed without rejection cycles
+  evidence_refs:
+  - e-011
+not_helpful:
+- id: n-005
+  category: doc
+  summary: analysis-report.md records 3 finding(s)
+  evidence_refs:
+  - e-016
+  details: The analysis-report.md artifact for this mission records 3 finding(s) in its structured frontmatter. Review
+    them to understand documented issues and decisions.
+- id: n-001
+  category: review_loop
+  summary: WP01 required 2 rejection cycle(s) before approval
+  evidence_refs:
+  - e-012
+  details: WP WP01 was sent back to an earlier lane with documented review feedback 2 time(s).
+- id: n-002
+  category: review_loop
+  summary: WP03 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-013
+  details: WP WP03 was sent back to an earlier lane with documented review feedback 1 time(s).
+- id: n-003
+  category: review_loop
+  summary: WP05 required 2 rejection cycle(s) before approval
+  evidence_refs:
+  - e-014
+  details: WP WP05 was sent back to an earlier lane with documented review feedback 2 time(s).
+- id: n-004
+  category: review_loop
+  summary: WP06 required 1 rejection cycle(s) before approval
+  evidence_refs:
+  - e-015
+  details: WP WP06 was sent back to an earlier lane with documented review feedback 1 time(s).
+gaps: []
+proposals: []
+evidence_refs:
+- id: e-001
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/meta.json
+- id: e-002
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/spec.md
+- id: e-003
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/plan.md
+- id: e-004
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/tasks.md
+- id: e-005
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP01-content-line-reader.md
+- id: e-006
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP02-tzid-resolver.md
+- id: e-007
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP03-date-values.md
+- id: e-008
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP04-rfc-rules.md
+- id: e-009
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP05-verification.md
+- id: e-010
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/tasks/WP06-changelog-and-docs.md
+- id: e-011
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/status.events.jsonl
+- id: e-012
+  kind: event_range
+  path: kitty-specs/calendar-text-interop-01M9KNSV/status.events.jsonl
+  range: 01M9M561NRA76BY60K1EJDM0ZP..01M9M5SV1TR9Q7WZ9ZE1B6K9MD
+- id: e-013
+  kind: event_range
+  path: kitty-specs/calendar-text-interop-01M9KNSV/status.events.jsonl
+  range: 01M9M6TRS5NRCNARQB7M1QD5BC
+- id: e-014
+  kind: event_range
+  path: kitty-specs/calendar-text-interop-01M9KNSV/status.events.jsonl
+  range: 01M9M9A1Q6HF45GS6V0ZJ6XR2C..01M9MAV6FJA54Y7QC4E1F52YR4
+- id: e-015
+  kind: event_range
+  path: kitty-specs/calendar-text-interop-01M9KNSV/status.events.jsonl
+  range: 01M9MBP6QE1NMN0GVVM9GZQ9JM
+- id: e-016
+  kind: file
+  path: kitty-specs/calendar-text-interop-01M9KNSV/analysis-report.md
+generator_version: '1.0'
+provenance_history: []

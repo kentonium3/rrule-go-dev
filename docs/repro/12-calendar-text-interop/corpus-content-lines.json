@@ -1,0 +1,429 @@
+{
+ "baseline": "v1.11.1",
+ "provenance": {
+  "note": "Content-line, resolver, DATE-value and RFC-rule rows for v1.12.0 (calendar-text interoperability). Expected results are in overrides.json, written by hand; same_as names an equivalent control row."
+ },
+ "cases": [
+  {
+   "id": "cl-control-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-control-tzid-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=America/New_York:20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;TZID=America/New_York:20260102T090000",
+   "set": true
+  },
+  {
+   "id": "cl-control-rule",
+   "source": "calendar-text-interop",
+   "rule": "FREQ=DAILY;COUNT=3"
+  },
+  {
+   "id": "cl-control-rule2",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=3"
+  },
+  {
+   "id": "cl-control-datetime-byhour",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=DAILY;COUNT=2;BYHOUR=9"
+  },
+  {
+   "id": "cl-control-value-datetime",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE-TIME:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2",
+   "set": true
+  },
+  {
+   "id": "cl-control-date-exdate-tzid",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=America/New_York:20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;VALUE=DATE;TZID=America/New_York:20260102",
+   "set": true
+  },
+  {
+   "id": "cl-e2-dtstart",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=PERIOD:20260101T090000Z\nRRULE:FREQ=DAILY",
+   "set": true
+  },
+  {
+   "id": "cl-e2-rdate",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRDATE;VALUE=PERIOD:20260105T090000Z/20260105T100000Z",
+   "set": true
+  },
+  {
+   "id": "cl-e2-exdate",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nEXDATE;VALUE=period:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-control-bysecond-61",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MINUTELY;COUNT=2;BYSECOND=61"
+  },
+  {
+   "id": "cl-control-unknown-part",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=DAILY;FOO=1",
+   "set": true
+  },
+  {
+   "id": "cl-crlf-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=3\r\nEXDATE:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-cr-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\rRRULE:FREQ=DAILY;COUNT=3\rEXDATE:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-fold-crlf-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;\r\n COUNT=3\r\nEXDATE:20260102T09\r\n\t0000Z",
+   "set": true
+  },
+  {
+   "id": "cl-fold-lf-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:2026010\n 1T090000Z\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-fold-cr-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\rRRULE:FREQ=DA\r ILY;COUNT=3\rEXDATE:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-lower-set",
+   "source": "calendar-text-interop",
+   "rule": "dtstart:20260101t090000z\nrrule:freq=daily;count=3\nexdate:20260102t090000z",
+   "set": true
+  },
+  {
+   "id": "cl-lower-values-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=daily;COUNT=3\nEXDATE:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-xparam-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;X-FOO=bar:20260101T090000Z\nRRULE;X-A=1:FREQ=DAILY;COUNT=3\nEXDATE;X-B=\"q;r:s\";LANGUAGE=en:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-quoted-tzid-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=\"America/New_York\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;TZID=\"America/New_York\":20260102T090000",
+   "set": true
+  },
+  {
+   "id": "cl-lower-tzid-param-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;tzid=America/New_York:20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;Tzid=America/New_York:20260102T090000",
+   "set": true
+  },
+  {
+   "id": "cl-lower-rule",
+   "source": "calendar-text-interop",
+   "rule": "freq=daily;count=3"
+  },
+  {
+   "id": "cl-param-rule",
+   "source": "calendar-text-interop",
+   "rule": "RRULE;X-A=1:FREQ=DAILY;COUNT=3"
+  },
+  {
+   "id": "cl-crlf-rule",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\r\nRRULE:FREQ=DAILY;COUNT=3"
+  },
+  {
+   "id": "cl-fold-rule",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;\n COUNT=3"
+  },
+  {
+   "id": "cl-lower-two-line-rule",
+   "source": "calendar-text-interop",
+   "rule": "dtstart;x-y=z:20260101T090000Z\nrrule:FREQ=DAILY;count=3"
+  },
+  {
+   "id": "cl-resolver-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=Eastern Standard Time:20260101T090000\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;TZID=Eastern Standard Time:20260102T090000",
+   "set": true
+  },
+  {
+   "id": "cl-resolver-dtstart",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=Eastern Standard Time:20260101T090000\nRRULE:FREQ=DAILY;COUNT=3"
+  },
+  {
+   "id": "cl-resolver-special-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=\"Pacific;Test\":20260110T090000\nEXDATE;TZID=\"Tokyo,Std\":20260102T230000",
+   "set": true
+  },
+  {
+   "id": "cl-resolver-floating-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=\"Custom:East\":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2\nRDATE:20260110T090000",
+   "set": true
+  },
+  {
+   "id": "cl-resolver-utc-value-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=Eastern Standard Time:20260110T090000Z\nEXDATE;TZID=Eastern Standard Time:20260102T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-unknown-zone-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=Nowhere/Zone:20260101T090000\nRRULE:FREQ=DAILY;COUNT=2",
+   "set": true
+  },
+  {
+   "id": "cl-exdate-date-dated",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;VALUE=DATE:20260102",
+   "set": true
+  },
+  {
+   "id": "cl-rdate-date",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;VALUE=DATE:20260110",
+   "set": true
+  },
+  {
+   "id": "cl-exdate-date-timed",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;VALUE=DATE:20260102",
+   "set": true
+  },
+  {
+   "id": "cl-exdate-date-ny",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=America/New_York:20260101T200000\nRRULE:FREQ=DAILY;COUNT=3\nEXDATE;VALUE=DATE:20260102",
+   "set": true
+  },
+  {
+   "id": "cl-exdate-date-hourly",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T220000Z\nRRULE:FREQ=HOURLY;COUNT=30\nRDATE:20260102T153000Z\nEXDATE;VALUE=DATE:20260102",
+   "set": true,
+   "limit": 40
+  },
+  {
+   "id": "cl-exdate-date-duplicate",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260102T010000Z\nRRULE:FREQ=DAILY;COUNT=1\nRDATE;TZID=America/New_York:20260101T200000\nEXDATE;VALUE=DATE:20260101",
+   "set": true
+  },
+  {
+   "id": "cl-mixed-rdate",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRDATE:20260105,20260106T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-denver",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=America/Denver:20180101T090000\nRDATE:20180223\nRDATE;VALUE=DATE;TZID=America/Denver:20180224",
+   "set": true
+  },
+  {
+   "id": "cl-datestart-daily",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=DAILY;COUNT=2;BYHOUR=9"
+  },
+  {
+   "id": "cl-datestart-weekly",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=WEEKLY;COUNT=2;BYMINUTE=30"
+  },
+  {
+   "id": "cl-datestart-monthly",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=MONTHLY;COUNT=2;BYSECOND=5"
+  },
+  {
+   "id": "cl-datestart-yearly",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=YEARLY;COUNT=2;BYHOUR=9,10"
+  },
+  {
+   "id": "cl-datestart-hourly",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=HOURLY;COUNT=3;BYHOUR=9"
+  },
+  {
+   "id": "cl-datestart-minutely",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=MINUTELY;COUNT=2;BYMINUTE=30"
+  },
+  {
+   "id": "cl-datestart-secondly",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=SECONDLY;COUNT=2;BYSECOND=30"
+  },
+  {
+   "id": "cl-datestart-bysetpos",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=DAILY;COUNT=2;BYSETPOS=1;BYHOUR=9"
+  },
+  {
+   "id": "cl-datestart-bysecond60",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=DAILY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-datestart-inline",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART=20260101;FREQ=DAILY;COUNT=2;BYHOUR=9"
+  },
+  {
+   "id": "cl-datestart-set",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;VALUE=DATE:20260101\nRRULE:FREQ=DAILY;COUNT=2;BYHOUR=9",
+   "set": true
+  },
+  {
+   "id": "cl-leap-yearly-count",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=YEARLY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-yearly-until",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=YEARLY;UNTIL=20270101T000000Z;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-yearly-open",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=YEARLY;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-monthly-count",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MONTHLY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-monthly-until",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MONTHLY;UNTIL=20270101T000000Z;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-monthly-open",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MONTHLY;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-weekly-count",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=WEEKLY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-weekly-until",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=WEEKLY;UNTIL=20270101T000000Z;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-weekly-open",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=WEEKLY;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-daily-count",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=DAILY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-daily-until",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=DAILY;UNTIL=20270101T000000Z;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-daily-open",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=DAILY;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-hourly-count",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=HOURLY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-hourly-until",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=HOURLY;UNTIL=20270101T000000Z;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-hourly-open",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=HOURLY;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-minutely-count",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MINUTELY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-minutely-until",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MINUTELY;UNTIL=20270101T000000Z;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-minutely-open",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MINUTELY;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-secondly-count",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=SECONDLY;COUNT=2;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-secondly-until",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=SECONDLY;UNTIL=20270101T000000Z;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-secondly-open",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=SECONDLY;BYSECOND=60"
+  },
+  {
+   "id": "cl-leap-0-60",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T000000Z\nRRULE:FREQ=MINUTELY;COUNT=2;BYSECOND=0,60"
+  },
+  {
+   "id": "cl-d24-indented",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nX-UNKNOWN:foo\n RDATE:20260110T090000Z",
+   "set": true
+  },
+  {
+   "id": "cl-e6-dtstart",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART;TZID=\"America/New_York:20260101T090000\nRRULE:FREQ=DAILY",
+   "set": true
+  },
+  {
+   "id": "cl-e6-rdate",
+   "source": "calendar-text-interop",
+   "rule": "DTSTART:20260101T090000Z\nRDATE;X-A=\"a:20260105T090000Z",
+   "set": true
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+BenchmarkParse, 20 interleaved runs per binary, each pinned to one CPU (taskset -c 5), -benchtime=500ms.
+Median ns/op with interquartile range. Candidate-only rows are input forms v1.11.1 rejects.
+BenchmarkParse/simple/default          v1.11.1   676 (669-684)  candidate   666 (656-690)   -1.5%  B/op 1688->1672  allocs 11->10
+BenchmarkParse/simple/lenient          v1.11.1   632 (626-640)  candidate   613 (610-627)   -2.9%  B/op 1688->1672  allocs 11->10
+BenchmarkParse/many-by/default         v1.11.1  2140 (2124-2208)  candidate  2228 (2187-2309)   +4.1%  B/op 2720->2712  allocs 39->39
+BenchmarkParse/many-by/lenient         v1.11.1  1900 (1870-2074)  candidate  1954 (1930-2001)   +2.8%  B/op 2720->2712  allocs 39->39
+BenchmarkParse/dtstart-rrule/default   v1.11.1  5433 (5311-5830)  candidate  5556 (5407-5714)   +2.3%  B/op 10880->10816  allocs 38->35
+BenchmarkParse/dtstart-rrule/lenient   v1.11.1  5381 (5331-5734)  candidate  5390 (5287-5647)   +0.2%  B/op 10880->10816  allocs 38->35
+BenchmarkParse/set-5-lines/default     v1.11.1  2626 (2587-2753)  candidate  2632 (2581-2819)   +0.2%  B/op 3080->3288  allocs 42->38
+BenchmarkParse/set-5-lines/lenient     v1.11.1  2560 (2504-2730)  candidate  2538 (2517-2654)   -0.9%  B/op 3080->3288  allocs 42->38
+BenchmarkParse/crlf-set/default        candidate only                1851 (1828-1927)          B/op 2568  allocs 26
+BenchmarkParse/crlf-set/lenient        candidate only                1756 (1737-1822)          B/op 2568  allocs 26
+BenchmarkParse/folded-set/default      candidate only                1836 (1816-1951)          B/op 2568  allocs 26
+BenchmarkParse/folded-set/lenient      candidate only                1758 (1742-1834)          B/op 2568  allocs 26
+BenchmarkParse/lower-rule/default      candidate only                1308 (1300-1343)          B/op 1912  allocs 21
+BenchmarkParse/lower-rule/lenient      candidate only                1205 (1188-1316)          B/op 1912  allocs 21
+BenchmarkParse/quoted-tzid/default     candidate only                5210 (5182-5353)          B/op 10704  allocs 34
+BenchmarkParse/quoted-tzid/lenient     candidate only                5121 (5085-5236)          B/op 10704  allocs 34

@@ -1,0 +1,129 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-11T23:08:09.955447Z",
+      "decision_id": "01M9KNTBV3HVGQQADJ73DCNM42",
+      "final_answer": "a",
+      "input_key": "lenient_date_time_parts",
+      "mission_id": "01M9KNSVTFYQEM2FD440FVBF9V",
+      "mission_slug": "calendar-text-interop-01M9KNSV",
+      "opened_by": "cli",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "D19: Lenient and a DATE DTSTART with BYHOUR/BYMINUTE/BYSECOND: (a) ignore the time parts per RFC, as a named exception to the Vikunja Lenient agreement; (b) keep today's output in Lenient; (c) defer the Lenient change to 2.0.0?",
+      "rationale": "Kent, 2026-12-12, together with D23 (D17 switched to (b): ignore BYHOUR/BYMINUTE/BYSECOND with a DATE DTSTART in both modes, per RFC 5545 3.3.10). Lenient's output for that form changes as a named exception to the Vikunja Lenient agreement; the Vikunja lead reports no Vikunja evaluation changes and has no objection.",
+      "resolved_at": "2026-12-12T00:22:52.980562Z",
+      "resolved_by": "Kent Gale",
+      "slot_key": "specify.scope.lenient-date-time-parts",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-11T23:12:42.729903Z",
+      "decision_id": "01M9KP2P79KH8FB0KXCENP5Y07",
+      "final_answer": "a: interface-typed Resolver field on Parser (TZIDResolver, TZIDResolverFunc adapter); Kent 2026-12-11",
+      "input_key": "tzid_resolver_shape",
+      "mission_id": "01M9KNSVTFYQEM2FD440FVBF9V",
+      "mission_slug": "calendar-text-interop-01M9KNSV",
+      "opened_by": "cli",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "D22: shape of the TZID resolver: (a) an interface-typed field on Parser (TZIDResolver with a func adapter), keeping Parser comparable; (b) a func-typed field on Parser, simplest but makes Parser values non-comparable, a compile break for any caller that compares them; (c) a method returning a configured parser",
+      "rationale": null,
+      "resolved_at": "2026-12-11T23:14:47.168018Z",
+      "resolved_by": null,
+      "slot_key": "plan.api.tzid-resolver-shape",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-12T00:27:44.978781Z",
+      "decision_id": "01M9KTC2YJ2KP6BBBQBX7X6379",
+      "final_answer": "a",
+      "input_key": "lf_folding",
+      "mission_id": "01M9KNSVTFYQEM2FD440FVBF9V",
+      "mission_slug": "calendar-text-interop-01M9KNSV",
+      "opened_by": "cli",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "D24: unfold a line break followed by a space or tab: (a) every line break, in both modes, as RFC 5545 3.1 does; an indented line that rrule-go ignores (unknown property, EXRULE) then joins the line before it, which is a second named Lenient exception; (b) CRLF always, LF only when the next line does not start with a property name; (c) CRLF only?",
+      "rationale": "An LF or CR line break followed by a space or tab is a fold, in both modes (R-2).",
+      "resolved_at": "2026-12-12T02:26:42.166759Z",
+      "resolved_by": "Kent Gale",
+      "slot_key": "plan.parsing.lf-folding",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-12T00:27:46.321956Z",
+      "decision_id": "01M9KTC48H57KHTJAD87BHMHC3",
+      "final_answer": "b",
+      "input_key": "date_exdate_timed_start",
+      "mission_id": "01M9KNSVTFYQEM2FD440FVBF9V",
+      "mission_slug": "calendar-text-interop-01M9KNSV",
+      "opened_by": "cli",
+      "options": [
+        "a",
+        "b",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "D25: a VALUE=DATE EXDATE in a set whose DTSTART is a DATE-TIME: (a) keep exact-instant matching (it excludes nothing unless an occurrence is at midnight), as today and python-dateutil; (b) exclude every occurrence on that calendar date in the occurrence's zone, as libical and ical.js do; a third named Lenient exception?",
+      "rationale": "A DATE EXDATE without TZID excludes every occurrence on that civil date in the occurrence's zone, as libical and ical.js do (R-7).",
+      "resolved_at": "2026-12-12T02:26:43.535580Z",
+      "resolved_by": "Kent Gale",
+      "slot_key": "plan.sets.date-exdate-timed-start",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-12T00:34:55.423747Z",
+      "decision_id": "01M9KTS79Z2A1VZZKJJA9MG3MA",
+      "final_answer": "a",
+      "input_key": "parser_unkeyed_literals",
+      "mission_id": "01M9KNSVTFYQEM2FD440FVBF9V",
+      "mission_slug": "calendar-text-interop-01M9KNSV",
+      "opened_by": "cli",
+      "options": [
+        "a",
+        "b",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "D26: adding the Resolver field to Parser stops unkeyed literals such as rrule.Parser{true} from compiling (keyed Parser{Lenient: true} is unaffected). (a) accept, as Go's compatibility promise does for added struct fields, documented in the changelog; (b) keep Parser unchanged and add a separate wrapping type for the resolver?",
+      "rationale": "Accept that unkeyed Parser{true} literals stop compiling; Go's compatibility promise allows added struct fields. Changelog entry with keyed migration (R-5).",
+      "resolved_at": "2026-12-12T02:26:44.914538Z",
+      "resolved_by": "Kent Gale",
+      "slot_key": "plan.api.parser-unkeyed-literals",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01M9KNSVTFYQEM2FD440FVBF9V",
+  "version": 1
+}

@@ -1,0 +1,2 @@
+Method: parse_bench_test.go with candidate-only lines removed copied into a v1.11.1 module copy; both test binaries built once; 20 alternating runs, each pinned to CPU 5 with taskset, -test.benchtime=500ms -test.benchmem. Earlier unpinned rounds on this 32-core machine varied by up to 10% between rounds and are superseded.
+Round 2 (2026-12-12): as round 1, and both modes compared (v1.11.1 has Parser{Lenient: true}); only input cases marked candidate-only are removed for the baseline.

@@ -1,0 +1,9 @@
+Interleaved, 4 rounds x count=3, medians, ns/op
+BenchmarkParse/simple/default-32              base      819 cand      803   -2.0%
+BenchmarkParse/simple/lenient-32              base      755 cand      732   -3.1%
+BenchmarkParse/many-by/default-32             base     2348 cand     2432   +3.6%
+BenchmarkParse/many-by/lenient-32             base     2116 cand     2302   +8.8%
+BenchmarkParse/dtstart-rrule/default-32       base     5324 cand     5910  +11.0%
+BenchmarkParse/dtstart-rrule/lenient-32       base     5320 cand     5244   -1.4%
+BenchmarkParse/set-5-lines/default-32         base     2860 cand     2983   +4.3%
+BenchmarkParse/set-5-lines/lenient-32         base     2810 cand     3004   +6.9%

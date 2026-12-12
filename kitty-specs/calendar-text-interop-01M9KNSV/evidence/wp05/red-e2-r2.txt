@@ -1,0 +1,37 @@
+--- FAIL: TestContentLineStillRejected (0.00s)
+    str_contentline_test.go:312: default: RRuleSet("DTSTART;VALUE=PERIOD:20260101T090000Z\nRRULE:FREQ=DAILY") error = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VALUE=PERIOD"
+    str_contentline_test.go:312: lenient: RRuleSet("DTSTART;VALUE=PERIOD:20260101T090000Z\nRRULE:FREQ=DAILY") error = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VALUE=PERIOD"
+    str_contentline_test.go:312: default: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=PERIOD:20260101T090000Z/20260101T100000Z") error = strToDates failed: bad dates param: unsupported: VALUE=PERIOD
+    str_contentline_test.go:312: lenient: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=PERIOD:20260101T090000Z/20260101T100000Z") error = strToDates failed: bad dates param: unsupported: VALUE=PERIOD
+--- FAIL: TestContentLineRepeatedValue (0.00s)
+    str_contentline_test.go:506: default: RRuleSet("DTSTART;VALUE=PERIOD;VALUE=DATE-TIME:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VALUE=PERIO
+    str_contentline_test.go:509: default: RRuleSetFromLines("DTSTART;VALUE=PERIOD;VALUE=DATE-TIME:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VA
+    str_contentline_test.go:506: default: RRuleSet("DTSTART;VALUE=DATE-TIME;VALUE=PERIOD:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VALUE=PERIO
+    str_contentline_test.go:509: default: RRuleSetFromLines("DTSTART;VALUE=DATE-TIME;VALUE=PERIOD:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VA
+    str_contentline_test.go:506: default: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=PERIOD;VALUE=DATE-TIME:20260105T090000Z") = strToDates failed: bad dates param: unsupported: VALUE=PERIOD, want 
+    str_contentline_test.go:509: default: RRuleSetFromLines("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=PERIOD;VALUE=DATE-TIME:20260105T090000Z") = strToDates failed: bad dates param: unsupported: VALUE=PERI
+    str_contentline_test.go:506: default: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nEXDATE;VALUE=DATE;VALUE=PERIOD:20260105") = strToDates failed: bad dates param: unsupported: VALUE=PERIOD, want "EXDATE: uns
+    str_contentline_test.go:509: default: RRuleSetFromLines("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nEXDATE;VALUE=DATE;VALUE=PERIOD:20260105") = strToDates failed: bad dates param: unsupported: VALUE=PERIOD, want "EX
+    str_contentline_test.go:506: lenient: RRuleSet("DTSTART;VALUE=PERIOD;VALUE=DATE-TIME:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VALUE=PERIO
+    str_contentline_test.go:509: lenient: RRuleSetFromLines("DTSTART;VALUE=PERIOD;VALUE=DATE-TIME:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VA
+    str_contentline_test.go:506: lenient: RRuleSet("DTSTART;VALUE=DATE-TIME;VALUE=PERIOD:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VALUE=PERIO
+    str_contentline_test.go:509: lenient: RRuleSetFromLines("DTSTART;VALUE=DATE-TIME;VALUE=PERIOD:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=PERIOD, want "DTSTART: unsupported VA
+    str_contentline_test.go:506: lenient: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=PERIOD;VALUE=DATE-TIME:20260105T090000Z") = strToDates failed: bad dates param: unsupported: VALUE=PERIOD, want 
+    str_contentline_test.go:509: lenient: RRuleSetFromLines("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=PERIOD;VALUE=DATE-TIME:20260105T090000Z") = strToDates failed: bad dates param: unsupported: VALUE=PERI
+    str_contentline_test.go:506: lenient: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nEXDATE;VALUE=DATE;VALUE=PERIOD:20260105") = strToDates failed: bad dates param: unsupported: VALUE=PERIOD, want "EXDATE: uns
+    str_contentline_test.go:509: lenient: RRuleSetFromLines("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nEXDATE;VALUE=DATE;VALUE=PERIOD:20260105") = strToDates failed: bad dates param: unsupported: VALUE=PERIOD, want "EX
+    str_contentline_test.go:514: StrToDtStart repeated VALUE: DTSTART unsupported parameter: VALUE=PERIOD
+    str_contentline_test.go:520: StrToDates repeated VALUE: bad dates param: unsupported: VALUE=PERIOD
+--- FAIL: TestContentLineUnsupportedValue (0.00s)
+    str_contentline_test.go:537: default: RRuleSet("DTSTART;VALUE=period:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=period, want "DTSTART: unsupported VALUE=period"
+    str_contentline_test.go:537: default: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nEXDATE;VALUE=\"PERIOD\":20260105T090000Z") = strToDates failed: bad dates param: unsupported: VALUE="PERIOD", want "EXDATE: 
+    str_contentline_test.go:537: default: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=TEXT:x") = strToDates failed: bad dates param: unsupported: VALUE=TEXT, want "RDATE: unsupported VALUE=TEXT"
+    str_contentline_test.go:541: default: ROption: DTSTART: DTSTART unsupported parameter: VALUE=PERIOD
+    str_contentline_test.go:537: lenient: RRuleSet("DTSTART;VALUE=period:20260101T090000Z\nRRULE:FREQ=DAILY") = DTSTART: DTSTART unsupported parameter: VALUE=period, want "DTSTART: unsupported VALUE=period"
+    str_contentline_test.go:537: lenient: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nEXDATE;VALUE=\"PERIOD\":20260105T090000Z") = strToDates failed: bad dates param: unsupported: VALUE="PERIOD", want "EXDATE: 
+    str_contentline_test.go:537: lenient: RRuleSet("DTSTART:20260101T090000Z\nRRULE:FREQ=DAILY\nRDATE;VALUE=TEXT:x") = strToDates failed: bad dates param: unsupported: VALUE=TEXT, want "RDATE: unsupported VALUE=TEXT"
+    str_contentline_test.go:541: lenient: ROption: DTSTART: DTSTART unsupported parameter: VALUE=PERIOD
+    str_contentline_test.go:545: StrToDatesInLoc: bad dates param: unsupported: VALUE=PERIOD
+FAIL
+FAIL	github.com/kentonium3/rrule-go	0.005s
+FAIL

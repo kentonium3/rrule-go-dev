@@ -1,0 +1,6 @@
+=== RUN   TestZZNoResolver
+    zz_noresolver_test.go:13: lenient=false: DTSTART: unknown time zone Eastern Standard Time
+    zz_noresolver_test.go:13: lenient=true: DTSTART: unknown time zone Eastern Standard Time
+--- PASS: TestZZNoResolver (0.00s)
+PASS
+ok  	github.com/kentonium3/rrule-go	0.002s

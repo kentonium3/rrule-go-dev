@@ -1,0 +1,26 @@
+=== RUN   TestDateStory3
+--- PASS: TestDateStory3 (0.00s)
+=== RUN   TestDateOutputTable
+--- PASS: TestDateOutputTable (0.00s)
+=== RUN   TestDatePublicSetters
+--- PASS: TestDatePublicSetters (0.00s)
+=== RUN   TestDateResolverValues
+--- PASS: TestDateResolverValues (0.00s)
+=== RUN   TestDateExdateMatchesCivilDate
+--- PASS: TestDateExdateMatchesCivilDate (0.00s)
+=== RUN   TestDateExdateConcurrent
+--- PASS: TestDateExdateConcurrent (0.00s)
+=== RUN   TestDateResolverUTCValue
+--- PASS: TestDateResolverUTCValue (0.00s)
+=== RUN   TestDateExdateDuplicateInstants
+--- PASS: TestDateExdateDuplicateInstants (0.00s)
+=== RUN   TestDateResolverInheritedZone
+--- PASS: TestDateResolverInheritedZone (0.00s)
+=== RUN   TestRDateValueDateStr
+=== RUN   TestRDateValueDateStr/DefaultToUTC
+=== RUN   TestRDateValueDateStr/PreserveExplicitTimezone
+--- PASS: TestRDateValueDateStr (0.00s)
+    --- PASS: TestRDateValueDateStr/DefaultToUTC (0.00s)
+    --- PASS: TestRDateValueDateStr/PreserveExplicitTimezone (0.00s)
+PASS
+ok  	github.com/kentonium3/rrule-go	0.004s
