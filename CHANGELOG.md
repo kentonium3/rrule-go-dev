@@ -9,6 +9,22 @@ not establish public availability. Future intentions belong in the
 
 ## [Unreleased]
 
+### Fixed
+
+- **UNTIL ends iteration in every time zone**
+  ([#46](https://github.com/kentonium3/rrule-go/issues/46)). A rule with UNTIL
+  whose DTSTART is not in UTC (a TZID, a fixed offset, or a floating or DATE
+  value read in a local zone) kept scanning after UNTIL until the year 9999
+  when it matched rarely or never, so `All`, `Between`, `Before`, `After`, an
+  iterator or a `Set` holding the rule could run for seconds or minutes. For
+  example, `DTSTART;TZID=America/Sao_Paulo:20250209T004301` with
+  `FREQ=MINUTELY;BYMONTH=10,5,11;BYHOUR=18,9;BYEASTER=2;UNTIL=20250210T035419Z`
+  ran for more than 20 seconds. Iteration now stops once no later occurrence
+  can be at or before UNTIL, as it already did for UTC. Occurrences are
+  unchanged. A zoned rule without UNTIL that never matches now stops at its
+  default horizon, about 292 years after DTSTART, as UTC rules do, instead of
+  at the year 9999.
+
 ## [1.12.2] - 2026-12-15
 
 ### Security

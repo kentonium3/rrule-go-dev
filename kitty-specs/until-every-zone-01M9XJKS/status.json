@@ -1,0 +1,57 @@
+{
+  "event_count": 7,
+  "last_event_id": "01M9Y2BTKZY5RQ661BDMKVKK8T",
+  "materialized_at": "2026-12-15T23:59:49.375185+00:00",
+  "mission_number": "10",
+  "mission_slug": "until-every-zone-01M9XJKS",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 1,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01M9Y2BTKZY5RQ661BDMKVKK8T",
+      "last_transition_at": "2026-12-15T23:59:49.375185+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (claude-opus-5-5), 2026-12-15. Fix 52e6974, evidence 7e87217. All acceptance checks pass; see docs/issues/15-until-every-zone.md Verification.",
+        "Reviewed by Codex gpt-6.1-sol (read-only, advisory) 2026-12-15; implementer Claude Opus 5.5. APPROVE; one minor finding (tzscan pre-1970) fixed in b6a4ccb. Record: reviews/WP01.md."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://until-every-zone-01M9XJKS/WP01-zone-independent-until-stop/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 371253,
+      "shell_pid_created_at": "1797369439.69",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done",
+        "T005": "done",
+        "T006": "done",
+        "T007": "done",
+        "T008": "done"
+      }
+    }
+  }
+}

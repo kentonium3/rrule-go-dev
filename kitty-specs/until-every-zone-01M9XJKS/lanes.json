@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "mission_slug": "until-every-zone-01M9XJKS",
+  "mission_id": "01M9XJKS63J690FRV2W3N8FRFE",
+  "mission_branch": "kitty/mission-until-every-zone-01M9XJKS",
+  "target_branch": "fix/until-every-zone",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "docs/issues/15-until-every-zone.md",
+        "docs/repro/15-until-every-zone/**",
+        "rrule.go",
+        "rrule_until_zone_test.go"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-15T19:39:44.709060+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "cb2d1815ce4136ab5362ea1b5de9161707fa53b4"
+}
