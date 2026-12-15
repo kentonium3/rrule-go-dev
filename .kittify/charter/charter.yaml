@@ -32,10 +32,12 @@ directives:
       methods and signatures. Change behavior only where RFC 5545 requires it
       within the issue acceptance scope, or to prevent accepted input panics or
       hangs. Prove all other occurrences and String() output byte-identical to
-      the latest public release, v1.11.1, with a golden comparison (baseline
-      updated to v1.11.1 on 2026-12-11 after its release; the crashes-and-races
-      mission used v1.11.0, the parser-conformance mission v1.10.0, earlier
-      missions v1.9.0, and before that v1.8.3 plus contributor fix 76c646d). No new
+      the latest public release, v1.12.2, with a golden comparison (baseline
+      updated to v1.12.2 on 2026-12-15 after its release; the v1.12.2 patch
+      used v1.12.1, the v1.12.1 patch v1.12.0, the calendar-text mission
+      v1.11.1, the crashes-and-races mission v1.11.0, the parser-conformance
+      mission v1.10.0, earlier missions v1.9.0, and before that v1.8.3 plus
+      contributor fix 76c646d). No new
       dependencies. Prefer the smallest
       root-cause fix; state each finding's conditions and likelihood. Go 1.16
       remains the minimum. Any exported addition needs plan justification and
@@ -70,36 +72,29 @@ directives:
     title: Scope and operational discipline
     severity: error
     description: >-
-      Scope is milestone 1.12.0, calendar-text interoperability (Kent,
-      2026-12-11), minor release v1.12.0, designed with Vikunja, which supplies
-      CalDAV client samples. Every parse entry point accepts CRLF endings and
-      folded lines; names and enumerated values are case-insensitive; unknown
-      and X- parameters are ignored and quoted values unquoted; a
-      caller-supplied resolver maps TZIDs Go cannot load (an authorized exported
-      addition; the plan justifies its shape); RDATE and EXDATE DATE values stay
-      DATE; Set.String() output parses back. Kent's decisions: with a DATE
-      DTSTART both modes accept BYHOUR, BYMINUTE and BYSECOND and ignore them,
-      as RFC 5545 section 3.3.10 requires (D17 (b), amended 2026-12-12 by D23);
-      Lenient's change is a named exception to the Vikunja agreement that
-      Lenient evaluates v1.10.0 input identically (D19 (a));
-      BYSECOND=60 is accepted and never occurs (D18). Any line break followed
-      by one space or tab is a fold in both modes, and an indented line after
-      an ignored line joins it (D24 (a), a named Lenient exception); a
-      date-only EXDATE excludes every occurrence on its date when DTSTART has
-      a time (D25 (b), a named Lenient exception); adding the resolver field
-      breaks unkeyed Parser{true} literals, disclosed with the keyed migration
-      (D26 (a)), all Kent 2026-12-12. VTIMEZONE parsing, PERIOD
-      values and several RRULEs in one set are out of scope. The golden
-      comparison may differ from v1.11.1 only for the listed changes. Notify
-      the Vikunja lead of every acceptance change before release. Brief:
-      docs/issues/12-calendar-text-interop.md. Arc: specify, plan, independent
-      post-plan review, tasks, analyze, implement/review, accept, consolidate
-      and integrated final review. Apply the autonomous D-3 fault protocol:
-      preserve evidence before mutation, diagnose, validate and record safe
-      recovery; stop on unsafe failures or genuine scope decisions. Deliver a
-      PR to main without merging it. No public actions or issue-closing
-      keywords in commits. Use scoped Conventional Commits; never force-push
-      or stash.
+      Scope is milestone 1.13.0, outcome rrule-go/v1.13.0 (Kent, 2026-12-15),
+      one minor release v1.13.0 once missions M1 to M4 are accepted. The
+      outcome, done criteria, missions and dependencies are in
+      docs/outcomes/v1.13.0.md. M1 stops an evaluation in progress (public
+      #38; the defaults posted on #38 stand unless the submitter answers
+      first). M2 ends UNTIL scans in every time zone, a performance fix with
+      no change to any occurrence (#46). M3 adds next N after a time, a count
+      of a finite schedule and a membership test (#42, #43, #44). M4 copies or
+      revises a rule or set without sharing state (#45). Additions are
+      exported and need a plan justification each; nothing existing changes,
+      so the golden comparison against v1.12.2 must pass with no listed
+      differences. #41 is research outside the release. A crash, hang or RFC
+      violation found meanwhile may still take its own patch release. Notify
+      the Vikunja lead of every acceptance change before release. Each
+      mission has its own brief under docs/issues/. Arc: specify, plan,
+      independent post-plan review, tasks, analyze, implement/review, accept,
+      consolidate and integrated final review. Apply the autonomous D-3 fault
+      protocol: preserve evidence before mutation, diagnose, validate and
+      record safe recovery; stop on unsafe failures or genuine scope
+      decisions. Deliver each mission as a PR to main without merging it.
+      Keep M3 and M4 merges serialized (shared rruleset.go). No public
+      actions or issue-closing keywords in commits. Use scoped Conventional
+      Commits; never force-push or stash.
 catalog:
   mission: software-dev
   template_set: software-dev-default
