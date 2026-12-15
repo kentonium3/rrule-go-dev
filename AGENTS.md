@@ -87,7 +87,7 @@ doctrine artifacts (`spec-kitty charter validate .kittify/charter`), not `charte
 
 
 <!-- spec-kitty:orientation -->
-**Spec Kitty v4.0.0rc9** - project: rrule-go-dev (healthy)
+**Spec Kitty v4.0.0rc9** - project: rrule-go (healthy)
 
 Two usage patterns:
 - **Full mission** (spec -> plan -> tasks -> implement -> review -> merge):
