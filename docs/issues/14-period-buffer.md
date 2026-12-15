@@ -2,9 +2,10 @@
 
 Found 2026-12-15 while assessing public kentonium3/rrule-go#38. Reported privately as GitHub
 security advisory GHSA-3v97-p5xq-873w (medium); no public issue until the fix is released.
-Patch release v1.12.2, approved by Kent 2026-12-15. Vehicle: kitty-light, as Kent's explicit
+Patch release v1.12.2, approved by Kent 2026-12-15; released 2026-12-15, and advisory
+GHSA-3v97-p5xq-873w published the same day. Vehicle: kitty-light, as Kent's explicit
 exception to the security rung (the resumable-cursor design is new). Developed on a local,
-unpushed branch; lands through the advisory's private fork.
+unpushed branch; landed through the advisory's temporary private fork (see Landing).
 Golden baseline: v1.12.1, through the comparator in `docs/repro/12-calendar-text-interop`,
 plus a differential run against v1.12.1 (see Verification).
 
@@ -201,3 +202,15 @@ the property and test constant are scoped to IANA zones (R2-2); the changelog st
 **Pre-merge round 3, 2026-12-15 (Codex gpt-6.1-sol).** R2-1 to R2-4 resolved; no IANA-zone
 counterexample to the restated length or capacity bounds; no findings in `CHANGELOG.md` or
 `doc.go`. One nit (verification wording for COUNT=5000), fixed. Review closed.
+
+## Landing
+
+- GitHub runs no checks in an advisory's temporary private fork, and the advisory's merge still
+  evaluates repository rulesets. So with Kent's approval the four required CI jobs ran on the
+  fix commit in a throwaway private repository (all green), which was then deleted.
+- The advisory page refused the merge under the `protect main` ruleset (required status
+  checks). Kent approved adding Repository admin as a bypass actor for the merge only; it was
+  removed straight after the merge, which left the ruleset with no bypass actors again.
+- CI on the merged main (Go 1.16.x and stable on Ubuntu, macOS and Windows, CodeQL, Changelog,
+  Pages) passed before the tag. The Go proxy serves v1.12.2. The first `Next` of the dense
+  YEARLY rule allocates 6,888 bytes on v1.12.2, against 4.3 GiB on v1.12.1.

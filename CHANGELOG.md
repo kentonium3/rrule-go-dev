@@ -9,6 +9,8 @@ not establish public availability. Future intentions belong in the
 
 ## [Unreleased]
 
+## [1.12.2] - 2026-12-15
+
 ### Security
 
 - **One call to `Next` no longer buffers a whole period of a dense rule**
@@ -361,7 +363,8 @@ the module path `github.com/teambition/rrule-go`, the public API, and Go 1.16 su
 
 Earlier history belongs to the [original project](https://github.com/teambition/rrule-go).
 
-[Unreleased]: https://github.com/kentonium3/rrule-go/compare/v1.12.1...main
+[Unreleased]: https://github.com/kentonium3/rrule-go/compare/v1.12.2...main
+[1.12.2]: https://github.com/kentonium3/rrule-go/compare/v1.12.1...v1.12.2
 [1.12.1]: https://github.com/kentonium3/rrule-go/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/kentonium3/rrule-go/compare/v1.11.1...v1.12.0
 [1.11.1]: https://github.com/kentonium3/rrule-go/compare/v1.11.0...v1.11.1
