@@ -54,10 +54,10 @@ period can produce. If that bound is after UNTIL, no candidate can be emitted an
 `exhaust()` ends iteration. Any pending gap instants are drained through `emit`, which
 applies UNTIL as before.
 
-A cheap prefilter keeps the cost of iterating unchanged before UNTIL. The civil-day profile
-is computed only once the civil start, read as UTC, is within two days of UNTIL or later.
-Offsets west of UTC can make the true bound later than the civil start. Skipping the check
-there only delays the stop. It cannot change the output.
+A cheap prefilter keeps iteration before UNTIL near its present cost. The civil-day profile
+is computed only once the civil start, read as UTC, is within two days of UNTIL or later, and
+`frontier()` reuses the last profile it built. Offsets west of UTC can make the true bound later
+than the civil start. Skipping the check there only delays the stop. It cannot change the output.
 
 **Why the output cannot change.** The stop ends iteration only when every candidate the
 current and later periods could offer is after UNTIL. `emit` would reject each one and call
@@ -82,10 +82,11 @@ current and later periods could offer is after UNTIL. `emit` would reject each o
 
 ## Known limits
 
-- The bound assumes, as `frontier()` already does, that a day's profile (the offsets one day
-  before and two days after its midnight) covers the offsets used on the following day. For
-  every IANA zone, offsets differ by at most 26 hours and change by at most one day at a
-  time. A caller-built location with two transitions inside three days, or with offsets
-  more than a day apart, is outside this. It is an exotic case under AGENTS.md guardrail 5.
-- A rule without UNTIL still scans to year 9999 if it never matches. Bounding time without
-  UNTIL is M1 (cancellation, #38).
+- The bound holds for every location whose UTC offset stays within ±24 hours and changes at
+  most once in any 72 hours, the condition `newCivilDay`'s profile already relies on. In tzdata
+  2026f, offsets range from −15:56:08 to +15:13:42 and offset changes are at least 6.96 days apart.
+  Every `time.FixedZone` qualifies. A caller-built location outside this is an exotic case under
+  AGENTS.md guardrail 5. The proof is in the mission's research (R-1).
+- A rule without UNTIL uses the default UNTIL, DTSTART plus about 292 years. A never-matching
+  zoned rule now stops there, as a UTC rule already did, instead of at year 9999. Bounding the
+  work before that horizon is M1 (cancellation, #38).
