@@ -1,5 +1,7 @@
 # 20: Stricter v1.13.0 tests, and the hand-built zone limit
 
+**Status: merged publicly as kentonium3/rrule-go#55 on 2026-12-16 (no release needed: tests and docs only).**
+
 Public issue: [kentonium3/rrule-go#54](https://github.com/kentonium3/rrule-go/issues/54). It
 collects CodeRabbit's review of kentonium3/rrule-go#52 that wasn't fixed before v1.13.0.
 
