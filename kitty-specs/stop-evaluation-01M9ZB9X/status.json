@@ -1,0 +1,122 @@
+{
+  "event_count": 21,
+  "last_event_id": "01MA0359PXAPBZ05WRDYDT3RC9",
+  "materialized_at": "2026-12-16T18:52:12.893275+00:00",
+  "mission_number": "12",
+  "mission_slug": "stop-evaluation-01M9ZB9X",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 3,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA0358D9VDNN79D1Z4EZ59BV",
+      "last_transition_at": "2026-12-16T18:52:11.561908+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented f0f4514. NFR-003 gate fired (ruling in plan D-6). R-8: BYSETPOS 732 positions 0.53 ms; huge-interval normalization 1.0-1.08 ms so it now charges per month. pollUnits 4096 kept (budget 4-520 us). Size class: real ceiling is 696 bytes (Go 1.22 allocation header); flags packed, Iterator() B/op and allocs equal to base.",
+        "Codex gpt-6.1-sol read-only: APPROVE, 1 minor (construction timeset charge) fixed in 5d5189c. Record: reviews/WP01.md."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://stop-evaluation-01M9ZB9X/WP01-rule-stop/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 1333223,
+      "shell_pid_created_at": "1797434779.35",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done",
+        "T005": "done",
+        "T006": "done",
+        "T007": "done",
+        "T008": "done"
+      }
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA03592Q1FNP6QVPD98WW5MH",
+      "last_transition_at": "2026-12-16T18:52:12.247957+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented 8e72a0f. Set.Iterator() equal bytes, one alloc fewer. BetweenContext reuses between over IteratorContext. The 'stopped child is not exhaustion' guard is an equivalent mutant (delivery check and merge charge also catch it).",
+        "Codex gpt-6.1-sol read-only: APPROVE, 2 minor test findings fixed. Record: reviews/WP02.md."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://stop-evaluation-01M9ZB9X/WP02-set-and-between/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 1737850,
+      "shell_pid_created_at": "1797436657.85",
+      "subtasks": {
+        "T009": "done",
+        "T010": "done",
+        "T011": "done",
+        "T012": "done",
+        "T013": "done"
+      }
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA0359PXAPBZ05WRDYDT3RC9",
+      "last_transition_at": "2026-12-16T18:52:12.893275+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented 3c48db1. Differential PASS (M2 equivalent, recorded). NFR-003 restated in plan D-6 second record (a2e1d6c). rrule.go charge path changed in WP03 (WP01 file) for NFR-003.",
+        "Codex read-only review, 3 rounds; approved at 3c6c318. Record: reviews/WP03.md"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://stop-evaluation-01M9ZB9X/WP03-evidence/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 1759977,
+      "shell_pid_created_at": "1797436939.34",
+      "subtasks": {
+        "T014": "done",
+        "T015": "done",
+        "T016": "done",
+        "T017": "done",
+        "T018": "done",
+        "T019": "done"
+      }
+    }
+  }
+}

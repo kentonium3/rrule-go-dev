@@ -1,0 +1,48 @@
+{
+  "accept_commit": "365cfafcca6d3b389ddef52f3d49c27dd45bf740",
+  "acceptance_history": [
+    {
+      "accept_commit": "365cfafcca6d3b389ddef52f3d49c27dd45bf740",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-16T18:52:02.312058+00:00",
+      "accepted_by": "kgale",
+      "accepted_from_commit": "3ef07ac85288d45e8d5a84c6d529f94c2a0b99f5"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-16T18:52:02.312058+00:00",
+  "accepted_by": "kgale",
+  "accepted_from_commit": "3ef07ac85288d45e8d5a84c6d529f94c2a0b99f5",
+  "baseline_merge_commit": "8de4cf78a9d6dbe6c783f9f35089da47e1f5844a",
+  "create_return_branch": "feat/cancellation",
+  "created_at": "2026-12-16T11:55:18.898464+00:00",
+  "flattened": true,
+  "friendly_name": "Stop an evaluation in progress",
+  "merged_at": "2026-12-16T18:52:13.927578+00:00",
+  "merged_commit": "90fd54aee27a423585fff6d02e91ae007ec78312",
+  "mid8": "01M9ZB9X",
+  "mission_base_sha": "690e8e3b39ad598313e9eb8264ea88b20960ecdd",
+  "mission_branch": "kitty/mission-stop-evaluation-01M9ZB9X",
+  "mission_id": "01M9ZB9XYG35Q7SSJ914HWMM77",
+  "mission_number": 12,
+  "mission_slug": "stop-evaluation-01M9ZB9X",
+  "mission_type": "software-dev",
+  "pr_bound": true,
+  "purpose_context": "A calendar dashboard expanding recurring events must abandon a superseded refresh. Today a single Next or Between call can search a sparse rule for seconds with no stop point. This adds opt-in context-aware IteratorContext and BetweenContext on RRule and Set (public issue kentonium3/rrule-go#38), leaving every existing method unchanged.",
+  "purpose_tldr": "Let callers stop a rule or set iteration, or a window query, while it is still searching, and tell a stop apart from the end of the schedule.",
+  "slug": "stop-evaluation-01M9ZB9X",
+  "status_phase": "1",
+  "target_branch": "feat/cancellation",
+  "topology_decision": {
+    "code_lane_count": 3,
+    "from": "single_branch",
+    "rule": "lanes_with_coord",
+    "target_protected": false,
+    "to": "lanes_with_coord",
+    "wp_count": 3
+  },
+  "topology_settled": true,
+  "topology_source": "default",
+  "vcs": "git",
+  "vcs_locked_at": "2026-12-16T15:26:21.273165+00:00"
+}

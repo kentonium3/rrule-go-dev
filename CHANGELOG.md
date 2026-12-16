@@ -38,6 +38,32 @@ not establish public availability. Future intentions belong in the
   `After(dt, true).Equal(dt)`, it is never true for the zero time when there
   is no occurrence. On a `Set`, all three follow `All`: RDATEs added, EXDATEs
   removed, each instant once. Existing methods and their output are unchanged.
+- **Stop an evaluation in progress with a context**
+  ([#38](https://github.com/kentonium3/rrule-go/issues/38)).
+  - **`IteratorContext(ctx)`** on `RRule` and `Set` returns an iterator and an
+    error function.
+    - Until `ctx` is done, the iterator yields exactly what `Iterator()`
+      yields.
+    - After that, it returns false for good and drops anything it had
+      buffered.
+    - The error function returns `ctx.Err()` if iteration stopped because of
+      the context, and nil if the schedule ran out. The outcome is fixed when
+      it happens, so a later cancellation can't relabel a finished iteration.
+  - **`BetweenContext(ctx, after, before, inc)`** returns what `Between`
+    returns, with a nil error. If `ctx` is done first, it returns the context's
+    error and the values found so far. That list is incomplete, so don't use it
+    as the answer.
+  - **When the stop takes effect:** the context is checked after a bounded
+    amount of work, not only between occurrences. A stop therefore takes effect
+    while a sparse or never-matching rule is still searching, typically within
+    a millisecond. In a `Set`, the check also runs while merging RDATEs and
+    skipping EXDATEs.
+  - **What a stop does not cover:** building a `Set`'s iterator sorts its RDATE
+    and EXDATE lists before the first check, and `Between` keeps appending
+    values the caller asked for.
+  - **Unchanged:** existing methods and their output.
+  - **Performance:** repeated values in a BY list, such as
+    `BYYEARDAY=366,366,…`, are now evaluated once. Output is unchanged.
 
 ### Fixed
 

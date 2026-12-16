@@ -183,23 +183,7 @@ func (s setSnap) check(t *testing.T, label string, set *Set) {
 	}
 }
 
-func mustRule(t *testing.T, text string) *RRule {
-	t.Helper()
-	r, err := StrToRRule(text)
-	if err != nil {
-		t.Fatalf("StrToRRule(%q): %v", text, err)
-	}
-	return r
-}
-
-func mustSet(t *testing.T, text string) *Set {
-	t.Helper()
-	s, err := StrToRRuleSet(text)
-	if err != nil {
-		t.Fatalf("StrToRRuleSet(%q): %v", text, err)
-	}
-	return s
-}
+// mustRule and mustSet are in rrule_context_test.go and rruleset_context_test.go.
 
 func mustNewRule(t *testing.T, opt ROption) *RRule {
 	t.Helper()

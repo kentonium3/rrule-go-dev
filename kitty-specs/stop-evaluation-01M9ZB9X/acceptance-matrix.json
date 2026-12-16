@@ -1,0 +1,99 @@
+{
+  "mission_slug": "stop-evaluation-01M9ZB9X",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestIteratorContextEqualsIterator, TestSetIteratorContextEqualsIterator; differential 17 (40,761 comparisons x 3 contexts); docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:45.134454+00:00",
+      "notes": "Rule and Set"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestIteratorContextOutcome (cancel with a value buffered), mutant M3 caught; docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:46.948642+00:00",
+      "notes": "Delivery check per value"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestIteratorContextOutcome (count 1 then cancel, drained then cancel, empty rule), TestSetIteratorContextOutcome, mutant M5 caught; docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:48.783041+00:00",
+      "notes": "Ended wins"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestBetweenContext, TestBetweenContextPrefix, TestBetweenContextPublicPrefix; differential 17 Between windows; docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:50.626789+00:00",
+      "notes": "Rule and Set"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestIteratorContextStopsAtEachSite, TestSetIteratorContextStopsAtEachSite, TestIteratorContextWorkBetweenPolls, TestExhaustStops, TestContextStopLatency (all within 1.61 ms); docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:52.503271+00:00",
+      "notes": "R-7/R-8 exclusions documented"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestIteratorContextOutcome, TestSetIteratorContextOutcome (already-done context, only the start poll runs); docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:54.347063+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestIteratorContextConcurrent, TestSetContextConcurrent under go test -race; docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:56.233470+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "Golden comparator 12 PASS (v1.11.1 baseline with overrides); differential 17 vs published v1.12.2 PASS, M6 positive control changes 47 cases; docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:58.040630+00:00",
+      "notes": "Output identity; NFR-002 performance exceptions recorded in plan D-6"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Verify FR-009 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "TestDistinctIntsKeepsListsWithoutRepeats, mutant M6 caught; docs/issues/17-cancellation.md#verification-2026-12-16",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T18:51:59.880118+00:00",
+      "notes": ""
+    }
+  ],
+  "negative_invariants": []
+}
