@@ -94,10 +94,15 @@ current and later periods could offer is after UNTIL. `emit` would reject each o
   2026f, offsets range from −15:56:08 to +15:13:42 and offset changes are at least 3.99 days apart (Africa/Freetown, 1939).
   Every `time.FixedZone` qualifies. A caller-built location outside this is an exotic case under
   AGENTS.md guardrail 5. The proof is in the mission's research (R-1).
-  - **Consequence outside the bound** (CodeRabbit, kentonium3/rrule-go#54): the early stop can
-    drop an occurrence at or before UNTIL. Example: DTSTART = UNTIL = 2026-01-04 09:00 UTC, in a
-    location at +01:00 only from 08:00 to 10:00 UTC that day. The limit is stated in the package
-    documentation (`doc.go`, Time zones) since 2026-12-16.
+  - **Consequence outside the bound** (kentonium3/rrule-go#54). The example location is at
+    +01:00 only from 08:00 to 10:00 UTC on 2026-01-04, built from TZif data.
+    - **The early stop can drop an occurrence at or before UNTIL** (CodeRabbit): with DTSTART =
+      UNTIL = 09:00 UTC that day.
+    - **An occurrence can also get the wrong offset, without UNTIL** (Codex, checked on
+      2026-12-16): `DAILY;COUNT=3` from 2026-01-03 09:30 gives 10:30+01:00 on the 4th, where
+      09:30+01:00 exists. `newCivilDay`'s profile samples equal offsets at both ends of the
+      window and misses the one in between.
+  - The limit is stated in the package documentation (`doc.go`, Time zones) since 2026-12-16.
 - A rule without UNTIL uses the default UNTIL, DTSTART plus about 292 years. A never-matching
   zoned rule now stops there, as a UTC rule already did, instead of at year 9999. Bounding the
   work before that horizon is M1 (cancellation, #38).

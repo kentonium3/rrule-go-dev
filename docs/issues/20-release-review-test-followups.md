@@ -34,8 +34,9 @@ first. Pre-merge review runs as usual.
    - The RDATE now sits inside the window and before the stop.
    - Each public `BetweenContext` must return exactly the in-window values of the first 59
      offered, and `context.Canceled`.
-8. **Known limit:** `doc.go` gains a Time zones section that states the condition on a hand-built
-   `*time.Location` and what happens outside it. Brief 15 records the consequence.
+8. **Known limit:** `doc.go` gains a Time zones section that states the condition on a
+   location's offsets and what happens outside it. Brief 15 records the consequences, with
+   examples.
 
 **Changelog:** no entry. The tests aren't user-facing, and the doc paragraph describes how v1.13.0
 already behaves.
@@ -60,3 +61,15 @@ With no mutation, the latency test passes:
 - 13 workloads have 20 interrupted runs each, max 1.6 ms;
 - `normalize` finishes on its own within 1.4 ms;
 - 17 of the `set-exdate-2m` runs finished before their timer.
+
+## Review (Codex, 2026-12-16; post-plan and pre-merge together)
+
+**Round 1: REQUEST CHANGES.** Two findings, both about the `doc.go` paragraph, both accepted:
+
+1. **The promise followed the loading API, not the data.** `time.LoadLocation` can load custom
+   TZif data, through `ZONEINFO` or `Local`. The paragraph now names the condition, and says that
+   IANA zones and `time.FixedZone` meet it.
+2. **The consequence was understated.** Outside the bound, occurrences can get the wrong offset
+   even without UNTIL. Reproduced with a TZif-built zone; see brief 15. The paragraph now says so.
+
+The test changes had no findings.

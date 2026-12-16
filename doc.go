@@ -28,9 +28,10 @@
 //
 // # Time zones
 //
-// Occurrences are computed in the location of DTSTART. Every location from
-// time.LoadLocation and every time.FixedZone is supported. A *time.Location built
-// another way must keep its UTC offset within 24 hours of UTC and change it at most
-// once in any 72 hours. Otherwise a rule with UNTIL can stop early and miss an
-// occurrence at or before UNTIL.
+// Occurrences are computed in the location of DTSTART. The library assumes that the
+// location's UTC offset stays within 24 hours of UTC and changes at most once in any
+// 72 hours. Every time.FixedZone meets this, and so does every zone in the IANA time
+// zone database. For a location that does not, such as one built from custom TZif data,
+// occurrences near its offset changes can have the wrong offset, and a rule with UNTIL
+// can stop before an occurrence at or before UNTIL.
 package rrule
