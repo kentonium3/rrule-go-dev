@@ -1152,6 +1152,7 @@ type cloneGuard struct {
 	pkg     string
 	visited map[cloneGuardKey]bool
 	reached map[string]bool
+	used    map[reflect.Type]bool // entries of cloneSharedImmutable and cloneExternalValues the walk met
 }
 
 type cloneGuardKey struct {
@@ -1213,6 +1214,11 @@ func (g *cloneGuard) field(owner reflect.Type, f reflect.StructField, p, where s
 		}
 		g.value(f.Type, where, shared)
 	case "copy":
+		if n := owner.Name(); n != "RRule" && n != "ROption" && n != "Set" {
+			g.t.Errorf("field %s is classified \"copy\" inside %s: the storage checks below cover only "+
+				"RRule, ROption and Set, so a nested copy needs a dynamic check in clone_test.go first", where, n)
+			return
+		}
 		if k != reflect.Slice {
 			g.t.Errorf("field %s is a %s but classified \"copy\" (slices only)", where, k)
 			return
@@ -1247,7 +1253,9 @@ func (g *cloneGuard) value(t reflect.Type, where string, shared bool) {
 	case reflect.Struct:
 		if g.owned(t) {
 			g.walkStruct(t, where, shared)
-		} else if _, ok := cloneExternalValues[t]; !ok {
+		} else if _, ok := cloneExternalValues[t]; ok {
+			g.used[t] = true
+		} else {
 			g.t.Errorf("%s is a %s, from another package, copied by value: add it to cloneExternalValues in "+
 				"clone_test.go with why the copy shares nothing mutable, or copy it in clone.go", where, t)
 		}
@@ -1281,6 +1289,7 @@ func (g *cloneGuard) shared(t reflect.Type, where string) {
 			"with why nothing writes through it, or copy it in clone.go", where, t, t)
 		return
 	}
+	g.used[t] = true
 	if g.owned(t) && t.Kind() == reflect.Struct {
 		g.walkStruct(t, where, true)
 	}
@@ -1292,6 +1301,7 @@ func TestCloneStructuralGuard(t *testing.T) {
 		pkg:     reflect.TypeOf(RRule{}).PkgPath(),
 		visited: map[cloneGuardKey]bool{},
 		reached: map[string]bool{},
+		used:    map[reflect.Type]bool{},
 	}
 	g.walkStruct(reflect.TypeOf(RRule{}), "RRule", false)
 	g.walkStruct(reflect.TypeOf(ROption{}), "ROption", false)
@@ -1300,6 +1310,16 @@ func TestCloneStructuralGuard(t *testing.T) {
 		if !g.reached[name] {
 			t.Errorf("cloneFieldPolicy lists type %s, which Clone no longer reaches: remove it from clone_test.go",
 				name)
+		}
+	}
+	for _, list := range []struct {
+		name  string
+		types map[reflect.Type]string
+	}{{"cloneSharedImmutable", cloneSharedImmutable}, {"cloneExternalValues", cloneExternalValues}} {
+		for typ := range list.types {
+			if !g.used[typ] {
+				t.Errorf("%s lists %s, which Clone no longer reaches: remove it from clone_test.go", list.name, typ)
+			}
 		}
 	}
 

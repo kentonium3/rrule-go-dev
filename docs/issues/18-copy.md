@@ -124,9 +124,13 @@ on `main` at `9537a8f` with M3 merged.
   parse records `parseMetadata` and `parsedTime`. Every field must be classified. A slice must be
   copied by Clone. A shared pointer must target a type on an explicit, commented list of
   shared-immutable types: the parse records and `*time.Location`. Inside a shared type, only
-  values and further shared pointers are allowed. For the lead's review it was shown failing with
+  values and further shared pointers are allowed. A "copy" field is accepted only on `RRule`,
+  `ROption` and `Set`, the types whose storage the guard checks at run time. An entry in the
+  field policy, the shared-immutable list or the external-value list that the walk no longer
+  reaches fails as stale. For the lead's review it was shown failing with
   a slice added to `parsedTime` and a map added to `parseMetadata`, with `parsedTime` taken off
-  the shared list, and with a field of `Weekday` or `civilFields` left out of the policy. Each
+  the shared list, with a field of `Weekday` or `civilFields` left out of the policy, with a stale
+  entry on each list, and with a "copy" field inside `Weekday`. Each
   failure names the field, the path that reaches it and the file to update. All were reverted.
   A slice or pointer added to `Weekday` or `civilFields` does not build at all, because the package
   compares those types and builds them from positional literals.
