@@ -186,6 +186,9 @@ For each case, the expected result is `len(r.All())` (or `len(set.All())`) with 
    (03:30 EDT) → true; it equals what `All()` yields for that day.
 7. DST fold: an HOURLY rule across 2027-11-07 01:00–02:00 in New York; both 01:30 instants
    (EDT and EST) as `All()` yields them → true.
+   *Corrected 2026-12-16 in implementation: `All()` yields 01:30 once, as EDT (RFC 5545
+   section 3.3.5). The test queries both instants and requires `Contains` to match `All()`:
+   EDT true, EST false.*
 
 ### Subtask T004 – Red tests: one walk and refusal before iterating
 

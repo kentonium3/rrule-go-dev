@@ -169,6 +169,8 @@ The new helpers are added below `after` in `util.go`; the methods are added afte
      than the remaining; a COUNT rule ending early; a set with RDATE, EXDATE and a duplicate.
    - `AfterN` and `Count` refuse before iterating: `AfterN(t, 0, …)` and `Count()` on an
      unbounded set whose rule's first occurrence needs a long scan return within 50 ms.
+     *Superseded 2026-12-16 in WP01 review: the limit is 2 s, and the rule is SECONDLY with
+     BYSETPOS=2 (reviews/WP01.md).*
    - `Count` across construction paths and transitions, each checked against `len(All())` or
      `ErrUnbounded` through the public methods: `NewRRule` and parsed text (both modes); COUNT;
      UNTIL as UTC, floating and DATE; COUNT+UNTIL in both termination orders (lenient), with
@@ -244,6 +246,9 @@ rruleset.go                     # Set.AfterN, Count, Contains
 rrule_query_test.go             # unit tests and benchmarks
 docs/repro/16-everyday-queries/ # differential (runner, two drivers)
 docs/issues/16-everyday-queries.md
+# Superseded 2026-12-16 in implementation: the helpers are afterN, countOccurrences and
+# isOccurrence (research R-1's rename), the benchmarks are in rrule_query_bench_test.go, and the
+# drivers are driver/common.go with baseline.go or candidate.go (reviews/WP02.md).
 CHANGELOG.md, docs/features.json, docs/features.md
 ```
 

@@ -110,6 +110,9 @@ Shared case format (JSON array):
  "queries": [{"kind": "aftern|count|contains", "t": "RFC3339Nano", "n": 3, "inc": true}]}
 ```
 
+*Superseded 2026-12-16 in implementation: one shared `driver/common.go` with `driver/baseline.go`
+or `driver/candidate.go`, and a plan pass, replace the two directories below (reviews/WP02.md).*
+
 - `baseline/main.go` (built against v1.12.2): parses with `Parser{Lenient}` and
   `RRuleSetFromLines(lines, loc)`; for `form: rule` uses `set.GetRRule()`. Answers:
   - aftern: n ≤ 0 → `[]`; else iterate `Iterator()`, skip with `After`'s test, take n.

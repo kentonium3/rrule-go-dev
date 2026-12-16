@@ -105,8 +105,14 @@ works, at the same cost.
   0001-01-01T00:00:00Z, can itself be an occurrence; `After` also returns it to mean "none", so
   the zero time is a member only when it is really an occurrence.
 - DST folds: an occurrence at the earlier and at the later instant of a repeated hour.
+  *Corrected 2026-12-16 after implementation (WP01; post-merge review): the iterator walks wall
+  clock times, so a repeated wall time occurs once, at its earlier instant (RFC 5545 section
+  3.3.5). The edge is that both instants are queried and the answers match `All()`; the later
+  instant is not an occurrence.*
 - COUNT and UNTIL together (lenient parsing): whichever ends the rule first.
 - A rule that can never occur (BYSECOND=60 only): count 0, never a member, next N empty.
+  *Corrected 2026-12-16 (analysis finding I1; post-merge review): count 0 when it has COUNT or
+  UNTIL; without either, `Count` returns `ErrUnbounded`, as plan D-2 and the signed-off API say.*
 - An empty set, and a set with RDATEs only.
 - A time given in a different location from DTSTART's: instants are compared, not wall clocks.
 - Very large N: the result holds only the occurrences that exist.
