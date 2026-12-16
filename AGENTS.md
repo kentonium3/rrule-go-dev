@@ -28,7 +28,7 @@ Read this file, then `docs/CONTEXT.md`, then the issue you are working on in `do
 
 ## Setup: kittify, then run missions
 
-The machine's spec-kitty is `spec-kitty/spec-kitty@538f41cfc` (Python CLI, `main` line, uv tool install pinned to that commit; checked 2026-12-07 from `uv-receipt.toml`). Earlier missions ran on `1a0c8b467`. Identify the build by SHA, not by version string. Prefix spec-kitty commands with `SPEC_KITTY_NO_UPGRADE_CHECK=1`.
+The machine's spec-kitty is `spec-kitty@0f655dced` (Python CLI, `main` line, uv tool install pinned to that commit; checked 2026-12-16 from `uv-receipt.toml`; upstream is now `open-kitty/spec-kitty`). Missions before v1.13.0 ran on `538f41cfc` and earlier on `1a0c8b467`. Identify the build by SHA, not by version string. Prefix spec-kitty commands with `SPEC_KITTY_NO_UPGRADE_CHECK=1`.
 
 ```bash
 cd ~/repos/rrule-go
