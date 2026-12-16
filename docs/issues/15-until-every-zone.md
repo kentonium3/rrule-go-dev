@@ -92,7 +92,8 @@ current and later periods could offer is after UNTIL. `emit` would reject each o
 - The bound holds for every location whose UTC offset stays within ±24 hours and changes at
   most once in any 72 hours, the condition `newCivilDay`'s profile already relies on. In tzdata
   2026f, offsets range from −15:56:08 to +15:13:42 and offset changes are at least 3.99 days apart (Africa/Freetown, 1939).
-  Every `time.FixedZone` qualifies. A caller-built location outside this is an exotic case under
+  A constant offset qualifies at any size, so every `time.FixedZone` does (the `pastUntil`
+  comment; corrected 2026-12-16, kentonium3/rrule-go#54). A caller-built location outside this is an exotic case under
   AGENTS.md guardrail 5. The proof is in the mission's research (R-1).
   - **Consequence outside the bound** (kentonium3/rrule-go#54). The example location is at
     +01:00 only from 08:00 to 10:00 UTC on 2026-01-04, built from TZif data.

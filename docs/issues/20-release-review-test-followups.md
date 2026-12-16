@@ -73,3 +73,7 @@ With no mutation, the latency test passes:
    even without UNTIL. Reproduced with a TZif-built zone; see brief 15. The paragraph now says so.
 
 The test changes had no findings.
+
+**Round 2: REQUEST CHANGES.** One finding, accepted: `time.FixedZone` allows offsets beyond 24
+hours, so it qualifies as a constant offset, not under the 24-hour bound. `doc.go` now states both
+cases and names tzdata 2026f as the release checked. Brief 15 is corrected to match.
