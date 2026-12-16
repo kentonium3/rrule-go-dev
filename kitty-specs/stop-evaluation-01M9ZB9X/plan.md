@@ -179,7 +179,7 @@ follows D-1's no-signal shortcut, then:
    iterator that yields nothing, with `ctx.Err()`.
 5. The closure follows D-1's rule:
    - known exhaustion first: `rlist` is empty;
-   - then a forced poll;
+   - then a forced poll; **(correction, lead, 2026-12-16, post-merge review: this contradicts D-1's "no separate entry poll", and the code follows D-1. A call that finds the set has run out reports a natural end with a nil error, even if `ctx` was cancelled before it, because every value was returned. `TestSetIteratorContextEndFoundAfterCancel` pins this.)**
    - one `charge(1)` per merge turn and per EXDATE advance;
    - after each child `Next`, if the latch is stopped, discard the saved candidate and return false;
    - a delivery check before returning a value.

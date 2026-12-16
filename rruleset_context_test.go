@@ -342,3 +342,41 @@ func TestBetweenContextPublicPrefix(t *testing.T) {
 		}
 	}
 }
+
+// TestSetIteratorContextEndFoundAfterCancel pins plan D-1's rule (no entry
+// poll): a call that finds the schedule has run out, within one budget,
+// reports a natural end even if ctx was cancelled before it. The caller has
+// every value, so the nil error is accurate. Post-merge review, 2026-12-16.
+func TestSetIteratorContextEndFoundAfterCancel(t *testing.T) {
+	at := time.Date(2026, 1, 1, 9, 0, 0, 0, time.UTC)
+	excluded := &Set{}
+	excluded.RDate(at)
+	excluded.ExDate(at)
+	ctx, cancel := context.WithCancel(context.Background())
+	next, errFn := excluded.IteratorContext(ctx)
+	cancel()
+	if v, ok := next(); ok {
+		t.Fatalf("got %v from a set whose only RDATE is excluded", v)
+	}
+	if err := errFn(); err != nil {
+		t.Fatalf("err = %v, want nil: the set ran out", err)
+	}
+
+	tail := &Set{}
+	tail.RDate(at)
+	tail.RDate(at.Add(time.Hour))
+	tail.ExDate(at.Add(time.Hour))
+	ctx, cancel = context.WithCancel(context.Background())
+	defer cancel()
+	next, errFn = tail.IteratorContext(ctx)
+	if v, ok := next(); !ok || !v.Equal(at) {
+		t.Fatalf("first = %v, %v; want %v", v, ok, at)
+	}
+	cancel()
+	if v, ok := next(); ok {
+		t.Fatalf("got %v after the only remaining value was excluded", v)
+	}
+	if err := errFn(); err != nil {
+		t.Fatalf("err = %v, want nil: every value was returned", err)
+	}
+}
