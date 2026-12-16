@@ -1,0 +1,29 @@
+{
+  "rows": {
+    "#38": {
+      "evidence_ref": "f0f4514, 5d5189c; WP02-WP03 complete it",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<fill at WP-implementation time>",
+      "verdict": "in-mission",
+      "wp": "WP01"
+    },
+    "#41": {
+      "evidence_ref": "cited as context: Between start position is a separate enhancement, outside C-003",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<fill at WP-implementation time>",
+      "verdict": "not-applicable",
+      "wp": null
+    }
+  },
+  "schema_version": 1
+}
