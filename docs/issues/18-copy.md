@@ -107,7 +107,7 @@ rule with changes" changes for rrule-go from `no` / "Rebuild from options" to `y
 ## Verification
 
 Implemented by Claude Opus 5.5 (claude-opus-5-5) on 2026-12-16; each work package reviewed by
-Codex CLI 0.171.0 (gpt-6.1-sol, read-only), a different vendor. Code at `e1ea184` (WP01 at `31afb46`),
+Codex CLI 0.171.0 (gpt-6.1-sol, read-only), a different vendor. Code at `0b0f298` after the post-merge review (WP01 at `31afb46`),
 on `main` at `9537a8f` with M3 merged.
 
 - **Red/green.** `clone_test.go` did not build before `clone.go` (`Clone` undefined on `*RRule`
@@ -116,7 +116,9 @@ on `main` at `9537a8f` with M3 merged.
   option slice of `OrigOptions` and `Options`, in both directions, and call every setter; check a
   set with DATE and TZID RDATEs, a DATE EXDATE and spare list capacity (appends on both sides);
   read back UTC, floating, DATE, TZID and resolver forms; check the revision recipe and its
-  boundaries; and clone while four iterators on the original wait at a barrier, under `-race`.
+  boundaries; and clone while four iterators on the original wait at a barrier, and again with
+  nothing ordering the two sides (clones taken, changed and iterated while the original's
+  iterators run), under `-race`.
 - **Self-differential** (`TestCloneDifferential`, seed 20261216): 2,000 random parsed cases
   (1,186 sets, 814 rules), DTSTART written UTC 400, floating 413, DATE 376, TZID 408 and through
   a resolver 403; none of the 2,129 generated texts was rejected by the parser, and 129 rules
