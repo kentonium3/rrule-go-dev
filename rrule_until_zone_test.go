@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"os/exec"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -27,6 +28,7 @@ func untilZone(t *testing.T, name string) *time.Location {
 
 // TestUntilZoneScan runs each expensive case in a child process, as
 // TestUntilScan does, so a red run cannot leave a CPU-bound iterator behind.
+// A child that is still running after 10 s is killed.
 func TestUntilZoneScan(t *testing.T) {
 	if os.Getenv("RRULE_UNTIL_ZONE_CHILD") != "" {
 		untilZoneChild(t)
@@ -38,13 +40,19 @@ func TestUntilZoneScan(t *testing.T) {
 	for _, zone := range untilZones {
 		cases = append(cases, scanCase{zone, "byhour2", "strict"}, scanCase{zone, "heavy", "lenient"}, scanCase{zone, "control", "strict"})
 	}
+	// Bound the children running at once, and give each a watchdog well above
+	// the 100 ms it is measured against, so a loaded or -race run does not
+	// kill a correct child during start-up.
+	slots := make(chan struct{}, runtime.NumCPU())
 	for _, c := range cases {
 		for _, operation := range operations {
 			c, operation := c, operation
 			key := strings.Join([]string{c.zone, c.rule, c.mode, operation}, ",")
 			t.Run(key, func(t *testing.T) {
 				t.Parallel()
-				ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+				slots <- struct{}{}
+				defer func() { <-slots }()
+				ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 				defer cancel()
 				cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestUntilZoneScan$", "-test.v")
 				cmd.Env = append(os.Environ(), "RRULE_UNTIL_ZONE_CHILD="+key)

@@ -106,7 +106,8 @@ Measured on Linux amd64 with Go 1.27.3 unless stated, tzdata 2026f.
 
 - `TestUntilZoneScan` (the #46 rule in both parsing modes, and the 03 rules in the four named
   zones, through an iterator drain, `All`, `Between`, `Before`, `After` and a `Set`, each in a
-  child process under a 3 s watchdog): 60 cases fail, by the watchdog or by the 100 ms limit; the
+  child process under a 10 s watchdog, at most one child per CPU): 60 cases fail, by the
+  watchdog or by the 100 ms limit; the
   24 positive controls pass. After the fix all 84 pass; the slowest takes 34 µs.
 - `TestUntilZoneStopsAtBound` (a never-matching DAILY rule: named zones, fixed offsets +14:00,
   −12:00, +05:45 and `FixedZone("UTC", 0)`, floating and DATE DTSTART read in Pacific/Apia on
@@ -121,13 +122,15 @@ Measured on Linux amd64 with Go 1.27.3 unless stated, tzdata 2026f.
   boundary rows, the edge rows, the set test and all 26 stop cases fail.
 
 **Differential** (`docs/repro/15-until-every-zone`, against the published v1.12.2 module):
-4,538 cases. All 3,038 fixtures equal v1.12.2, none excluded. Of 1,500 seeded random rules,
-1,467 equal v1.12.2; 33 did not finish on v1.12.2 within 3 s: the DST oracle checked 24, a
-v1.12.2 rerun with a 10-minute limit matched 4, and 5 were checked by neither method. The
-mutant differs from the candidate in every one of the 16 groups. The candidate's slowest case
+5,849 cases. All 4,049 fixtures equal v1.12.2, none excluded; they include later-fold DTSTARTs
+given as instants in the four named zones, and DTSTARTs in years 0 and 9999. Of 1,800 seeded
+random rules (1,500, plus 300 with COUNT as well as UNTIL in lenient mode, from their own seed),
+1,758 equal v1.12.2; 42 did not finish on v1.12.2 within 3 s: the DST oracle checked 30, a
+v1.12.2 rerun with a 10-minute limit matched 5, and 7 were checked by neither method. The
+mutant differs from the candidate in every one of the 19 groups. The candidate's slowest case
 took 3 ms.
 
-The 5 rules checked by neither are sub-daily rules with BYEASTER or BYYEARDAY. v1.12.2 does not
+The 7 rules checked by neither are sub-daily rules with BYEASTER or BYYEARDAY. v1.12.2 does not
 finish them in 10 minutes, and the DST oracle does not model BYEASTER or BYYEARDAY. The fix
 returns no occurrences for each, in under 1 ms, and the empty result can be confirmed by hand:
 
@@ -138,6 +141,8 @@ returns no occurrences for each, in under 1 ms, and the empty result can be conf
 | r00629 | `DTSTART;TZID=Australia/Lord_Howe:20111231T123000`, `FREQ=SECONDLY;BYMONTH=11;BYMONTHDAY=1,6;BYHOUR=22,18,10;BYSECOND=57,18;BYSETPOS=3;BYYEARDAY=137;UNTIL=20111231T031356Z` | the window is 12:30 to 14:13:56 local on 31 December, and BYMONTH=11 excludes December |
 | r01211 | `DTSTART;TZID=America/Sao_Paulo:20120101T193000`, `FREQ=SECONDLY;BYMONTHDAY=-30,29,3;BYHOUR=16;BYYEARDAY=175;BYEASTER=-2;UNTIL=20120101T040001Z` | DTSTART is 2012-01-01T21:30Z, after UNTIL |
 | r01309 | `DTSTART;TZID=America/Sao_Paulo:20261228T153000`, `FREQ=SECONDLY;BYDAY=WE,TU;BYHOUR=9;BYSECOND=24;BYEASTER=-1;UNTIL=20261228T030000Z` | DTSTART is 2026-12-28T18:30Z, after UNTIL |
+| k00229 | `DTSTART;TZID=Australia/Lord_Howe:20110922T054400`, `FREQ=SECONDLY;BYMONTHDAY=-10;BYHOUR=12,11;BYSECOND=31,2;BYSETPOS=1,3;BYYEARDAY=102;UNTIL=20110921T211012Z;COUNT=48` | the window is 05:44 to 07:40:12 local on 22 September, and BYHOUR=12,11 (and BYMONTHDAY=-10, the 21st) exclude it |
+| k00283 | `DTSTART;TZID=America/New_York:20260309T144100`, `FREQ=SECONDLY;BYMONTH=8,1,11;BYHOUR=11;BYYEARDAY=342;UNTIL=20260309T065959Z;COUNT=60` | DTSTART is 2026-03-09T18:41Z, after UNTIL |
 
 **Benchmarks** (`BenchmarkUntilZoned`, America/New_York, 60 occurrences per operation; base is
 the target branch before the fix; 10 interleaved runs each, pinned to one CPU; benchstat):
@@ -156,7 +161,8 @@ iterator crossing an allocation size class, and `newCivilDay`'s gap search on tr
 the version above removes all three.
 
 **Gates.** `go test ./...`, `go test -race ./...`, `go vet ./...` and `gofmt -l .` pass, and
-`go test ./...` passes with Go 1.16.15. `FuzzIterate` (18,665,489 executions) and
+`go test ./...` passes with Go 1.16.15 (rerun after the post-merge review fixes, which changed
+only the tests and the repro). `FuzzIterate` (18,665,489 executions) and
 `FuzzIterateZoned` (323,443) ran 60 s each without failure. Comparator
 `docs/repro/12-calendar-text-interop` against v1.11.1 with its overrides: `RESULT: PASS`.
 `tzscan` over tzdata 2026f: 554 zones, offsets −15:56:08 (Asia/Manila) to +15:13:42

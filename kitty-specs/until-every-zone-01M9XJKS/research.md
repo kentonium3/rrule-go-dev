@@ -59,7 +59,9 @@
   UNTIL − 2 days.
 - **Rationale**: before that, the bound cannot exceed UNTIL for any offset down to −48 h. The IANA
   extremes are under 16 hours from UTC. Skipping only delays the stop, so the margin affects time, never output. Iteration
-  before UNTIL therefore costs one `time.Date` per period and no `Zone()` calls.
+  before UNTIL therefore costs one integer comparison per period (`civilKey` against
+  `RRule.untilKey`) and no `time.Date` or `Zone()` calls. *As built, 2026-12-15:* the first draft
+  used a `time.Date` per period; benchmarks showed its cost, and the integer key replaced it.
 
 ## R-4 Comparator baseline
 

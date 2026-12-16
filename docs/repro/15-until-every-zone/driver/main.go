@@ -22,7 +22,9 @@ import (
 
 // Case is one rule or set. Lines are parsed as a set with Loc as the default
 // location. When Fixed is set, Lines hold one RRULE fragment (no DTSTART),
-// and the rule starts at Start in a fixed zone, with UNTIL from Until.
+// and the rule starts at Start in a fixed zone, with UNTIL from Until. When
+// Instant is set, Lines hold one RRULE fragment and the rule starts at that
+// instant in the named zone.
 type Case struct {
 	ID      string   `json:"id"`
 	Groups  []string `json:"groups"`
@@ -31,6 +33,15 @@ type Case struct {
 	Lines   []string `json:"lines"`
 	Loc     string   `json:"loc,omitempty"`
 	Fixed   *Fixed   `json:"fixed,omitempty"`
+	Instant *Instant `json:"instant,omitempty"`
+}
+
+// Instant starts a rule (one RRULE fragment in Lines) at an exact instant in
+// a named zone, such as the later of two instants sharing a wall clock.
+type Instant struct {
+	Zone  string `json:"zone"`
+	Unix  int64  `json:"unix"`
+	Until string `json:"until"` // 20060102T150405Z
 }
 
 type Fixed struct {
@@ -66,6 +77,26 @@ func evaluate(c Case) (string, string, func() []time.Time) {
 			return "", err.Error(), nil
 		}
 		opt.Dtstart, opt.Until = start, until
+		r, err := rrule.NewRRule(*opt)
+		if err != nil {
+			return "", err.Error(), nil
+		}
+		return r.String(), "", r.All
+	}
+	if c.Instant != nil {
+		opt, err := parser.ROption(strings.Join(c.Lines, "\n"), time.UTC)
+		if err != nil {
+			return "", err.Error(), nil
+		}
+		zone, err := time.LoadLocation(c.Instant.Zone)
+		if err != nil {
+			return "", err.Error(), nil
+		}
+		until, err := time.Parse("20060102T150405Z", c.Instant.Until)
+		if err != nil {
+			return "", err.Error(), nil
+		}
+		opt.Dtstart, opt.Until = time.Unix(c.Instant.Unix, 0).In(zone), until
 		r, err := rrule.NewRRule(*opt)
 		if err != nil {
 			return "", err.Error(), nil

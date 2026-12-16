@@ -37,10 +37,14 @@ finishes them. None may be excluded; a fixture that times out on v1.12.2 fails t
 - Floating and DATE DTSTART and UNTIL, read with Pacific/Apia (across 2011-12-30) and
   America/New_York as the default location.
 - Fixed offsets as a `time.Location`: +14:00, −12:00, +05:45 and `time.FixedZone("UTC", 0)`.
+- A later-fold DTSTART in each named zone: the second of two instants with the same wall clock
+  as an offset falls back, given to the driver as an instant because text cannot name it.
+- DTSTART in years 0 and 9999 (America/New_York), with UNTIL values up to 9999-12-31.
 
 **Random** (seed 15): rules from small BY-part domains, read leniently, in the named zones, the
 fixed offsets and UTC, from starts near offset changes, with UNTIL at a random instant or snapped
-to a boundary. Some never match, and v1.12.2 then scans to the year 9999. Each random case is
+to a boundary. A further 300 (seed 16) add COUNT to UNTIL, leaving the first 1,500 unchanged.
+Some never match, and v1.12.2 then scans to the year 9999. Each random case is
 compared with v1.12.2 where v1.12.2 finishes within the per-case limit. A case v1.12.2 cannot
 finish is checked:
 
@@ -75,21 +79,22 @@ The runner ends with `RESULT: PASS` or exits non-zero.
 
 ## Latest results
 
-Run with `-long 10m` on the fix commit, Linux amd64, Go 1.27.3, tzdata 2026f:
+Run with `-long 10m` on the fix with the post-merge review changes, Linux amd64, Go 1.27.3,
+tzdata 2026f:
 
 ```text
-cases: 3038 fixtures, 1500 random
-fixtures compared with v1.12.2: 3038 (excluded: 0 allowed)
-random compared with v1.12.2: 1467
-random timed out on v1.12.2 after 3s: 33
-  checked by the DST oracle: 24
-  compared with v1.12.2 rerun at 10m0s: 4
-  checked by neither: 5
+cases: 4049 fixtures, 1800 random (300 with COUNT)
+fixtures compared with v1.12.2: 4049 (excluded: 0 allowed)
+random compared with v1.12.2: 1758
+random timed out on v1.12.2 after 3s: 42
+  checked by the DST oracle: 30
+  compared with v1.12.2 rerun at 10m0s: 5
+  checked by neither: 7
 candidate slowest case: 3 ms
 RESULT: PASS
 ```
 
-The mutant differed from the candidate in all 16 groups. The 5 cases checked by neither are
+The mutant differed from the candidate in all 19 groups. The 7 cases checked by neither are
 sub-daily rules with BYEASTER or BYYEARDAY; the fix returns no occurrences for each, and the
 issue brief (`docs/issues/15-until-every-zone.md`, Verification) shows by hand why none exists.
 

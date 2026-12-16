@@ -36,8 +36,8 @@ benchmarks and docs.
 ## Charter Check
 
 - RRULE-001 (compatibility, minimal fix): no exported identifier changes; the fix is the smallest one
-  at the root cause, reusing `frontier()`. The golden baseline is v1.12.2 per AGENTS.md (the bus
-  directive's v1.8.3 baseline is stale; the lead confirmed AGENTS.md wins). PASS.
+  at the root cause, reusing `frontier()`. The golden baseline is v1.12.2 per AGENTS.md hard
+  rule 3. PASS.
 - RRULE-002 (test-first, independent review): the new tests run red on unfixed code first; Codex
   reviews (C-003), and the lead's same-model review is recorded as degraded. PASS.
 - RRULE-003 / AGENTS.md hard rules 1-2: no public action; the repository is public, so no private

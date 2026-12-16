@@ -36,6 +36,15 @@ type Case struct {
 	Lines   []string `json:"lines"`
 	Loc     string   `json:"loc,omitempty"`
 	Fixed   *Fixed   `json:"fixed,omitempty"`
+	Instant *Instant `json:"instant,omitempty"`
+}
+
+// Instant starts a rule (one RRULE fragment in Lines) at an exact instant in
+// a named zone, such as the later of two instants sharing a wall clock.
+type Instant struct {
+	Zone  string `json:"zone"`
+	Unix  int64  `json:"unix"`
+	Until string `json:"until"` // 20060102T150405Z
 }
 
 type Fixed struct {
@@ -90,6 +99,7 @@ func main() {
 	work := flag.String("work", "", "empty work directory")
 	seed := flag.Int64("seed", 15, "random-tier seed")
 	randomCount := flag.Int("random", 1500, "random-tier cases")
+	countCount := flag.Int("count", 300, "random-tier cases with COUNT as well as UNTIL (seed+1)")
 	timeout := flag.Duration("timeout", 3*time.Second, "per-case limit for every driver")
 	long := flag.Duration("long", 0, "rerun v1.12.2 timeouts outside the oracle with this limit (0: skip)")
 	jobs := flag.Int("jobs", runtime.NumCPU()/2, "parallel driver processes")
@@ -106,6 +116,7 @@ func main() {
 
 	cases := fixtures()
 	cases = append(cases, randomCases(*seed, *randomCount)...)
+	cases = append(cases, countCases(*seed+1, *countCount)...)
 	casesFile := filepath.Join(*work, "cases.json")
 	writeJSON(casesFile, cases)
 
@@ -207,7 +218,7 @@ func main() {
 		}
 	}
 
-	fmt.Printf("cases: %d fixtures, %d random\n", count(cases, "fixture"), count(cases, "random"))
+	fmt.Printf("cases: %d fixtures, %d random (%d with COUNT)\n", count(cases, "fixture"), count(cases, "random"), *countCount)
 	fmt.Printf("fixtures compared with v1.12.2: %d (excluded: 0 allowed)\n", counts["fixture-compared"])
 	fmt.Printf("random compared with v1.12.2: %d\n", counts["random-compared"])
 	fmt.Printf("random timed out on v1.12.2 after %s: %d\n", *timeout, len(pending))
@@ -393,6 +404,92 @@ func fixtures() []Case {
 				}
 			}
 		}
+	}
+	// A later-fold DTSTART: the second of two instants with the same wall
+	// clock, which text cannot name, so it is given as an instant.
+	for _, f := range foldStarts {
+		loc, err := time.LoadLocation(f.zone)
+		must(err)
+		s := laterFold(f.wall, loc)
+		for _, fr := range freqRules {
+			days, clocks := boundaryDays(fr.freq, s)
+			for _, d := range days {
+				for _, clock := range clocks {
+					for _, u := range boundaries(d, loc, clock) {
+						if u.Before(s) {
+							continue
+						}
+						add(Case{ID: "fold-" + fr.freq + "-" + f.zone, Groups: []string{"form:fold", "freq:" + fr.freq, "zone:" + f.zone},
+							Lines: []string{"RRULE:" + fr.rule}, Instant: &Instant{Zone: f.zone, Unix: s.Unix(), Until: u.UTC().Format(utcForm)}})
+					}
+				}
+			}
+		}
+	}
+	// Years 0 and 9999. UNTIL values past 9999-12-31 cannot be written.
+	for _, start := range []string{"00001230T000000", "99991220T000000"} {
+		zone := "America/New_York"
+		loc, err := time.LoadLocation(zone)
+		must(err)
+		s, err := time.ParseInLocation(wall, start, loc)
+		must(err)
+		for _, fr := range freqRules {
+			days, clocks := boundaryDays(fr.freq, s)
+			for _, d := range days {
+				for _, clock := range clocks {
+					for _, u := range boundaries(d, loc, clock) {
+						if u.Before(s) || u.UTC().Year() > 9999 {
+							continue
+						}
+						add(Case{ID: "year-" + start[:4] + "-" + fr.freq, Groups: []string{"form:year-edge", "freq:" + fr.freq},
+							Lines: []string{"DTSTART;TZID=" + zone + ":" + start, "RRULE:" + fr.rule + ";UNTIL=" + u.UTC().Format(utcForm)}})
+					}
+				}
+			}
+		}
+	}
+	return cases
+}
+
+// foldStarts are wall clocks that occur twice, as an offset falls back.
+var foldStarts = []struct{ zone, wall string }{
+	{"America/New_York", "20261101T013000"},
+	{"America/Sao_Paulo", "20190216T233000"},
+	{"Pacific/Apia", "20110402T033000"},
+	{"Australia/Lord_Howe", "20260405T014500"},
+}
+
+// laterFold returns the later of the two instants with this wall clock, and
+// stops the run if the wall clock does not occur twice.
+func laterFold(w string, loc *time.Location) time.Time {
+	t, err := time.ParseInLocation(wall, w, loc)
+	must(err)
+	later, found := t, 0
+	for k := -2 * time.Hour; k <= 2*time.Hour; k += time.Minute {
+		if u := t.Add(k); u.Format(wall) == w {
+			found++
+			if u.After(later) {
+				later = u
+			}
+		}
+	}
+	if found < 2 {
+		fatal(fmt.Errorf("%s in %s is not a fold", w, loc))
+	}
+	return later
+}
+
+// countCases are random rules with COUNT as well as UNTIL (lenient parsing),
+// drawn from their own seed so that the main random tier is unchanged.
+func countCases(seed int64, n int) []Case {
+	rnd := rand.New(rand.NewSource(seed ^ 0x5eed))
+	cases := randomCases(seed, n)
+	for i := range cases {
+		c := &cases[i]
+		c.ID = "k" + c.ID[1:]
+		c.Groups = []string{"random-count"}
+		at := len(c.Lines) - 1
+		c.Lines[at] += ";COUNT=" + strconv.Itoa(1+rnd.Intn(60))
 	}
 	return cases
 }
