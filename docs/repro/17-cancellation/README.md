@@ -67,6 +67,11 @@ It takes about 15 minutes on 32 threads. It ends with `RESULT: PASS` or exits no
 
 ## Latest result (2026-12-16)
 
+This result is M1's evidence, from before #48's fix (kentonium3/rrule-go#49) reached dev main. That
+fix changes rules that mix numbered and plain BYDAY values on purpose. A rerun against v1.12.2 will
+report those rows as differences, for example the `dup-byday-setpos` fixture, so read such a rerun
+with that in mind.
+
 ```text
 cases: 5878 (4678 fixtures, 1200 random); kept: 5844
   accepted, empty                  142

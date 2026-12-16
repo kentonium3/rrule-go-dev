@@ -592,6 +592,21 @@
     "2027-01-01T09:00:00Z"
    ],
    "expected_exhausted": true
+  },
+  {
+   "id": "reject-c9-50",
+   "modes": [
+    "lenient"
+   ],
+   "reason": "v1.13.0 (#48, contributed in rrule-go#49): numbered and plain BYDAY values are alternatives, so MO matches the Monday of week 20 although -1FR (the year's last Friday) is outside it; v1.11.1 required both and returned nothing. Default parsing still rejects this rule (an ordinal BYDAY with YEARLY and BYWEEKNO, RFC 5545 section 3.3.10)",
+   "expected_error": "",
+   "expected_string": "DTSTART:20270101T000000Z\nRRULE:FREQ=YEARLY;COUNT=3;BYWEEKNO=20;BYDAY=MO,-1FR",
+   "expected_occurrences": [
+    "2027-05-17T00:00:00Z",
+    "2028-05-15T00:00:00Z",
+    "2029-05-14T00:00:00Z"
+   ],
+   "expected_exhausted": true
   }
  ]
 }
