@@ -1,0 +1,88 @@
+{
+  "event_count": 14,
+  "last_event_id": "01M9ZDYBCYX032VB7B54NPCX3K",
+  "materialized_at": "2026-12-16T12:41:25.150032+00:00",
+  "mission_number": "11",
+  "mission_slug": "everyday-queries-01M9ZBAY",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 2,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01M9ZDYB9Z86D3WED1WEGJZ6QX",
+      "last_transition_at": "2026-12-16T12:41:25.055719+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (claude-opus-5-5), 2026-12-16. Red: rrule_query_test.go did not build before the change (AfterN, Count, ErrUnbounded, countOccurrences undefined). Green: go test, race, vet, gofmt, changelog check.",
+        "Codex gpt-6.1-sol (read-only, 2026-12-16): APPROVE. One minor finding (test limits) fixed in c667ae5, which also made the refusal test able to fail; follow-up review APPROVE. Record: reviews/WP01.md."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://everyday-queries-01M9ZBAY/WP01-query-methods/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 766376,
+      "shell_pid_created_at": "1797422897.93",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done",
+        "T005": "done",
+        "T006": "done",
+        "T007": "done"
+      }
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "codex:gpt-6.1-sol:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9ZDYBCYX032VB7B54NPCX3K",
+      "last_transition_at": "2026-12-16T12:41:25.150032+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (claude-opus-5-5), 2026-12-16. Differential PASS (1,192 cases, 227,506 queries, 4 mutants caught in both forms); NFR-001/002 met; all gates and comparator 12 pass.",
+        "Codex gpt-6.1-sol (read-only, 2026-12-16): APPROVE; minor findings fixed in 2f0d6e4 (probes for removed and fold instants, timeout-only exclusion), follow-up APPROVE with a replay of all 243,321 queries. Record: reviews/WP02.md."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://everyday-queries-01M9ZBAY/WP02-evidence/review-cycle-1.md",
+        "reviewer": "codex:gpt-6.1-sol:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 777000,
+      "shell_pid_created_at": "1797423286.1",
+      "subtasks": {
+        "T008": "done",
+        "T009": "done",
+        "T010": "done",
+        "T011": "done",
+        "T012": "done"
+      }
+    }
+  }
+}
