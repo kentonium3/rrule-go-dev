@@ -123,6 +123,7 @@ type RRule struct {
 	wkst                    int
 	count                   int
 	until                   time.Time
+	untilKey                int64 // civilKey of UNTIL minus untilMargin, read as UTC (see pastUntil)
 	bysetpos                []int
 	bymonth                 []int
 	bymonthday, bynmonthday []int
@@ -208,6 +209,9 @@ func buildRRule(arg ROption) RRule {
 		arg.Until = arg.Until.Truncate(time.Second)
 		r.until = arg.Until
 	}
+	margin := time.Unix(r.until.Unix()-untilMargin, 0).UTC()
+	marginHour, marginMinute, marginSecond := margin.Clock()
+	r.untilKey = civilKey(margin.Year(), margin.Month(), margin.Day(), marginHour*3600+marginMinute*60+marginSecond)
 
 	r.wkst = arg.Wkst.weekday
 	r.bysetpos = arg.Bysetpos
@@ -650,7 +654,13 @@ type rIterator struct {
 	// haveLast reports whether last holds an emitted occurrence; the zero
 	// time, 0001-01-01T00:00:00Z, can itself be one (kentonium3/rrule-go#27).
 	haveLast bool
+	// boundDay and boundAt cache frontier()'s day apart from profile, which
+	// the expansion uses: its dateKey (0 for none) and its start read as UTC
+	// minus the larger offset of its profile. boundDay fills haveLast's
+	// padding, so the iterator stays in its allocation size class.
+	boundDay int32
 	profile  civilDay
+	boundAt  int64
 	// pending holds shifted gap instants, sorted and unique, until no
 	// candidate generated later can precede them.
 	pending     []time.Time
@@ -697,21 +707,10 @@ func (iterator *rIterator) generate() {
 func (iterator *rIterator) prepare() bool {
 	r := iterator.ii.rrule
 	{
-		// UTC civil midnight bounds every candidate in this period. Other
-		// locations retain the existing path: local midnight may normalize
-		// backwards across a timezone transition.
-		if r.dtstart.Location() == time.UTC {
-			month, day := iterator.month, iterator.day
-			if r.freq == YEARLY {
-				month, day = time.January, 1
-			} else if r.freq == MONTHLY {
-				day = 1
-			}
-			periodStart := time.Date(iterator.year, month, day, 0, 0, 0, 0, time.UTC)
-			if periodStart.After(r.until) {
-				iterator.exhaust()
-				return true
-			}
+		// No candidate of this or a later period can be at or before UNTIL.
+		if iterator.pastUntil() {
+			iterator.exhaust()
+			return true
 		}
 		// Get dayset with the right frequency
 		setStart, setEnd := iterator.ii.calcDaySet(r.freq, iterator.year, iterator.month, iterator.day)
@@ -978,9 +977,54 @@ func (iterator *rIterator) advance() bool {
 // starts are truncated, because BYMINUTE and BYSECOND can expand below the
 // cursor's retained minute and second.
 func (iterator *rIterator) frontier() time.Time {
-	r := iterator.ii.rrule
-	month, day, clock := iterator.month, iterator.day, 0
-	switch r.freq {
+	year, month, day, clock := iterator.periodStart()
+	// advance normalizes the cursor first; a day outside 1..31 (which could
+	// share a key with a later month's date) is never taken from the cache.
+	if key := dateKey(year, month, day); key != iterator.boundDay || day < 1 || day > 31 {
+		midnight := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+		iterator.boundAt = midnight.Unix() - int64(boundOffset(midnight.Unix(), iterator.ii.rrule.dtstart.Location()))
+		iterator.boundDay = key
+		if y, m, d := midnight.Date(); y != year || m != month || d != day {
+			// An unnormalized cursor date: cache nothing for it.
+			iterator.boundDay = 0
+		}
+	}
+	return time.Unix(iterator.boundAt+int64(clock), 0)
+}
+
+// boundOffset is the larger of the two offsets newCivilDay samples for the
+// civil day starting at midnight (Unix seconds, the date read as UTC): one day
+// before and two days after. It skips newCivilDay's search for the gap.
+func boundOffset(midnight int64, loc *time.Location) int {
+	if loc == time.UTC {
+		return 0
+	}
+	_, before := time.Unix(midnight-86400, 0).In(loc).Zone()
+	_, after := time.Unix(midnight+2*86400, 0).In(loc).Zone()
+	if after > before {
+		return after
+	}
+	return before
+}
+
+// dateKey orders civil dates with integers only, and is distinct for every
+// normalized date of the supported years. An unnormalized day past the
+// month's end gives a key below the date it normalizes to.
+func dateKey(year int, month time.Month, day int) int32 {
+	return int32((year*13+int(month))*64 + day)
+}
+
+// civilKey orders civil dates and clocks (seconds), as dateKey does.
+func civilKey(year int, month time.Month, day, clock int) int64 {
+	return int64(dateKey(year, month, day))*86400 + int64(clock)
+}
+
+// periodStart is the cursor period's unfiltered civil start: its date and its
+// clock in seconds. Every candidate of this or a later period is at or after
+// it in civil time.
+func (iterator *rIterator) periodStart() (year int, month time.Month, day, clock int) {
+	year, month, day = iterator.year, iterator.month, iterator.day
+	switch iterator.ii.rrule.freq {
 	case YEARLY:
 		month, day = time.January, 1
 	case MONTHLY:
@@ -992,12 +1036,26 @@ func (iterator *rIterator) frontier() time.Time {
 	case SECONDLY:
 		clock = iterator.hour*3600 + iterator.minute*60 + iterator.second
 	}
-	p := newCivilDay(iterator.year, month, day, r.dtstart.Location())
-	offset := p.before
-	if p.after > offset {
-		offset = p.after
+	return year, month, day, clock
+}
+
+// untilMargin delays the exact UNTIL check until the period's civil start,
+// read as UTC, is within two days of UNTIL. Every tzdata offset is under 16
+// hours from UTC (modern offsets span 26 hours, -12:00 to +14:00), so the
+// exact check could not succeed earlier in any IANA zone. Skipping it only
+// delays the stop; it never changes an occurrence, for any location.
+const untilMargin = 2 * 86400
+
+// pastUntil reports that no candidate of this or a later period can be at or
+// before UNTIL, so iteration can end. frontier() lower-bounds every such
+// candidate when the location's offset is constant (any time.FixedZone), or
+// stays within 24 hours of UTC and changes at most once in 72 hours (research
+// R-1 of mission until-every-zone; tzdata stays far inside both).
+func (iterator *rIterator) pastUntil() bool {
+	if civilKey(iterator.periodStart()) <= iterator.ii.rrule.untilKey {
+		return false
 	}
-	return time.Unix(p.midnight+int64(clock)-int64(offset), 0)
+	return iterator.frontier().After(iterator.ii.rrule.until)
 }
 
 // selectedInstant is a BYSETPOS choice; shifted ones go to the pending buffer.

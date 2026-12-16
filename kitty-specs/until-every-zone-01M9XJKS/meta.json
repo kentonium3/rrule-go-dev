@@ -1,0 +1,48 @@
+{
+  "accept_commit": "81b71365ca4f5d2e69f7e9f007657442c5e94b07",
+  "acceptance_history": [
+    {
+      "accept_commit": "81b71365ca4f5d2e69f7e9f007657442c5e94b07",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-15T23:59:40.861829+00:00",
+      "accepted_by": "kgale",
+      "accepted_from_commit": "88a59195b7cf3b5c8acc0e209f04cafadf661576"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-15T23:59:40.861829+00:00",
+  "accepted_by": "kgale",
+  "accepted_from_commit": "88a59195b7cf3b5c8acc0e209f04cafadf661576",
+  "baseline_merge_commit": "e520abc63f35f81bddeeaded150ad0424c82f642",
+  "contracts": "none",
+  "contracts_rationale": "Performance fix inside a private iterator function; no exported API, wire format or interface is added or changed (C-001, C-002).",
+  "create_return_branch": "fix/until-every-zone",
+  "created_at": "2026-12-15T19:24:32.863955+00:00",
+  "flattened": false,
+  "friendly_name": "UNTIL early stop in every time zone",
+  "merged_at": "2026-12-15T23:59:49.705227+00:00",
+  "merged_commit": "18c0f40cd2140da4f87d783ae9aafc5f2a7f1190",
+  "mid8": "01M9XJKS",
+  "mission_base_sha": "9e36a1b5512dd89f2ac5f5d127fb91cfbaab5eeb",
+  "mission_id": "01M9XJKS63J690FRV2W3N8FRFE",
+  "mission_number": 10,
+  "mission_slug": "until-every-zone-01M9XJKS",
+  "mission_type": "software-dev",
+  "pr_bound": true,
+  "purpose_context": "Since issue 03 the iterator stops a scan past UNTIL only when DTSTART is in UTC; in any other zone a rule that rarely or never matches scans to year 9999 (public kentonium3/rrule-go#46). This mission extends the stop to every zone without changing any occurrence, for outcome rrule-go/v1.13.0 (O2, O5).",
+  "purpose_tldr": "A rule with UNTIL stops being evaluated once no later occurrence can fall at or before UNTIL, whatever the DTSTART time zone.",
+  "slug": "until-every-zone-01M9XJKS",
+  "status_phase": "1",
+  "target_branch": "fix/until-every-zone",
+  "topology": "single_branch",
+  "topology_decision": {
+    "code_lane_count": 1,
+    "from": "single_branch",
+    "rule": "wp_count_le_2",
+    "target_protected": false,
+    "to": "single_branch",
+    "wp_count": 1
+  },
+  "topology_settled": true,
+  "topology_source": "default"
+}
