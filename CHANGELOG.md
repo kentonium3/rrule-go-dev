@@ -11,6 +11,18 @@ not establish public availability. Future intentions belong in the
 
 ### Added
 
+- **Copy a rule or set without sharing state, and revise a copy**
+  ([#45](https://github.com/kentonium3/rrule-go/issues/45)).
+  `RRule.Clone()` and `Set.Clone()` return independent copies: setters on
+  either side, writes into either's option slices or RDATE and EXDATE lists,
+  and adding either to a `Set` leave the other unchanged. A copy keeps how
+  DTSTART, UNTIL, RDATE and EXDATE were written (floating, DATE or TZID), so
+  its `String()` reads back the same. To change other options, edit
+  `r.Clone().OrigOptions` and pass them to `NewRRule`; the written form of
+  DTSTART and UNTIL is kept while their values are unchanged. A rule built with
+  `NewRRule(r.OrigOptions)` still shares `r`'s option slices, as before; this
+  is now documented, and `Clone` is the safe way to derive a rule.
+
 - **Next N occurrences, count and membership on `RRule` and `Set`**
   ([#42](https://github.com/kentonium3/rrule-go/issues/42),
   [#43](https://github.com/kentonium3/rrule-go/issues/43),
