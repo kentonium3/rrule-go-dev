@@ -1,5 +1,7 @@
 # 16: Next N, count and membership
 
+**Status: released in v1.13.0 on 2026-12-16.**
+
 Public issues: [kentonium3/rrule-go#42](https://github.com/kentonium3/rrule-go/issues/42) (next N
 occurrences after a time), [#43](https://github.com/kentonium3/rrule-go/issues/43) (count the
 occurrences of a finite schedule) and [#44](https://github.com/kentonium3/rrule-go/issues/44)
