@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-16T12:54:38.743698Z",
+      "decision_id": "01M9ZEPJCQ1X3GN7K49GWCPE5T",
+      "final_answer": "Confirmed with changes (rrule-library lead, 2026-12-16): (1) FR-003 names every slice-valued option, including Byweekday []Weekday; (2) NewRRule's aliasing stays unchanged (O5); document the hazard on Clone or in doc.go, name Clone as the safe path, and pin the aliasing with a test; (3) independence tests use the public surface only (occurrences, String(), OrigOptions contents), not buildRRule's sharing of arg slices, because M1 dedups BY lists into new slices.",
+      "input_key": "requirements_confirmation",
+      "mission_id": "01M9ZEP5RG9210XSXNKCG7F2XJ",
+      "mission_slug": "copy-without-sharing-01M9ZEP5",
+      "opened_by": "cli",
+      "options": [
+        "Confirmed as extracted",
+        "Confirmed with changes",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Brief 18 intake: is the extracted requirement set (FR-001..006, NFR-001..003, C-001..007) right for M4?",
+      "rationale": null,
+      "resolved_at": "2026-12-16T12:55:39.210220Z",
+      "resolved_by": null,
+      "slot_key": "specify.intake.requirements-confirmation",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01M9ZEP5RG9210XSXNKCG7F2XJ",
+  "version": 1
+}

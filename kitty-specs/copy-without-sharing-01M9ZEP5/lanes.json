@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "mission_slug": "copy-without-sharing-01M9ZEP5",
+  "mission_id": "01M9ZEP5RG9210XSXNKCG7F2XJ",
+  "mission_branch": "kitty/mission-copy-without-sharing-01M9ZEP5",
+  "target_branch": "feat/copy-without-sharing",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "clone.go",
+        "clone_bench_test.go",
+        "clone_diff_test.go",
+        "clone_test.go",
+        "doc.go",
+        "docs/issues/18-copy.md",
+        "docs/repro/18-copy/**"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-16T13:07:18.607563+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "c2c796448b35d672b50cf3b387ee3f1ec8cd1c0d"
+}
