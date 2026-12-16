@@ -25,4 +25,12 @@
 // A rule built with NewRRule from another rule's OrigOptions shares that rule's option
 // slices: writing into an element of one changes the other's options and String(), and can
 // change its occurrences. Use RRule.Clone or Set.Clone to derive an independent value.
+//
+// # Time zones
+//
+// Occurrences are computed in the location of DTSTART. Every location from
+// time.LoadLocation and every time.FixedZone is supported. A *time.Location built
+// another way must keep its UTC offset within 24 hours of UTC and change it at most
+// once in any 72 hours. Otherwise a rule with UNTIL can stop early and miss an
+// occurrence at or before UNTIL.
 package rrule
