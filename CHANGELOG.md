@@ -69,7 +69,11 @@ not establish public availability. Future intentions belong in the
 
 - **Mixed numbered and plain weekdays in `BYDAY` now match either entry**
   ([#48](https://github.com/kentonium3/rrule-go/issues/48)). Monthly and yearly rules
-  no longer require a date to satisfy both types of weekday filter.
+  no longer require a date to satisfy both types of weekday filter. For example,
+  `FREQ=MONTHLY;BYDAY=-5MO,TU` returned nothing in a month without a fifth-last
+  Monday; it now returns that month's Tuesdays. Contributed by
+  [@AyushPaul26](https://github.com/AyushPaul26) in
+  [#49](https://github.com/kentonium3/rrule-go/pull/49).
 
 - **UNTIL ends iteration in every time zone**
   ([#46](https://github.com/kentonium3/rrule-go/issues/46)). A rule with UNTIL
