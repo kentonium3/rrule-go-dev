@@ -73,3 +73,24 @@ skips an occurrence at 09:00:00.
 - `BenchmarkCancellation` short cases: B/op and allocs equal to dev main.
 
 Pre-merge review by Codex on the diff.
+
+## Post-plan review (Codex, 2026-12-16; implementer Claude Opus 5.5)
+
+Codex returned NO-GO with two findings. Both are fixed in the implementation.
+
+1. **High: setup scan can't be cancelled.** Moving the reduction into iterator setup adds work that
+   is proportional to the list and that a cancellation can't interrupt.
+   - **Fix:** `evaluationList` charges the stop signal every 1024 values at site `dedupe`. A stop
+     there halts the iterator before the first rebuild. `TestRepeatedListSetupIsCharged` cancels at
+     the second poll and expects no value and `context.Canceled`.
+   - **Storage:** bounded by the range of valid values (at most 749 ints), not by the length of the
+     list. It uses a fixed `seen` array, not a map.
+   - **Exception:** a value no parser or `NewRRule` accepts can only come from a later write. Such a
+     list falls back to `uniqueInts`, so the value is kept as a filter that never matches.
+2. **Low: two FR-009 tests inspected the rule's lists.** `TestDuplicateByValuesCostOneValue` and
+   `TestByeasterOutOfReach` now check the iterator's reduced lists, and check that the rule's own
+   lists are still as given.
+
+**Count:** follows the boundary Codex asked for. Exactly the limit is a count; one more is
+`errCountOverflow`. Both `Count` methods return the helper's result directly. The test runs on
+amd64 and, for this subset, with `GOARCH=386`.
