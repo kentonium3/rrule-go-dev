@@ -67,6 +67,10 @@ not establish public availability. Future intentions belong in the
 
 ### Fixed
 
+- **Mixed numbered and plain weekdays in `BYDAY` now match either entry**
+  ([#48](https://github.com/kentonium3/rrule-go/issues/48)). Monthly and yearly rules
+  no longer require a date to satisfy both types of weekday filter.
+
 - **UNTIL ends iteration in every time zone**
   ([#46](https://github.com/kentonium3/rrule-go/issues/46)). A rule with UNTIL
   whose DTSTART is not in UTC (a TZID, a fixed offset, or a floating or DATE
