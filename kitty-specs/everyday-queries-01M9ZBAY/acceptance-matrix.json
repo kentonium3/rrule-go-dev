@@ -1,0 +1,69 @@
+{
+  "mission_slug": "everyday-queries-01M9ZBAY",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_query_test.go TestQueryAfterNRule, TestQueryAfterNSet, TestQueryAfterNLargeN; differential method:AfterN; docs/issues/16-everyday-queries.md#verification",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T12:41:10.469201+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_query_test.go TestQueryCountRule, TestQueryCountStopsAtCount, TestQueryCountTransitions; differential method:Count form:rule; docs/issues/16-everyday-queries.md#verification",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T12:41:11.630866+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_query_test.go TestQueryCountSet, TestQueryContainsSet; differential method:Count form:set; docs/issues/16-everyday-queries.md#verification",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T12:41:12.812061+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_query_test.go TestQueryCountRule (unbounded), TestQueryRefusesBeforeIterating; differential policy:unbounded with mutant M-u; docs/issues/16-everyday-queries.md#verification",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T12:41:13.967056+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "rrule_query_test.go TestQueryContainsRule, TestQueryContainsSet, TestQueryContainsDateExdate; differential method:Contains; docs/issues/16-everyday-queries.md#verification",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T12:41:15.122102+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "automated_test",
+      "evidence": "additions-only diff; go test ./...; comparator 12 RESULT: PASS against v1.11.1 with overrides; docs/issues/16-everyday-queries.md#verification",
+      "pass_fail": "pass",
+      "verified_by": "claude:claude-opus-5-5:implementer-ivan",
+      "verified_at": "2026-12-16T12:41:16.299008+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    }
+  ],
+  "negative_invariants": []
+}

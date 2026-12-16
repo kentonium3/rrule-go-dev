@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "mission_slug": "everyday-queries-01M9ZBAY",
+  "mission_id": "01M9ZBAY9EFS83B5ETWKFRK7T3",
+  "mission_branch": "kitty/mission-everyday-queries-01M9ZBAY",
+  "target_branch": "feat/everyday-queries",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "docs/issues/16-everyday-queries.md",
+        "docs/repro/16-everyday-queries/**",
+        "rrule.go",
+        "rrule_query_bench_test.go",
+        "rrule_query_test.go",
+        "rruleset.go",
+        "util.go"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-16T12:07:32.841012+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "94002cac7c311f4da536879eb7c27a08fac0badf"
+}

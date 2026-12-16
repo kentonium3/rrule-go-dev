@@ -78,6 +78,10 @@ func (wday *Weekday) Day() int {
 	return wday.weekday
 }
 
+// ErrUnbounded is returned by Count for a schedule with no COUNT or UNTIL, whose
+// occurrences continue to the default horizon, about 290 years after DTSTART.
+var ErrUnbounded = errors.New("schedule has no COUNT or UNTIL")
+
 // Weekdays
 var (
 	MO = Weekday{weekday: 0}
@@ -1424,6 +1428,42 @@ func (r *RRule) Before(dt time.Time, inc bool) time.Time {
 // It is only supported second precision.
 func (r *RRule) After(dt time.Time, inc bool) time.Time {
 	return after(r.Iterator(), dt, inc)
+}
+
+// AfterN returns up to n occurrences after dt, in order, from one walk.
+// The inc keyword defines what happens if dt is an occurrence: with inc == true it is the
+// first one returned. Fewer than n are returned when the rule ends first, and none when
+// n <= 0. Times are compared at second precision, as After does.
+func (r *RRule) AfterN(dt time.Time, n int, inc bool) []time.Time {
+	if n <= 0 {
+		return []time.Time{}
+	}
+	return afterN(r.Iterator(), dt, n, inc)
+}
+
+// Count returns the number of occurrences of the rule without keeping them. The rule must
+// have COUNT or UNTIL; otherwise Count returns 0 and ErrUnbounded at once. Count walks
+// every occurrence, so a rule such as FREQ=SECONDLY with a distant UNTIL takes as long as
+// iterating it. To count under a deadline, iterate and count.
+func (r *RRule) Count() (int, error) {
+	if !r.bounded() {
+		return 0, ErrUnbounded
+	}
+	return countOccurrences(r.Iterator()), nil
+}
+
+// Contains reports whether dt is an occurrence of the rule. Instants are compared at
+// second precision, in any location; a time with a sub-second part is never an occurrence.
+// The walk stops at the first occurrence at or after dt.
+func (r *RRule) Contains(dt time.Time) bool {
+	return isOccurrence(r.Iterator(), dt)
+}
+
+// bounded reports whether iteration ends at COUNT or an explicit UNTIL. With no UNTIL,
+// buildRRule sets until to DTSTART plus the largest Duration, which keeps a sub-second
+// fraction; an explicit UNTIL is truncated to whole seconds, so the two never coincide.
+func (r *RRule) bounded() bool {
+	return r.count > 0 || !r.until.Equal(r.dtstart.Add(time.Duration(1<<63-1)))
 }
 
 // DTStart set a new DTSTART for the rule and recalculates the timeset if needed.

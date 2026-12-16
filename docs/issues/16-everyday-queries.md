@@ -89,3 +89,70 @@ on the exported surface before tasks. Each exported addition needs a plan justif
   time. Skipping ahead would change shared iteration code, which this mission leaves alone.
 - Count on a finite schedule still takes time proportional to its occurrences; a SECONDLY rule
   with a distant UNTIL is finite but slow to count.
+- A rule with COUNT that never reaches it, and no UNTIL, walks to its default horizon; so does
+  `Count` on it, as `All` does. A SECONDLY rule with `BYSETPOS=2` is one: each one-second
+  period has a single instance. Such a rule is bounded by COUNT in name only, so `Count` does
+  not refuse it.
+- `Count` returns `int`. On a 32-bit platform, a finite rule with more than 2³¹−1 occurrences
+  (SECONDLY for about 68 years) would overflow; walking that many takes hours. Not guarded.
+
+## Release step: feature matrix
+
+`docs/features.json` describes the latest public release, so these rows change when the rrulego
+version in it moves to v1.13.0, in the release step (the lead, 2026-12-16). In the Querying
+group, for `rrulego`:
+
+| Feature | Change |
+|---------|--------|
+| Next N occurrences after a time | `"status": "yes"`, `"note": "AfterN(dt, n, inc)"`; remove `"planned": "1.13.0"` |
+| Count occurrences | `"status": "yes"`, `"note": "Count() (int, error)"`; remove `"planned": "1.13.0"` |
+| Membership test | `"status": "yes"`, `"note": "Contains(dt)"`; remove `"planned": "1.13.0"` |
+
+Then regenerate `docs/features.md` with the features tool and check it.
+
+## Verification
+
+Implemented by Claude Opus 5.5 (claude-opus-5-5) on 2026-12-16; each work package reviewed by
+Codex CLI 0.171.0 (gpt-6.1-sol, read-only), a different vendor.
+
+- **Red/green.** `rrule_query_test.go` did not build before the change (`AfterN`, `Count`,
+  `ErrUnbounded` and the helpers undefined) and passes after. It covers each issue on `RRule`
+  and `Set`, the construction paths that decide whether a rule is bounded, the transitions
+  through `Until` and `DTStart`, a COUNT-bounded rule with a distant UNTIL stopping at COUNT, an
+  RDATE and EXDATE on one instant, an RRULE occurrence that is also an RDATE, a DATE EXDATE by
+  `Set.Iterator`'s representation rule, the zero time, a large n without preallocation, one walk
+  by counted iterator steps, and refusal before building a `Set` iterator (checked against a
+  mutant that builds it first).
+- **Differential** (`docs/repro/16-everyday-queries`): 1,192 cases, 605 fixtures and 587
+  random, and 243,321 queries compared with their compositions on v1.12.2. The cases cover every
+  frequency in four DST zones and UTC, COUNT and UNTIL and both, DST gaps and folds (both
+  instants of each folded time), set edges (each removed instant queried) and unbounded
+  schedules. `RESULT: PASS`. Every mutant changed answers in both forms:
+
+  | Mutant | Method | Rule | Set |
+  |--------|--------|------|-----|
+  | M-a: `inc` inverted in `afterN` | AfterN | 33,944 | 35,162 |
+  | M-c: `countOccurrences` one too many | Count | 484 | 574 |
+  | M-m: `isOccurrence` true at the next occurrence | Contains | 9,684 | 10,478 |
+  | M-u: `bounded` always true | unbounded policy | 4 | 4 |
+
+  Thirteen random cases (of 600, seed 16) were left out by name, because v1.12.2 could not list
+  their occurrences in 20 s: rules that never match, without UNTIL or zoned with UNTIL
+  (kentonium3/rrule-go#46).
+- **Benchmarks** (`BenchmarkQueries`, linux/amd64, 10 runs, medians; DAILY in America/New_York,
+  t at the 501st occurrence):
+
+  | Measure | Rule | Set | Bound |
+  |---------|------|-----|-------|
+  | `AfterN(50)` / one walk collecting 50 | 1.018 | 1.046 | ≤ 1.2 |
+  | `AfterN(50)` / 50 `After` calls | 0.021 | 0.022 | ≤ 0.1 |
+  | `Contains` / `After(t, true)` | 0.991 | 0.981 | ≤ 1.1 |
+  | `Count` allocs/op = drain allocs/op, 100 and 10,000 | 4 = 4, 4 = 4 | 160 = 160, 10,062 = 10,062 | equal |
+
+  For the rule, `Count` allocates the same at 100 and 10,000 occurrences, while `len(All())`
+  goes from 12 to 22 allocations and from 8 KB to 977 KB.
+- **Gates.** `go test ./...`, `go test -race ./...`, `go vet ./...`, `gofmt -l .` (empty),
+  the changelog check, and Go 1.16.15 pass. `FuzzIterate` and `FuzzIterateZoned` ran 60 s each.
+  Comparator 12 against v1.11.1 with its overrides: `RESULT: PASS`, no failures, listed changes
+  5, 5, 0, 0, 69 and 68 (conformance, year-0 and content-line corpora, default and lenient),
+  every sensitivity check detected.
