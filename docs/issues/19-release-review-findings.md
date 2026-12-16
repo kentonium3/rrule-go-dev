@@ -1,5 +1,7 @@
 # 19: Findings from the v1.13.0 release review
 
+**Status: merged (rrule-go-dev#33) and released in v1.13.0 on 2026-12-16.**
+
 Kitty-light patch to dev main before v1.13.0 is ported (Kent, 2026-12-16, decision D44: hold
 kentonium3/rrule-go#52 and fix items 1 to 3). Source: CodeRabbit's review of #52.
 

@@ -1,5 +1,7 @@
 # 17: Stop an evaluation in progress
 
+**Status: released in v1.13.0 on 2026-12-16.**
+
 Public issue: [kentonium3/rrule-go#38](https://github.com/kentonium3/rrule-go/issues/38).
 Outcome `rrule-go/v1.13.0`, mission M1, outcome O1 (O5 holds throughout). Vehicle: full
 spec-kitty mission. Golden baseline: v1.12.2. Additive: every existing method and its output

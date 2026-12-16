@@ -1,5 +1,7 @@
 # 18: Copy or revise a rule or set without sharing state
 
+**Status: released in v1.13.0 on 2026-12-16.**
+
 Public issue: [kentonium3/rrule-go#45](https://github.com/kentonium3/rrule-go/issues/45). Outcome
 `rrule-go/v1.13.0`, mission M4, outcome O4 (O5 holds throughout). Vehicle: full spec-kitty mission.
 Golden baseline: v1.12.2. Additive: every existing method and its output stay byte-identical to

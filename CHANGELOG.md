@@ -9,6 +9,8 @@ not establish public availability. Future intentions belong in the
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-16
+
 ### Added
 
 - **Copy a rule or set without sharing state, and revise a copy**
@@ -39,6 +41,7 @@ not establish public availability. Future intentions belong in the
   `After(dt, true).Equal(dt)`, it is never true for the zero time when there
   is no occurrence. On a `Set`, all three follow `All`: RDATEs added, EXDATEs
   removed, each instant once. Existing methods and their output are unchanged.
+
 - **Stop an evaluation in progress with a context**
   ([#38](https://github.com/kentonium3/rrule-go/issues/38)).
   - **`IteratorContext(ctx)`** on `RRule` and `Set` returns an iterator and an
@@ -51,17 +54,17 @@ not establish public availability. Future intentions belong in the
       the context, and nil if the schedule ran out. The outcome is fixed when
       it happens, so a later cancellation can't relabel a finished iteration.
   - **`BetweenContext(ctx, after, before, inc)`** returns what `Between`
-    returns, with a nil error. If `ctx` is done first, it returns the context's
-    error and the values found so far. That list is incomplete, so don't use it
+    returns, with a nil error. If it sees `ctx` done before it finishes, it
+    returns the context's error and the values found so far. That list is incomplete, so don't use it
     as the answer.
   - **When the stop takes effect:** the context is checked after a bounded
     amount of work, not only between occurrences. A stop therefore takes effect
     while a sparse or never-matching rule is still searching, typically within
     a millisecond. In a `Set`, the check also runs while merging RDATEs and
     skipping EXDATEs.
-  - **What a stop does not cover:** building a `Set`'s iterator sorts its RDATE
-    and EXDATE lists before the first check, and `Between` keeps appending
-    values the caller asked for.
+  - **What a stop does not cover:** building a `Set`'s iterator copies and
+    sorts its RDATE and EXDATE lists without checking the context, and
+    `BetweenContext` keeps appending values the caller asked for.
   - **Unchanged:** existing methods and their output.
   - **Performance:** repeated values in a BY list, such as
     `BYYEARDAY=366,366,…`, are now evaluated once. Output is unchanged.
@@ -444,7 +447,8 @@ the module path `github.com/teambition/rrule-go`, the public API, and Go 1.16 su
 
 Earlier history belongs to the [original project](https://github.com/teambition/rrule-go).
 
-[Unreleased]: https://github.com/kentonium3/rrule-go/compare/v1.12.2...main
+[Unreleased]: https://github.com/kentonium3/rrule-go/compare/v1.13.0...main
+[1.13.0]: https://github.com/kentonium3/rrule-go/compare/v1.12.2...v1.13.0
 [1.12.2]: https://github.com/kentonium3/rrule-go/compare/v1.12.1...v1.12.2
 [1.12.1]: https://github.com/kentonium3/rrule-go/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/kentonium3/rrule-go/compare/v1.11.1...v1.12.0
