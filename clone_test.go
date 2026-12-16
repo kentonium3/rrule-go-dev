@@ -1049,12 +1049,19 @@ func TestCloneEdgeCases(t *testing.T) {
 
 // --- T005: structural guard and pinned sharing ---
 
-// cloneFieldPolicy classifies every field of the types Clone copies:
-//   - "value": copied by value; must not be a reference kind;
-//   - "copy": a slice Clone copies into new storage (cap == len);
+// cloneFieldPolicy classifies every field of every package-owned type that
+// TestCloneStructuralGuard reaches from RRule, ROption and Set:
+//   - "value": copied by value; must not be a reference kind, and a struct
+//     value is walked in turn;
+//   - "copy": a slice Clone copies into new storage (cap == len); its
+//     elements are values or shared pointers;
 //   - "options": an ROption that Clone copies with cloneOptions;
 //   - "clone": a *RRule that Set.Clone replaces with its Clone;
-//   - "share": a pointer to immutable data, shared on purpose.
+//   - "share": a pointer Clone shares on purpose; its target type must be in
+//     cloneSharedImmutable, and the guard walks that type as shared.
+//
+// Inside a shared type only "value" and "share" fields are allowed: Clone
+// never copies what a shared pointer reaches.
 var cloneFieldPolicy = map[string]map[string]string{
 	"RRule": {
 		"OrigOptions": "options", "Options": "options",
@@ -1078,6 +1085,33 @@ var cloneFieldPolicy = map[string]map[string]string{
 		"dtstart": "value", "parsedStart": "share", "rrule": "clone",
 		"rdate": "copy", "exdate": "copy", "rdateParsed": "copy", "exdateParsed": "copy",
 	},
+	"Weekday":       {"weekday": "value", "n": "value"},
+	"civilFields":   {"year": "value", "month": "value", "day": "value", "hour": "value", "minute": "value", "second": "value"},
+	"parseMetadata": {"dtstart": "share", "until": "share"},
+	"parsedTime": {
+		"form": "value", "nominal": "value", "location": "share", "snapshot": "value",
+		"hasTZID": "value", "tzid": "value",
+	},
+}
+
+// cloneSharedImmutable lists the types Clone shares by pointer, and why
+// sharing them is safe. A "share" field must point to one of these.
+var cloneSharedImmutable = map[reflect.Type]string{
+	// Built once by the parser. Setters replace ROption.parse and never
+	// write through it (civil_time.go setParsedStart, setParsedUntil).
+	reflect.TypeOf(parseMetadata{}): "parse record",
+	// Built once by the parser. Set.DTStart, Set.RRule and the ROption
+	// setters replace the pointer; nothing writes through it.
+	reflect.TypeOf(parsedTime{}): "parse record",
+	// Go treats a *time.Location as immutable once it is built.
+	reflect.TypeOf(time.Location{}): "time zone",
+}
+
+// cloneExternalValues lists the struct types from other packages that Clone
+// copies by value, and why that copy shares nothing mutable.
+var cloneExternalValues = map[reflect.Type]string{
+	// Its only pointer is an immutable *time.Location.
+	reflect.TypeOf(time.Time{}): "time value",
 }
 
 func isReferenceKind(k reflect.Kind) bool {
@@ -1111,57 +1145,161 @@ func cloneGuardFixture(t *testing.T) *Set {
 	return s
 }
 
-func TestCloneStructuralGuard(t *testing.T) {
-	types := map[string]reflect.Type{
-		"RRule":   reflect.TypeOf(RRule{}),
-		"ROption": reflect.TypeOf(ROption{}),
-		"Set":     reflect.TypeOf(Set{}),
+// cloneGuard walks the types Clone copies, failing on any field or type that
+// cloneFieldPolicy does not classify.
+type cloneGuard struct {
+	t       *testing.T
+	pkg     string
+	visited map[cloneGuardKey]bool
+	reached map[string]bool
+}
+
+type cloneGuardKey struct {
+	typ    reflect.Type
+	shared bool
+}
+
+func (g *cloneGuard) owned(t reflect.Type) bool { return t.PkgPath() == g.pkg }
+
+func (g *cloneGuard) walkStruct(t reflect.Type, path string, shared bool) {
+	if g.visited[cloneGuardKey{t, shared}] {
+		return
 	}
-	for name, typ := range types {
-		policy := cloneFieldPolicy[name]
-		seen := map[string]bool{}
-		for i := 0; i < typ.NumField(); i++ {
-			f := typ.Field(i)
-			seen[f.Name] = true
-			p, ok := policy[f.Name]
-			if !ok {
-				t.Errorf("field %s.%s (%s) is not classified for Clone: decide whether Clone copies "+
-					"or shares it, update clone.go, and add it to cloneFieldPolicy in clone_test.go",
-					name, f.Name, f.Type.Kind())
-				continue
-			}
-			k := f.Type.Kind()
-			switch p {
-			case "value":
-				if isReferenceKind(k) {
-					t.Errorf("field %s.%s is a %s but classified \"value\": a copy would share it; "+
-						"update clone.go and cloneFieldPolicy in clone_test.go", name, f.Name, k)
-				}
-			case "copy":
-				if k != reflect.Slice {
-					t.Errorf("field %s.%s is a %s but classified \"copy\" (slices only)", name, f.Name, k)
-				}
-			case "options":
-				if f.Type != reflect.TypeOf(ROption{}) {
-					t.Errorf("field %s.%s is %s but classified \"options\"", name, f.Name, f.Type)
-				}
-			case "clone":
-				if f.Type != reflect.TypeOf(&RRule{}) {
-					t.Errorf("field %s.%s is %s but classified \"clone\"", name, f.Name, f.Type)
-				}
-			case "share":
-				if k != reflect.Ptr {
-					t.Errorf("field %s.%s is a %s but classified \"share\" (pointers only)", name, f.Name, k)
-				}
-			default:
-				t.Errorf("cloneFieldPolicy[%q][%q] = %q is not a known policy", name, f.Name, p)
-			}
+	g.visited[cloneGuardKey{t, shared}] = true
+	g.reached[t.Name()] = true
+	policy, ok := cloneFieldPolicy[t.Name()]
+	if !ok {
+		g.t.Errorf("type %s (reached at %s) is not classified for Clone: add each of its fields to "+
+			"cloneFieldPolicy in clone_test.go, and update clone.go if Clone must copy any of them",
+			t.Name(), path)
+		return
+	}
+	seen := map[string]bool{}
+	for i := 0; i < t.NumField(); i++ {
+		f := t.Field(i)
+		seen[f.Name] = true
+		where := path + "." + f.Name
+		p, ok := policy[f.Name]
+		if !ok {
+			g.t.Errorf("field %s.%s (%s, reached at %s) is not classified for Clone: decide whether Clone "+
+				"copies or shares it, update clone.go, and add it to cloneFieldPolicy in clone_test.go",
+				t.Name(), f.Name, f.Type.Kind(), where)
+			continue
 		}
-		for field := range policy {
-			if !seen[field] {
-				t.Errorf("cloneFieldPolicy lists %s.%s, which no longer exists: remove it from clone_test.go",
-					name, field)
-			}
+		g.field(t, f, p, where, shared)
+	}
+	for field := range policy {
+		if !seen[field] {
+			g.t.Errorf("cloneFieldPolicy lists %s.%s, which no longer exists: remove it from clone_test.go",
+				t.Name(), field)
+		}
+	}
+}
+
+func (g *cloneGuard) field(owner reflect.Type, f reflect.StructField, p, where string, shared bool) {
+	k := f.Type.Kind()
+	if shared && p != "value" && p != "share" {
+		g.t.Errorf("field %s (%q) is inside %s, which Clone shares, so Clone never copies it: make it a "+
+			"value or a shared immutable pointer, or stop sharing %s in clone.go", where, p, owner.Name(),
+			owner.Name())
+		return
+	}
+	switch p {
+	case "value":
+		if isReferenceKind(k) {
+			g.t.Errorf("field %s is a %s but classified \"value\": a copy would share it; update clone.go "+
+				"and cloneFieldPolicy in clone_test.go", where, k)
+			return
+		}
+		g.value(f.Type, where, shared)
+	case "copy":
+		if k != reflect.Slice {
+			g.t.Errorf("field %s is a %s but classified \"copy\" (slices only)", where, k)
+			return
+		}
+		g.element(f.Type.Elem(), where+"[]", shared)
+	case "options":
+		if f.Type != reflect.TypeOf(ROption{}) {
+			g.t.Errorf("field %s is %s but classified \"options\"", where, f.Type)
+			return
+		}
+		g.walkStruct(f.Type, where, false)
+	case "clone":
+		if f.Type != reflect.TypeOf(&RRule{}) {
+			g.t.Errorf("field %s is %s but classified \"clone\"", where, f.Type)
+			return
+		}
+		g.walkStruct(f.Type.Elem(), where, false)
+	case "share":
+		if k != reflect.Ptr {
+			g.t.Errorf("field %s is a %s but classified \"share\" (pointers only)", where, k)
+			return
+		}
+		g.shared(f.Type.Elem(), where)
+	default:
+		g.t.Errorf("cloneFieldPolicy[%q][%q] = %q is not a known policy", owner.Name(), f.Name, p)
+	}
+}
+
+// value checks a type copied by value.
+func (g *cloneGuard) value(t reflect.Type, where string, shared bool) {
+	switch t.Kind() {
+	case reflect.Struct:
+		if g.owned(t) {
+			g.walkStruct(t, where, shared)
+		} else if _, ok := cloneExternalValues[t]; !ok {
+			g.t.Errorf("%s is a %s, from another package, copied by value: add it to cloneExternalValues in "+
+				"clone_test.go with why the copy shares nothing mutable, or copy it in clone.go", where, t)
+		}
+	case reflect.Array:
+		g.value(t.Elem(), where+"[]", shared)
+	default:
+		if isReferenceKind(t.Kind()) {
+			g.t.Errorf("%s is a %s copied by value: a copy would share it", where, t.Kind())
+		}
+	}
+}
+
+// element checks the element type of a slice Clone copies: the copy holds the
+// same elements, so they must be values or shared immutable pointers.
+func (g *cloneGuard) element(t reflect.Type, where string, shared bool) {
+	if t.Kind() == reflect.Ptr {
+		g.shared(t.Elem(), where)
+		return
+	}
+	if isReferenceKind(t.Kind()) {
+		g.t.Errorf("%s holds %s values: copying the slice would share each element's storage", where, t.Kind())
+		return
+	}
+	g.value(t, where, shared)
+}
+
+// shared checks the target of a pointer Clone shares.
+func (g *cloneGuard) shared(t reflect.Type, where string) {
+	if _, ok := cloneSharedImmutable[t]; !ok {
+		g.t.Errorf("%s points to %s, which Clone shares: add %s to cloneSharedImmutable in clone_test.go "+
+			"with why nothing writes through it, or copy it in clone.go", where, t, t)
+		return
+	}
+	if g.owned(t) && t.Kind() == reflect.Struct {
+		g.walkStruct(t, where, true)
+	}
+}
+
+func TestCloneStructuralGuard(t *testing.T) {
+	g := &cloneGuard{
+		t:       t,
+		pkg:     reflect.TypeOf(RRule{}).PkgPath(),
+		visited: map[cloneGuardKey]bool{},
+		reached: map[string]bool{},
+	}
+	g.walkStruct(reflect.TypeOf(RRule{}), "RRule", false)
+	g.walkStruct(reflect.TypeOf(ROption{}), "ROption", false)
+	g.walkStruct(reflect.TypeOf(Set{}), "Set", false)
+	for name := range cloneFieldPolicy {
+		if !g.reached[name] {
+			t.Errorf("cloneFieldPolicy lists type %s, which Clone no longer reaches: remove it from clone_test.go",
+				name)
 		}
 	}
 

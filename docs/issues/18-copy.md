@@ -119,6 +119,17 @@ on `main` at `9537a8f` with M3 merged.
   boundaries; and clone while four iterators on the original wait at a barrier, and again with
   nothing ordering the two sides (clones taken, changed and iterated while the original's
   iterators run), under `-race`.
+- **Structural guard** (`TestCloneStructuralGuard`). It walks every package-owned type reachable
+  from `RRule`, `ROption` and `Set`: the three types themselves, `Weekday`, `civilFields`, and the
+  parse records `parseMetadata` and `parsedTime`. Every field must be classified. A slice must be
+  copied by Clone. A shared pointer must target a type on an explicit, commented list of
+  shared-immutable types: the parse records and `*time.Location`. Inside a shared type, only
+  values and further shared pointers are allowed. For the lead's review it was shown failing with
+  a slice added to `parsedTime` and a map added to `parseMetadata`, with `parsedTime` taken off
+  the shared list, and with a field of `Weekday` or `civilFields` left out of the policy. Each
+  failure names the field, the path that reaches it and the file to update. All were reverted.
+  A slice or pointer added to `Weekday` or `civilFields` does not build at all, because the package
+  compares those types and builds them from positional literals.
 - **Self-differential** (`TestCloneDifferential`, seed 20261216): 2,000 random parsed cases
   (1,186 sets, 814 rules), DTSTART written UTC 400, floating 413, DATE 376, TZID 408 and through
   a resolver 403; none of the 2,129 generated texts was rejected by the parser, and 129 rules
