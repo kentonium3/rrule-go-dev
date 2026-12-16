@@ -9,6 +9,24 @@ not establish public availability. Future intentions belong in the
 
 ## [Unreleased]
 
+### Added
+
+- **Next N occurrences, count and membership on `RRule` and `Set`**
+  ([#42](https://github.com/kentonium3/rrule-go/issues/42),
+  [#43](https://github.com/kentonium3/rrule-go/issues/43),
+  [#44](https://github.com/kentonium3/rrule-go/issues/44)).
+  `AfterN(dt, n, inc)` returns up to n occurrences after `dt` from one walk,
+  where n calls to `After` walked from the start each time. `Count()` returns
+  the number of occurrences without keeping them, as `len(All())` would; it
+  walks every occurrence. A rule, or a set's RRULE, with neither COUNT nor
+  UNTIL makes it return 0 and the new `ErrUnbounded` at once (test with
+  `errors.Is`); a set without an RRULE is always counted. `Contains(dt)`
+  reports whether `dt` is an occurrence, comparing instants at second
+  precision, and stops at the first occurrence at or after `dt`; unlike
+  `After(dt, true).Equal(dt)`, it is never true for the zero time when there
+  is no occurrence. On a `Set`, all three follow `All`: RDATEs added, EXDATEs
+  removed, each instant once. Existing methods and their output are unchanged.
+
 ### Fixed
 
 - **UNTIL ends iteration in every time zone**
