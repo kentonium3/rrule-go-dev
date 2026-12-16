@@ -131,7 +131,9 @@ The public repo (`kentonium3/rrule-go`, branch `main`) gets only the library cha
    Conventional Commits with `Fixes #5` / `Fixes #6` / `Fixes #7`. Those numbers refer to the
    public repo, so **don't put closing keywords in commits here**: in this repo #5–#7 are different,
    older issues.
-3. Update the "What this fork fixes" section of the public README.
+3. Add the CHANGELOG entries. (Historical: this step once updated a "What this fork fixes" section of
+   the public README. Since 2026-12-16 the README carries no release notes; see
+   [changelog-flow.md](changelog-flow.md).)
 4. Kent signs off on the exact copy. The branch goes up as a PR to the public `main`, which only
    accepts PRs whose four CI jobs pass; there is no bypass. After the merge, tag `v1.8.4` (or
    `v1.9.0`; see above) on the merge commit.

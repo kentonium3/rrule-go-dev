@@ -24,6 +24,13 @@ standard-library-only Go helper. Public tags establish what has shipped.
    describe changes on public main awaiting a release tag. Deferred dev changes
    remain only in dev's Unreleased section.
 
+**Release notes live only in `CHANGELOG.md` and the GitHub release.** The public README has no
+per-release section; it links to the changelog, the releases and MIGRATION.md, and its install
+command uses `@latest`. A release PR doesn't edit the README unless what the README itself
+describes changes, such as the module path, the Go floor, or the project's scope. (Kent,
+2026-12-16: the per-release README sections repeated the changelog, made the README noisy, and
+had already fallen behind it.)
+
 Routine internal changes need no consumer note. Public roadmap items and
 milestones describe intent; they are not implemented or released changelog entries.
 
