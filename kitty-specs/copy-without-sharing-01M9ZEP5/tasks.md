@@ -80,3 +80,6 @@ T010 in parallel; T011 and T012 last.
 
 Risks: an unbounded random case (bounded by plan disposition 2); a mutant that does not compile
 (the runner must report it as an error, not as caught); timing noise in benchmarks.
+
+**Correction (2026-12-16, post-merge review).** The mutant runner command in WP02's independent test omits its required flag; the runner prints usage without it. Run it as
+`go run ./docs/repro/18-copy/main.go -work <scratch dir>` (see `docs/repro/18-copy/README.md`).

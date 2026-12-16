@@ -4,11 +4,11 @@
       "evidence_ref": "cited as context: another v1.13.0 mission owns it (spec C-001)",
       "fr": null,
       "nfr": null,
-      "repo": null,
+      "repo": "kentonium3/rrule-go",
       "sc": null,
       "scope": null,
       "source_file": "spec.md",
-      "title": "<fill at WP-implementation time>",
+      "title": "[Enhancement] Allow callers to stop recurrence generation from inside the iterator",
       "verdict": "not-applicable",
       "wp": null
     },
@@ -16,11 +16,11 @@
       "evidence_ref": "31afb46; clone.go, clone_test.go; reviews/WP01.md",
       "fr": null,
       "nfr": null,
-      "repo": null,
+      "repo": "kentonium3/rrule-go",
       "sc": null,
       "scope": null,
       "source_file": "spec.md",
-      "title": "<fill at WP-implementation time>",
+      "title": "[Enhancement] Copy a rule or set with changes, without sharing state",
       "verdict": "fixed",
       "wp": "WP01"
     }

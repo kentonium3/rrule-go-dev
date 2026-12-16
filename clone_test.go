@@ -876,6 +876,86 @@ func TestCloneWhileIterating(t *testing.T) {
 	})
 }
 
+// TestCloneConcurrentWithIteration overlaps the two sides (NFR-002): while
+// goroutines iterate the original again and again, the test goroutine takes
+// clones, changes them and iterates them. Nothing orders the two, so -race
+// sees the accesses interleave. TestCloneWhileIterating pins the order instead.
+func TestCloneConcurrentWithIteration(t *testing.T) {
+	const k, rounds = 4, 20
+	overlap := func(t *testing.T, iter func() Next, want []time.Time, useClone func()) {
+		t.Helper()
+		stop := make(chan struct{})
+		errs := make(chan string, k)
+		var wg sync.WaitGroup
+		for i := 0; i < k; i++ {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				for {
+					select {
+					case <-stop:
+						return
+					default:
+					}
+					var got []time.Time
+					next := iter()
+					for v, ok := next(); ok; v, ok = next() {
+						got = append(got, v)
+					}
+					if d := timesDiff(want, got); d != "" {
+						errs <- d
+						return
+					}
+				}
+			}()
+		}
+		for i := 0; i < rounds; i++ {
+			useClone()
+		}
+		close(stop)
+		wg.Wait()
+		close(errs)
+		for d := range errs {
+			t.Errorf("an iterator on the original changed: %s", d)
+		}
+	}
+
+	t.Run("rule", func(t *testing.T) {
+		r := cloneFullRule(t)
+		overlap(t, func() Next { return r.Iterator() }, r.All(), func() {
+			cl := r.Clone()
+			pokeAllSlices(&cl.OrigOptions)
+			pokeAllSlices(&cl.Options)
+			cl.DTStart(time.Date(2028, 1, 3, 9, 0, 0, 0, time.UTC))
+			cl.Until(time.Date(2035, 1, 1, 0, 0, 0, 0, time.UTC))
+			next := cl.Iterator()
+			for _, ok := next(); ok; _, ok = next() {
+			}
+		})
+	})
+	t.Run("set", func(t *testing.T) {
+		s := cloneSet(t)
+		loc := s.GetDTStart().Location()
+		other := mustRule(t, "DTSTART:20270201T120000Z\nRRULE:FREQ=DAILY;COUNT=3")
+		overlap(t, func() Next { return s.Iterator() }, s.All(), func() {
+			cl := s.Clone()
+			cl.GetRDate()[0] = time.Date(2027, 2, 9, 9, 0, 0, 0, loc)
+			cl.GetExDate()[0] = time.Date(2027, 1, 4, 9, 0, 0, 0, loc)
+			pokeAllSlices(&cl.GetRRule().OrigOptions)
+			pokeAllSlices(&cl.GetRRule().Options)
+			cl.RDate(time.Date(2027, 2, 10, 9, 0, 0, 0, loc))
+			cl.ExDate(time.Date(2027, 1, 6, 9, 0, 0, 0, loc))
+			cl.DTStart(time.Date(2027, 1, 7, 9, 0, 0, 0, loc))
+			next := cl.Iterator()
+			for _, ok := next(); ok; _, ok = next() {
+			}
+			cl.RRule(other.Clone())
+			cl.SetRDates([]time.Time{time.Date(2027, 3, 1, 9, 0, 0, 0, loc)})
+			cl.SetExDates(nil)
+		})
+	})
+}
+
 func TestCloneEdgeCases(t *testing.T) {
 	t.Run("nil rule", func(t *testing.T) {
 		var r *RRule

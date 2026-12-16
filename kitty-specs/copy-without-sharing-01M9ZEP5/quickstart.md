@@ -42,3 +42,6 @@ go test -run 'Clone|NewRRuleShares' ./...
 go test -race -run Clone ./...
 go run ./docs/repro/18-copy/main.go     # every mutant must FAIL, the tree must PASS
 ```
+
+**Correction (2026-12-16, post-merge review).** The mutant runner command above omits its required flag; the runner prints usage without it. Run it as
+`go run ./docs/repro/18-copy/main.go -work <scratch dir>` (see `docs/repro/18-copy/README.md`).
