@@ -1,0 +1,29 @@
+{
+  "rows": {
+    "#38": {
+      "evidence_ref": "cited as context: another v1.13.0 mission owns it (spec C-001)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<fill at WP-implementation time>",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#45": {
+      "evidence_ref": "31afb46; clone.go, clone_test.go; reviews/WP01.md",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<fill at WP-implementation time>",
+      "verdict": "fixed",
+      "wp": "WP01"
+    }
+  },
+  "schema_version": 1
+}
