@@ -23,12 +23,11 @@ values, plain and numbered BYDAY) were already private copies.
 
 **Fix:**
 - **`buildRRule`:** the five lists alias the option slices again, exactly as in v1.12.2.
-- **`initIterator`:** apply `distinctInts` (and `boundEaster` for BYEASTER) to the five lists. These
-  return their input when there is nothing to remove, which is the usual case, and then the
-  iterator uses `r` as now.
+- **`initIterator`:** `evaluationRule` reduces the five lists with `evaluationList` before the first
+  rebuild. When nothing is removed, the iterator evaluates `r` itself and allocates nothing.
 - **When something is removed:** the iterator points `ii.rrule` at a private copy of the `RRule`
-  struct holding the reduced lists. That's one allocation, only for rules with a repeated or
-  impossible value.
+  struct. The reduced lists are new slices, bounded by the range of valid values. This applies only
+  to rules with a repeated value or a BYEASTER offset that can never apply.
 - **Effect:** evaluation sees the slices as they are when the iterator is built, which is what
   v1.12.2 did for any write made before iteration. Writing during iteration was never safe and
   stays unsupported.
@@ -36,9 +35,13 @@ values, plain and numbered BYDAY) were already private copies.
   never shared.
 
 **Cost:**
-- **Usual case:** five length checks per iterator.
-- **Lists of more than 8 values:** the existing alloc-free scan, once per iterator, not per rule.
+- **Each iterator:** one scan over each non-empty list of these five (a single value outside BYEASTER
+  is skipped), charged every 1024 values. A list that needs no reduction allocates nothing.
 - **The `rIterator` size class:** unchanged. No field is added; the copy hangs off `ii.rrule`.
+- **Measured:** `BenchmarkCancellation`, `BenchmarkIterator`, `BenchmarkSetIterator` and
+  `BenchmarkDSTAnnualBysetpos` against dev main, 6 runs each: B/op and allocs are identical on every
+  case, and the time geomean is -0.5%. The single-case swings, from -12% to +20%, go both ways on
+  rules this change doesn't touch: the binary-layout effect recorded in kentonium3/rrule-go#50.
 
 **Test (red on the candidate, green on the fix):** the reproduction above, for each of the five
 lists, with `String()` and `All()` matching a rule built fresh from the written values. Plus:
@@ -94,3 +97,8 @@ Codex returned NO-GO with two findings. Both are fixed in the implementation.
 **Count:** follows the boundary Codex asked for. Exactly the limit is a count; one more is
 `errCountOverflow`. Both `Count` methods return the helper's result directly. The test runs on
 amd64 and, for this subset, with `GOARCH=386`.
+
+## Pre-merge review (Codex, 2026-12-16)
+
+APPROVE. One low finding: the Cost section still described the plan rather than the
+implementation. It is corrected above.
