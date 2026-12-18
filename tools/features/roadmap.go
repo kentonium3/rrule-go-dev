@@ -90,11 +90,15 @@ func parseMarkdown(src []byte, name string, resolve func(string) (string, error)
 	lines := strings.Split(strings.TrimSuffix(text, "\n"), "\n")
 	var blocks []block
 	var open *block
-	closeOpen := func() {
+	closeOpen := func() error {
 		if open != nil {
+			if open.Kind == "table" && open.RowLines == nil {
+				return unsupported(name, open.Line, "table without a separator row")
+			}
 			blocks = append(blocks, *open)
 			open = nil
 		}
+		return nil
 	}
 	inl := func(s string, n int) ([]inline, error) { return parseInline(s, name, n, resolve) }
 	for i, raw := range lines {
@@ -105,7 +109,9 @@ func parseMarkdown(src []byte, name string, resolve func(string) (string, error)
 			if strings.Contains(raw, "\t") {
 				return nil, unsupported(name, n, "tab")
 			}
-			closeOpen()
+			if err := closeOpen(); err != nil {
+				return nil, err
+			}
 			continue
 		case strings.ContainsRune(raw, '\t'):
 			return nil, unsupported(name, n, "tab")
@@ -130,7 +136,9 @@ func parseMarkdown(src []byte, name string, resolve func(string) (string, error)
 			if m == nil || len(m[1]) > 3 {
 				return nil, unsupported(name, n, "heading (only #, ## and ### followed by a space)")
 			}
-			closeOpen()
+			if err := closeOpen(); err != nil {
+				return nil, err
+			}
 			h, err := inl(m[2], n)
 			if err != nil {
 				return nil, err
@@ -218,7 +226,9 @@ func parseMarkdown(src []byte, name string, resolve func(string) (string, error)
 	if open != nil && open.Kind == "table" && open.RowLines == nil {
 		return nil, unsupported(name, open.Line, "table without a separator row")
 	}
-	closeOpen()
+	if err := closeOpen(); err != nil {
+		return nil, err
+	}
 	return blocks, nil
 }
 
@@ -606,7 +616,7 @@ func loadRoadmap(src []byte, name, root string, doc *Doc) (*roadmap, error) {
 		return nil, fmt.Errorf("%s: the Milestones section has no table", name)
 	}
 	t := ms.Blocks[ti]
-	if strings.Join(t.HeadText, "|") != strings.Join(milestoneCols, "|") {
+	if !equalStrings(t.HeadText, milestoneCols) {
 		return nil, fmt.Errorf("%s:%d: Milestones table header must be %q, got %q", name, t.Line, strings.Join(milestoneCols, " | "), strings.Join(t.HeadText, " | "))
 	}
 	groups := map[string][]Row{}
@@ -709,3 +719,17 @@ func slug(s string) string {
 // ID is the row's anchor on the comparison page. validate checks it is
 // non-empty and unique.
 func (r Row) ID() string { return "f-" + slug(r.Feature) }
+
+// equalStrings compares two string slices element by element, so an
+// escaped pipe inside a header cell cannot stand in for a column boundary.
+func equalStrings(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
+}

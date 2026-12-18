@@ -275,6 +275,8 @@ func TestRoadmapUnsupported(t *testing.T) {
 		{"character reference", "a &amp; b", "character reference"},
 		{"bare URL", "see https://www.rfc-editor.org/", "bare URL"},
 		{"stray bracket", "a [b] c", "["},
+		{"table header closed by a blank line", "| Orphan |\n\nOrdinary paragraph.", "table without a separator row"},
+		{"table header closed by a heading", "| Orphan |\n### Next", "table without a separator row"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			src := strings.Replace(roadmapBase, "## Feedback\n", "## Feedback\n\n"+tc.line+"\n", 1)
@@ -312,6 +314,11 @@ func TestRoadmapMilestones(t *testing.T) {
 			return strings.Replace(s, "| Milestone | Theme | Planned content | Status |", "| Milestone | Theme | Content | Status |", 1)
 		}, []string{"ROADMAP.md:11:", "header"}},
 		{"no Milestones section", func(s string) string { return strings.Replace(s, "## Milestones", "## Plans", 1) }, []string{"Milestones"}},
+		{"escaped pipes in one header cell", func(s string) string {
+			i := strings.Index(s, "| Milestone | Theme | Planned content | Status |")
+			j := strings.Index(s[i:], "\n\n") + i
+			return s[:i] + "| Milestone\\|Theme\\|Planned content\\|Status |\n| --- |\n| [1.14.0](https://github.com/kentonium3/rrule-go/milestone/8) |" + s[j:]
+		}, []string{"ROADMAP.md:11:", "header"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			edited := tc.edit(string(src))
