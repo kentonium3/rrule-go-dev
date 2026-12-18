@@ -23,18 +23,17 @@ port of [python-dateutil](https://github.com/dateutil/dateutil).
 [![License](https://img.shields.io/badge/license-mit-blue.svg)](LICENSE)
 [![Go Reference](https://pkg.go.dev/badge/github.com/kentonium3/rrule-go.svg)](https://pkg.go.dev/github.com/kentonium3/rrule-go)
 
-## Installation and migration
-
-Version v1.9.0 is [released](https://github.com/kentonium3/rrule-go/releases/tag/v1.9.0)
-under module path `github.com/kentonium3/rrule-go`; the package name remains `rrule`.
+## Installation and releases
 
 ```sh
-go get github.com/kentonium3/rrule-go@v1.9.0
+go get github.com/kentonium3/rrule-go@latest
 ```
 
-Existing consumers: read [MIGRATION.md](MIGRATION.md) before changing imports or
-removing an old-path replacement. Coordinate remaining old-path consumers or
-keep the pinned v1.8.3 arrangement until ready.
+Releases, their notes and upgrade steps are published only in the library repository: see its
+[releases](https://github.com/kentonium3/rrule-go/releases),
+[changelog](https://github.com/kentonium3/rrule-go/blob/main/CHANGELOG.md) and
+[migration guide](https://github.com/kentonium3/rrule-go/blob/main/MIGRATION.md). This
+workspace's `CHANGELOG.md` also lists changes developed here and not yet released.
 
 ## Documentation
 
