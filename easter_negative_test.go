@@ -117,9 +117,9 @@ func TestEasterNegativeOtherFrequencies(t *testing.T) {
 				got := r.All()
 				if freq == WEEKLY {
 					// A week that crosses a year boundary may add spill days
-					// from the previous year's mask; drop dates the oracle
-					// can't produce only if they are such spill days.
-					got = withoutSpill(got, want)
+					// from the previous year's mask; only exact spill days
+					// are dropped.
+					got = withoutSpill(got, want, offsets)
 				}
 				if !sameTimes(got, want) {
 					t.Fatalf("%v BYEASTER=%v from %d:\n got %v\nwant %v", freq, offsets, year, got, want)
@@ -138,22 +138,32 @@ func TestEasterNegativeOtherFrequencies(t *testing.T) {
 	}
 }
 
-// withoutSpill drops values in early January that are in the previous year's
-// Easter mask (Easter of year-1 plus an offset reaching into year), keeping
-// every other value so that real differences still fail.
-func withoutSpill(got, want []time.Time) []time.Time {
+// withoutSpill drops only values that are exact spill days: the previous
+// year's Easter plus one of the rule's offsets, landing in the value's own
+// year. Any other unexpected value is kept, so it still fails the comparison.
+func withoutSpill(got, want []time.Time, offsets []int) []time.Time {
 	in := map[int64]bool{}
 	for _, w := range want {
 		in[w.Unix()] = true
 	}
 	var out []time.Time
 	for _, g := range got {
-		if !in[g.Unix()] && g.Month() == time.January && g.Day() <= 7 {
+		if !in[g.Unix()] && isEasterSpill(g, offsets) {
 			continue
 		}
 		out = append(out, g)
 	}
 	return out
+}
+
+func isEasterSpill(t time.Time, offsets []int) bool {
+	prev := easterOracle(t.Year() - 1)
+	for _, off := range offsets {
+		if d := prev.AddDate(0, 0, off); d.Year() == t.Year() && d.Equal(t) {
+			return true
+		}
+	}
+	return false
 }
 
 func TestEasterHelperBoundaries(t *testing.T) {
