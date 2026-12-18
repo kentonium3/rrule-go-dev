@@ -3,30 +3,31 @@
 RFC 5545 is normative in all cases. Preserve exported API signatures; change
 behavior only as required by the RFC within issue acceptance scope, or to prevent
 accepted input panics or hangs. Prove other occurrences and String() output
-byte-identical to the latest public release, v1.12.2, with the golden comparison
-(baseline updated 2026-12-15 after its release; earlier releases each used the
+byte-identical to the latest public release, v1.13.0, with the golden comparison
+(baseline updated 2026-12-18 after its release; earlier releases each used the
 release before them, back to v1.9.0, and before that v1.8.3 plus contributor fix 76c646d). Prefer small root-cause
 fixes, no new dependencies, and state findings' conditions and likelihood.
 Go 1.16 remains the minimum. An exported addition requires plan justification
 and a minor release. Record RFC corrections and changes in spec and release notes.
 
-The current scope is milestone 1.13.0, outcome rrule-go/v1.13.0 (Kent,
-2026-12-15): one minor release once missions M1 to M4 are accepted. M1 stops an
-evaluation in progress (public #38), M2 ends UNTIL scans in every time zone
-without changing any occurrence (#46), M3 adds next N, count and membership
-(#42, #43, #44), and M4 copies or revises a rule or set without sharing state
-(#45). Every addition is exported and justified in its plan; the golden
-comparison against v1.12.2 must pass with no listed differences. Outcome, done
-criteria and dependencies: docs/outcomes/v1.13.0.md; each mission has a brief
-under docs/issues/. Arc: specify, plan, independent post-plan review, tasks,
-analyze, implement/review, accept, consolidate and integrated final review.
-Vikunja adoption is separate; notify the Vikunja lead of acceptance changes.
+The current scope is milestone 1.14.0 (Kent, 2026-12-18): one minor release.
+Its first mission, rdate-period, makes RDATE and EXDATE date-times in a
+daylight-saving gap or fold resolve as RFC 5545 section 3.3.5 requires, as
+DTSTART does (public #58, first work package), and accepts RDATE values of type
+PERIOD (#56), with no exported addition. The golden comparison against v1.13.0
+may differ only in the rows its research lists, each of which must appear. #41
+joins only if research shows a material, byte-identical gain. Later RFC gaps
+follow the 1.x map in ROADMAP.md; 2.0 is unscheduled. Arc: specify, plan,
+independent post-plan review, tasks, analyze, implement/review, accept,
+consolidate and integrated final review. Vikunja adoption is separate; notify
+the Vikunja lead of acceptance changes.
 Released in v1.9.0 (approved by Kent 2026-10-25): private ROption parse
 metadata; signatures and keyed callers remain, but external positional ROption
 literals break and migrate to keyed literals.
 
 Regression tests must fail before fixes. Validate with tests, race tests, vet,
-gofmt, 60 seconds of FuzzIterate and the v1.12.2 golden comparison. Each work
+gofmt, 60 seconds of the mission's fuzz targets and FuzzIterate, and the v1.13.0
+golden comparison. Each work
 package requires different implementer and reviewer models; record both and
 the date. Same-model checks are degraded.
 
@@ -34,9 +35,10 @@ The maintained library is kentonium3/rrule-go, which alone carries release tags,
 issues and contributions. This development repository kentonium3/rrule-go-dev is
 public since 2026-11-17 (private history is kept in a private archive) and holds
 Spec Kitty records and development docs only; never commit content from private
-systems or other private repositories here. Never push upstream. Public posting,
-pushes to the library repo, PRs, tags and releases require Kent's approval of
-exact copy. Messages require explicit authorization.
+systems or other private repositories here. Never push upstream. Copy in
+Kent's own repositories needs no copy review (Kent, 2026-12-15); copy in other
+people's repositories, in forums, or stating a public policy change needs his
+sign-off. Tags and releases follow his merge of the release PR. Messages require explicit authorization.
 Preserve the MIT license and README modified-copy notice.
 
 Use the autonomous D-3 fault protocol: preserve evidence before mutation,
