@@ -56,12 +56,12 @@ Before tagging, also check every document that states the current release or des
 
 - `SECURITY.md` (public): the supported release line, "currently vX.Y.x".
 - `docs/limitations.md`: its version line, and each limit the release removes or adds. Read it against the release's Added and Fixed entries.
-- `ROADMAP.md` (public): the released milestone moves to Released, and the next milestone row is current.
+- `ROADMAP.md` (public): the released milestone moves to Released, and the next milestone row is current. Then run `go run ./tools/features check`: the Milestones table must still match the milestones in `docs/features.json`, and the file must stay in the Markdown subset the roadmap page renders.
 - `MIGRATION.md`: a section for any behavior change that needs caller action.
 - `doc.go` and `docs/usage.md`: statements the release makes false.
 - The dev `README.md`: it carries no version; if it names one, remove it.
 
-The release PR includes the corrections, and the reconciliation PR brings the shared ones (`docs/limitations.md`, `docs/features.*`, `doc.go`, `docs/usage.md`) back to dev byte-identical. (Added 2026-12-18: after v1.13.0, `docs/limitations.md` still described v1.12.0, `SECURITY.md` still named v1.12.x, and the dev README still installed v1.9.0, because this list covered only the changelog and the feature comparison.)
+The release PR includes the corrections, and the reconciliation PR brings the shared ones (`docs/limitations.md`, `docs/features.*`, `doc.go`, `docs/usage.md`) back to dev byte-identical. ROADMAP.md comes back too, so dev's copy matches public and `go run ./tools/features check` passes in both. (Added 2026-12-18: after v1.13.0, `docs/limitations.md` still described v1.12.0, `SECURITY.md` still named v1.12.x, and the dev README still installed v1.9.0, because this list covered only the changelog and the feature comparison.)
 
 Use the extracted body as the GitHub release notes after the normal code gates and
 release approval. The helper and CI validate notes; neither publishes a release.

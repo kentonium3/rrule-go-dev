@@ -5,6 +5,8 @@
 - `docs/features.md`: generated and committed. CI fails if it is stale.
 - The GitHub Pages site (`https://kentonium3.github.io/rrule-go/`): built by `.github/workflows/pages.yml` on public `main` and never committed.
 
+The same tool renders the hand-written `ROADMAP.md` as the site's second page, `roadmap.html`. ROADMAP.md stays the source: edit it by hand, never the page. Each row of its Milestones table becomes a card that lists the comparison rows planned for that milestone.
+
 ## When to update
 
 - A release changes a row. Review the data before tagging, as `changelog-flow.md` says.
@@ -21,6 +23,16 @@ go run ./tools/features html -o /path/to/scratch   # optional local preview
 ```
 
 Change `compared.checked` only after re-running both probes in [tools/features/probe](../../tools/features/probe/README.md). Change `compared.rrulego` only to a released version: the comparison describes what users can install, not unreleased work on dev.
+
+## Roadmap page
+
+After editing ROADMAP.md, run `go run ./tools/features check`. It fails, naming the line, when:
+
+- the file uses Markdown outside the supported subset. Supported: `#`, `##` and `###` headings, paragraphs, `-` lists one level deep, pipe tables with a header and a `---` separator row, `---` rules, `**bold**`, `` `code` ``, `[label](url)` and backslash escapes. Raw HTML, images, nested lists, blockquotes, fenced code, reference links, single `*` or `_` emphasis, `~`, character references and bare URLs are rejected; escape a literal character with `\`.
+- a link is not allowed. Absolute links must be `https`, with no userinfo, port or query, to `github.com` (under `/kentonium3/rrule-go` or `/dateutil/dateutil`), `dateutil.readthedocs.io`, `www.rfc-editor.org` or `kentonium3.github.io` (under `/rrule-go`). Relative links must name a file in the repository, with no `..`, `%` or backslash; the page rewrites them to their `blob/main` URL.
+- the Milestones table does not match `docs/features.json`. Its header must be `Milestone | Theme | Planned content | Status`, each Milestone cell a single `[X.Y.Z](https://github.com/kentonium3/rrule-go/milestone/N)` link, and every milestone in the data needs a row with the same version and number. Titles may differ.
+
+Comparison rows have stable anchors on the page, `#f-` plus the feature name in lower case with other characters as hyphens. The loader rejects two features that give the same anchor. Renaming a feature changes its anchor.
 
 ## Data rules
 
@@ -49,7 +61,8 @@ Settings → Pages → Build and deployment → Source: **GitHub Actions**. The 
 Port these files together, and confirm the public copies match dev:
 
 - `docs/features.json` and `docs/features.md`;
+- `ROADMAP.md`, which the public repository owns: reconcile it between dev and public, so both copies match after either changes, and run `go run ./tools/features check` in both;
 - `tools/features/` (including `probe/`);
 - `.github/workflows/pages.yml`;
 - the three feature steps in `.github/workflows/changelog.yml`;
-- the link in `docs/README.md`, and links in the public README and ROADMAP.
+- the links in `docs/README.md`, and links in the public README and ROADMAP.
