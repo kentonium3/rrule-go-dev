@@ -49,6 +49,13 @@ not establish public availability. Future intentions belong in the
   so the text reads back to the same instant (see
   [docs/limitations.md](docs/limitations.md) for a DATE with a TZID at a
   repeated midnight).
+- **BYEASTER with a DTSTART before year 0**
+  ([#61](https://github.com/kentonium3/rrule-go/issues/61)). A rule with
+  BYEASTER whose DTSTART is in a negative year, which only code can build,
+  panicked with an integer divide by zero when iterated in some years (37 of
+  the years from -1000 to -1), and gave the wrong Easter date in most others.
+  It now uses the proleptic Gregorian Easter of each year. Years 0 to 9999 are
+  unchanged.
 
 ## [1.13.0] - 2026-12-16
 
