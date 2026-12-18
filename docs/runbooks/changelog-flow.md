@@ -52,6 +52,17 @@ go run ./tools/changelog extract -version v1.9.0
 
 Before tagging, review `docs/features.json` against the release: update any row the release changes, move the `rrulego` version and `checked` date forward after re-running the probes, and regenerate (see [the feature comparison runbook](features.md)).
 
+Before tagging, also check every document that states the current release or describes behavior the release changes, in both repositories:
+
+- `SECURITY.md` (public): the supported release line, "currently vX.Y.x".
+- `docs/limitations.md`: its version line, and each limit the release removes or adds. Read it against the release's Added and Fixed entries.
+- `ROADMAP.md` (public): the released milestone moves to Released, and the next milestone row is current.
+- `MIGRATION.md`: a section for any behavior change that needs caller action.
+- `doc.go` and `docs/usage.md`: statements the release makes false.
+- The dev `README.md`: it carries no version; if it names one, remove it.
+
+The release PR includes the corrections, and the reconciliation PR brings the shared ones (`docs/limitations.md`, `docs/features.*`, `doc.go`, `docs/usage.md`) back to dev byte-identical. (Added 2026-12-18: after v1.13.0, `docs/limitations.md` still described v1.12.0, `SECURITY.md` still named v1.12.x, and the dev README still installed v1.9.0, because this list covered only the changelog and the feature comparison.)
+
 Use the extracted body as the GitHub release notes after the normal code gates and
 release approval. The helper and CI validate notes; neither publishes a release.
 Do not create release tags or GitHub releases in dev as part of this flow.
