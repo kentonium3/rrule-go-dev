@@ -43,7 +43,7 @@ The realistic case is a dashboard or calendar view showing next month for a seri
 - **Results are byte-identical** to the full walk for every query: values, locations and `String()` output. The golden comparison against v1.13.0 must show only the differences already listed for v1.14.0.
 - **Rules with COUNT** keep the full walk.
 - **Eligibility must be proven for every accepted location**, including fixed zones with any offset. Where the margin can't be proven, the query falls back to the full walk.
-- **Scope:** `RRule` and `Set` `Between`, `After`, `AfterN` and `Contains`, including the context-taking variants. The context-taking variants keep their cancellation checks, including during positioning.
+- **Scope:** `RRule` and `Set` `Between`, `After`, `AfterN` and `Contains`. These have no context-taking variants; `IteratorContext` starts at DTSTART and is unchanged.
 - **Out of scope:**
   - `Iterator()`, `All()`, `Count()` and `Before`;
   - EXRULE, which is parsed but not evaluated today, and stays so;
