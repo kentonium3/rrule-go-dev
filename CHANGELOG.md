@@ -22,8 +22,9 @@ not establish public availability. Future intentions belong in the
   several. Each period's start is an occurrence, like a date-time RDATE: it is
   merged with the rule's occurrences, appears once, and an equal EXDATE removes
   it. `Set.String()` writes each period back as `RDATE;VALUE=PERIOD`, keeping
-  its duration as written or its end at the same instant, so the text parses
-  back to the same set, with the location exceptions that
+  its duration (sign and digits as written, letters upper-cased) or its end at
+  the same instant, so the text parses back to the same set, with the location
+  exceptions that
   [docs/limitations.md](docs/limitations.md) gives for every RDATE value. A
   period whose end is not after its start, whose duration is zero, negative or
   malformed, or whose start is a DATE is rejected in both modes with an error

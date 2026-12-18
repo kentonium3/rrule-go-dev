@@ -128,7 +128,7 @@ Follow research R-8 and R-8a exactly.
   go test -run=^$ -bench='Parse|SetIterator|SetClone|ParseZonedDates' -benchmem -count=10
   ```
 
-  Run it on v1.13.0 (a worktree at tag v1.13.0 in the public module copy, or the module download) and on the candidate, then compare with benchstat: `/home/kgale/.cache/go-build/fe/fef11f749504bfed488eca2ae52410bf1e5b73cf7365606378363a11e7c96bdc-d/benchstat`.
+  Run it on v1.13.0 (a worktree at tag v1.13.0 in the public module copy, or the module download) and on the candidate, then compare with `benchstat` (golang.org/x/perf/cmd/benchstat).
 - **NFR-001:** allocs/op and B/op are identical for non-PERIOD benchmarks. Time is within ±10%, or the change is not significant.
 - **Record** the table in the WP review notes.
 

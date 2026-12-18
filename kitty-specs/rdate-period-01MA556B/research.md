@@ -98,7 +98,7 @@ All sources were checked on 2026-12-18 against rrule-go-dev main at `db42c84` (l
 ## R-6 Lenient mode and the v1.10.0 contract
 
 - **Decision:** PERIOD parsing is identical in both modes. Invalid periods fail in both.
-- **Rationale:** v1.10.0 rejected every PERIOD value, so Lenient's promise (accept what v1.10.0 accepted) is unaffected, and widening is allowed. The Vikunja lead was given advance notice on 2026-12-18 and has no objection.
+- **Rationale:** v1.10.0 rejected every PERIOD value, so Lenient's promise (accept what v1.10.0 accepted) is unaffected, and widening is allowed.
 
 ## R-7 Prior art
 
