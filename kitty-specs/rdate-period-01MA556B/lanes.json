@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "mission_slug": "rdate-period-01MA556B",
+  "mission_id": "01MA556BD980RGJQGVJPSP12JB",
+  "mission_branch": "kitty/mission-rdate-period-01MA556B",
+  "target_branch": "feat/rdate-period",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "parser.go",
+        "rdate_transition_test.go",
+        "str.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "civil_time.go",
+        "period.go",
+        "period_test.go",
+        "rruleset.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "artifact-rendering",
+        "legacy-cleanup",
+        "tests"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "dates_bench_test.go",
+        "doc.go",
+        "docs/features.json",
+        "docs/features.md",
+        "docs/limitations.md",
+        "docs/repro/12-calendar-text-interop/**",
+        "docs/repro/21-rdate-period/**",
+        "docs/usage.md",
+        "period_fuzz_test.go",
+        "str_contentline_test.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-a",
+        "lane-b"
+      ],
+      "parallel_group": 2
+    }
+  ],
+  "computed_at": "2026-12-18T18:24:17.029270+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "e5389b13cddb220f66618344c6836857a51df61e"
+}

@@ -1,0 +1,32 @@
+{
+ "v1.13.0": [
+  {
+   "id": "cl-e2-rdate",
+   "reason": "#56: RDATE accepts VALUE=PERIOD; v1.13.0 rejected it"
+  },
+  {
+   "id": "cl-58-rdate-ny-gap",
+   "reason": "#58: an RDATE in the New York spring-forward gap uses the offset before the gap"
+  },
+  {
+   "id": "cl-58-rdate-berlin-fold",
+   "reason": "#58: an RDATE in the Berlin fall-back fold is its first occurrence"
+  },
+  {
+   "id": "cl-58-rdate-lord-howe-fold",
+   "reason": "#58: an RDATE in the Lord Howe fall-back fold is its first occurrence"
+  },
+  {
+   "id": "cl-58-exdate-ny-gap",
+   "reason": "#58: an EXDATE in the New York spring-forward gap uses the offset before the gap"
+  },
+  {
+   "id": "cl-58-exdate-berlin-fold",
+   "reason": "#58: an EXDATE in the Berlin fall-back fold is its first occurrence"
+  },
+  {
+   "id": "cl-58-exdate-lord-howe-fold",
+   "reason": "#58: an EXDATE in the Lord Howe fall-back fold is its first occurrence"
+  }
+ ]
+}

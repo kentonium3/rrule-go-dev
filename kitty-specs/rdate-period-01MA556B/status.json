@@ -1,0 +1,121 @@
+{
+  "event_count": 21,
+  "last_event_id": "01MA5AQ1RPJBGDGFFJ7E338SHC",
+  "materialized_at": "2026-12-18T19:40:26.774515+00:00",
+  "mission_number": "13",
+  "mission_slug": "rdate-period-01MA556B",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 3,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "codex:gpt-codex:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA5AQ0FC3DKR4FGFG8V8GYAC",
+      "last_transition_at": "2026-12-18T19:40:25.452147+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (2026-12-18). Red: gap/fold rows fail on 3df7ea4 with 06:30Z/01:30Z/15:15Z/03:30Z; green: full suite, race, vet, gofmt, Go 1.16.15, FuzzIterateZoned 30s; comparator 12 established mode PASS.",
+        "Reviewed by Codex (read-only), 2026-12-18; implementer Claude Opus 5.5. No functional findings: change limited to local DATE-TIME RDATE/EXDATE/StrToDates values via civilFields.explicit; UTC, DATE, DTSTART and UNTIL paths unchanged; tests pin exact instants and lines. Codex's one finding (Claude-Session trailer in the lane commit) does not reach main: consolidate squashes with a generated message; trailer policy is with Kent."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://rdate-period-01MA556B/WP01-gap-fold-resolution/review-cycle-1.md",
+        "reviewer": "codex:gpt-codex:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 3904469,
+      "shell_pid_created_at": "1797618939.16",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done"
+      }
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "codex:gpt-codex:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA5AQ1459R84MCB8NYEPTDH3",
+      "last_transition_at": "2026-12-18T19:40:26.117790+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (2026-12-18), c0c5e60. Red: 9 behaviour tests fail on base with RDATE: unsupported VALUE=PERIOD. Green: suite, race, vet, gofmt, Go 1.16.15, GOARCH=386, FuzzParseContentLines 30s; no exported identifier added; comparator 12 differs only in cl-e2-rdate (override update is WP03). Lead ruling: PT0H1S is rejected per the RFC 5545 section 3.3.6 ABNF; research R-9 listed it wrongly.",
+        "Reviewed by Codex (read-only), 2026-12-18; implementer Claude Opus 5.5. Round 1 REJECT: a PERIOD value with a colon gave a bare 'bad format' (fixed in cb81c7e with two rows red then green). Round 2 APPROVE, no findings; non-PERIOD error order unchanged. Lead ruling recorded: PT0H1S rejected per the RFC 5545 section 3.3.6 ABNF."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://rdate-period-01MA556B/WP02-rdate-period/review-cycle-1.md",
+        "reviewer": "codex:gpt-codex:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 3955522,
+      "shell_pid_created_at": "1797619538.49",
+      "subtasks": {
+        "T005": "done",
+        "T006": "done",
+        "T007": "done",
+        "T008": "done",
+        "T009": "done",
+        "T010": "done",
+        "T011": "done"
+      }
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "codex:gpt-codex:reviewer",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA5AQ1RPJBGDGFFJ7E338SHC",
+      "last_transition_at": "2026-12-18T19:40:26.774515+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (2026-12-18), d68a666. Comparator 12 established mode PASS; strict mode vs v1.13.0 PASS with exactly the 7 listed differences; 3 controls behave. Fuzz 60s x3 PASS. benchstat: allocs and B/op identical everywhere; existing benchmarks within 10%. Lead rulings: BenchmarkParseZonedDates/transition +14% accepted (cost only for values inside a gap or fold, which resolved wrongly before; same path DTSTART uses); 1.14.0 milestone removed from features.json because no row plans for it.",
+        "Reviewed by Codex (read-only), 2026-12-18; implementer Claude Opus 5.5. Round 1 REJECT on one minor finding (the PERIOD usage example did not compile); fixed in 5787a88 and run by the lead (output matches the doc). Round 2 APPROVE. Codex confirmed: strict mode enforces the 7-row list both ways with identical adapters; overrides limited to cl-e2-rdate and the six #58 rows; fuzz assertions meet NFR-003; docs and CHANGELOG match the code, no downstream names or private IDs."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://rdate-period-01MA556B/WP03-evidence-docs/review-cycle-1.md",
+        "reviewer": "codex:gpt-codex:reviewer",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 124816,
+      "shell_pid_created_at": "1797620657.9",
+      "subtasks": {
+        "T012": "done",
+        "T013": "done",
+        "T014": "done",
+        "T015": "done",
+        "T016": "done",
+        "T017": "done",
+        "T018": "done"
+      }
+    }
+  }
+}

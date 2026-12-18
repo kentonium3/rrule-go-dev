@@ -1,0 +1,78 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-18T18:04:41.647174Z",
+      "decision_id": "01MA557Q9FDJET7TDAM656B2AY",
+      "final_answer": "Reject in both modes. Lead decision (Kent delegated requirement calls to the lead, 2026-12-16): the Lenient contract covers what v1.10.0 accepted, and v1.10.0 rejected every PERIOD value, so no stored rule depends on an invalid period being accepted. RFC 5545 \u00a73.3.9: the start MUST be before the end, and the duration is positive.",
+      "input_key": "invalid_period",
+      "mission_id": "01MA556BD980RGJQGVJPSP12JB",
+      "mission_slug": "rdate-period-01MA556B",
+      "opened_by": "cli",
+      "options": [
+        "Reject in both modes",
+        "Accept start in Lenient",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "A period whose end is not after its start, or whose duration is not positive, violates RFC 5545 \u00a73.3.9. Reject it in both default and Lenient parsing, or accept it in Lenient?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T18:04:51.464724Z",
+      "resolved_by": null,
+      "slot_key": "specify.validation.invalid-period",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-18T18:04:42.769069Z",
+      "decision_id": "01MA557RCHDT1QNVGTXW97P9A8",
+      "final_answer": "No new exported API. Lead decision: AGENTS.md rule 3 requires a plan justification for any exported addition, and no caller has asked to read period ends. Periods are kept with the set's private parse metadata so String() writes them back; GetRDate and the iterators return each period's start like any other RDATE. A later issue can add accessors if a user needs the ends.",
+      "input_key": "api_surface",
+      "mission_id": "01MA556BD980RGJQGVJPSP12JB",
+      "mission_slug": "rdate-period-01MA556B",
+      "opened_by": "cli",
+      "options": [
+        "No new exported API",
+        "Export a Period type and accessors",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Does PERIOD support need any exported API, or are periods kept privately so String() writes them back, with existing RDATE accessors returning period starts?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T18:04:52.692188Z",
+      "resolved_by": null,
+      "slot_key": "specify.api.surface",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-18T18:04:43.904734Z",
+      "decision_id": "01MA557SG0VFEZ3Y9S99ZAYWTG",
+      "final_answer": "RDATE in set text only. Lead decision: RFC 5545 allows PERIOD only for RDATE (EXDATE takes DATE-TIME or DATE), and StrToDates and StrToDatesInLoc return bare times for RDATE and EXDATE alike, so they could not keep an end and would let a PERIOD EXDATE through. They keep rejecting PERIOD, as does EXDATE.",
+      "input_key": "other_entry_points",
+      "mission_id": "01MA556BD980RGJQGVJPSP12JB",
+      "mission_slug": "rdate-period-01MA556B",
+      "opened_by": "cli",
+      "options": [
+        "RDATE in set text only",
+        "Also StrToDates",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Which entry points accept PERIOD: only RDATE lines in rule-set text, or also StrToDates, StrToDatesInLoc and EXDATE?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T18:04:53.867525Z",
+      "resolved_by": null,
+      "slot_key": "specify.scope.other-entry-points",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01MA556BD980RGJQGVJPSP12JB",
+  "version": 1
+}

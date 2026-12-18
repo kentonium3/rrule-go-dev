@@ -1,0 +1,17 @@
+# #56 RDATE values of type PERIOD
+explicit end: occurrences          error: RDATE: unsupported VALUE=PERIOD  [WRONG, want 2026-01-01T09:00:00Z,2026-01-08T09:00:00Z,2026-01-10T09:00:00Z]
+explicit end: String()               [WRONG, want DTSTART:20260101T090000Z\nRRULE:FREQ=WEEKLY;COUNT=2\nRDATE;VALUE=PERIOD:20260110T090000Z/20260110T100000Z]
+duration: occurrences              error: RDATE: unsupported VALUE=PERIOD  [WRONG, want 2026-01-01T09:00:00Z,2026-01-08T09:00:00Z,2026-01-10T09:00:00Z]
+duration: String()                   [WRONG, want DTSTART:20260101T090000Z\nRRULE:FREQ=WEEKLY;COUNT=2\nRDATE;VALUE=PERIOD:20260110T090000Z/PT1H]
+TZID start: occurrences            error: RDATE: unsupported VALUE=PERIOD  [WRONG, want 2026-01-01T09:00:00Z,2026-01-08T09:00:00Z,2026-01-10T08:00:00Z]
+reversed period: rejected          error: RDATE: unsupported VALUE=PERIOD  [WRONG, want error: RDATE: period end is not after its start: "20260110T100000Z/20260110T090000Z"]
+EXDATE PERIOD: still rejected      error: EXDATE: unsupported VALUE=PERIOD  [ok]
+
+# #58 date-times in a daylight-saving gap or fold (RFC 5545 section 3.3.5)
+New York gap 02:30 RDATE           2026-03-08T06:30:00Z  [WRONG, want 2026-03-08T07:30:00Z]
+Berlin fold 02:30 RDATE            2026-10-25T01:30:00Z  [WRONG, want 2026-10-25T00:30:00Z]
+Lord Howe fold 01:45 RDATE         2026-04-04T15:15:00Z  [WRONG, want 2026-04-04T14:45:00Z]
+Berlin fold 02:30 EXDATE           2026-10-25T00:30:00Z,2026-10-25T02:30:00Z  [WRONG, want 2026-10-25T01:30:00Z,2026-10-25T02:30:00Z]
+New York gap StrToDatesInLoc       2026-03-08T06:30:00Z  [WRONG, want 2026-03-08T07:30:00Z]
+RESULT: FAIL
+exit status 1

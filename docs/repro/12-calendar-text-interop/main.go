@@ -2,11 +2,13 @@
 // +build ignore
 
 // Golden comparison for the calendar-text interoperability change (public
-// milestone v1.12.0). Run it from the candidate tree:
+// milestone v1.12.0), with a strict mode added for v1.14.0. Run it from the
+// candidate tree:
 //
 //	go run ./docs/repro/12-calendar-text-interop/main.go -baseline-tree "$BASE" -work "$WORK"
 //
-// where $BASE is a writable copy of the v1.11.1 module source (README.md). It
+// where $BASE is a writable copy of the v1.11.1 module source (README.md). In
+// this established mode it
 //
 //  1. builds the unchanged 09 driver (driver/main.go with parse_default.go, then
 //     with parse_lenient.go) against v1.11.1; for the candidate, it copies
@@ -22,6 +24,20 @@
 //
 // It exits non-zero if any row breaks a rule, an override is unused, or any
 // doctoring goes undetected.
+//
+// Strict mode compares the candidate with a later release built the same way:
+//
+//	go run ./docs/repro/12-calendar-text-interop/main.go -strict -baseline-version v1.13.0 \
+//	    -baseline-tree "$BASE" -work "$WORK"
+//
+// Both sides use the candidate's driver/main.go with parse_resolver_*.go
+// (default, Lenient and resolver), and no override applies. The rows that may
+// differ are listed explicitly: by default the entry for -baseline-version in
+// strict-expected.json, or a comma-separated -expect list ("none" for an empty
+// list). Every listed row must differ from the baseline in both modes, and no
+// other row may differ. Setting PC12_STRICT_DOCTOR=occurrence or =string
+// doctors one unlisted row of the candidate output before the comparison, so
+// the control run must fail.
 package main
 
 import (
@@ -35,6 +51,9 @@ import (
 	"sort"
 	"strings"
 )
+
+// baseLabel names the baseline in failure messages.
+var baseLabel = "v1.11.1"
 
 const (
 	here   = "docs/repro/12-calendar-text-interop"
@@ -166,13 +185,13 @@ func expected(b row, base []row, ov override) (row, error) {
 func compare(mode string, base, cand []row, ovs map[string]override) (failures []string, used map[string]bool) {
 	used = map[string]bool{}
 	if len(base) == 0 || len(base) != len(cand) {
-		return []string{fmt.Sprintf("%s: row count mismatch: v1.11.1=%d candidate=%d", mode, len(base), len(cand))}, used
+		return []string{fmt.Sprintf("%s: row count mismatch: %s=%d candidate=%d", mode, baseLabel, len(base), len(cand))}, used
 	}
 	for i := range base {
 		b, c := base[i], cand[i]
 		fail := func(format string, args ...interface{}) {
-			failures = append(failures, fmt.Sprintf("%s %s: %s\n    v1.11.1   = %s\n    candidate = %s",
-				mode, b.ID, fmt.Sprintf(format, args...), canonical(b), canonical(c)))
+			failures = append(failures, fmt.Sprintf("%s %s: %s\n    %-9s = %s\n    candidate = %s",
+				mode, b.ID, fmt.Sprintf(format, args...), baseLabel, canonical(b), canonical(c)))
 		}
 		if b.ID != c.ID {
 			fail("row ID/order mismatch (candidate %s)", c.ID)
@@ -195,10 +214,41 @@ func compare(mode string, base, cand []row, ovs map[string]override) (failures [
 			fail("override row differs from its expected result\n    expected  = %s", canonical(exp))
 		}
 		if canonical(b) == canonical(c) {
-			fail("override row: identical to v1.11.1, so the listed change did not happen")
+			fail("override row: identical to %s, so the listed change did not happen", baseLabel)
 		}
 	}
 	return failures, used
+}
+
+// compareStrict applies no override: a row in expect must differ from the
+// baseline, and every other row must be identical. It returns one line per
+// rule broken, and the listed rows that differed.
+func compareStrict(mode string, base, cand []row, expect map[string]bool) (failures []string, differed map[string]bool) {
+	differed = map[string]bool{}
+	if len(base) == 0 || len(base) != len(cand) {
+		return []string{fmt.Sprintf("%s: row count mismatch: %s=%d candidate=%d", mode, baseLabel, len(base), len(cand))}, differed
+	}
+	for i := range base {
+		b, c := base[i], cand[i]
+		fail := func(format string, args ...interface{}) {
+			failures = append(failures, fmt.Sprintf("%s %s: %s\n    %-9s = %s\n    candidate = %s",
+				mode, b.ID, fmt.Sprintf(format, args...), baseLabel, canonical(b), canonical(c)))
+		}
+		if b.ID != c.ID {
+			fail("row ID/order mismatch (candidate %s)", c.ID)
+			continue
+		}
+		same := canonical(b) == canonical(c)
+		switch {
+		case expect[b.ID] && same:
+			fail("listed row is identical to %s, so the expected difference did not happen", baseLabel)
+		case expect[b.ID]:
+			differed[b.ID] = true
+		case !same:
+			fail("unlisted difference")
+		}
+	}
+	return failures, differed
 }
 
 func clone(rows []row) []row {
@@ -227,8 +277,11 @@ func copyFile(src, dst string) {
 }
 
 func main() {
-	baseTree := flag.String("baseline-tree", "", "writable copy of the v1.11.1 module source")
+	baseTree := flag.String("baseline-tree", "", "writable copy of the baseline module source (v1.11.1 unless -strict)")
 	work := flag.String("work", "", "scratch directory for binaries and outputs")
+	strict := flag.Bool("strict", false, "compare with -baseline-version built with the candidate's adapters, without overrides")
+	baseVersion := flag.String("baseline-version", "", "strict mode: the baseline's version, which selects its list in strict-expected.json")
+	expectFlag := flag.String("expect", "", `strict mode: comma-separated row IDs expected to differ, or "none"; default: strict-expected.json`)
 	flag.Parse()
 	if *baseTree == "" || *work == "" {
 		must(fmt.Errorf("-baseline-tree and -work are required"))
@@ -236,6 +289,17 @@ func main() {
 	cwd, err := os.Getwd()
 	must(err)
 	d := filepath.Join(cwd, driver)
+	if *strict {
+		if *baseVersion == "" {
+			must(fmt.Errorf("-strict needs -baseline-version"))
+		}
+		baseLabel = *baseVersion
+		runStrict(cwd, d, *baseTree, *work, *expectFlag)
+		return
+	}
+	if *baseVersion != "" && *baseVersion != "v1.11.1" {
+		must(fmt.Errorf("without -strict the baseline is v1.11.1"))
+	}
 
 	// The candidate build directory sits inside the candidate module so the
 	// driver imports the candidate; a leading underscore keeps ./... away.
@@ -361,6 +425,163 @@ func main() {
 			failed = true
 		}
 	}
+	if failed {
+		fmt.Println("RESULT: FAIL")
+		os.Exit(1)
+	}
+	fmt.Println("RESULT: PASS")
+}
+
+// buildAdapters builds the driver with each mode's resolver adapter against
+// the module at tree, from a build directory inside it (a leading underscore
+// keeps ./... away), and returns the binaries by mode.
+func buildAdapters(cwd, d, tree, dir, work, prefix string) map[string]string {
+	must(os.MkdirAll(dir, 0o755))
+	defer os.RemoveAll(dir)
+	copyFile(filepath.Join(d, "main.go"), filepath.Join(dir, "main.go"))
+	bins := map[string]string{}
+	for _, mode := range modes {
+		bins[mode] = filepath.Join(work, prefix+"-"+mode)
+		resolverFile := filepath.Join(dir, "parse_resolver_"+mode+".go")
+		copyFile(filepath.Join(cwd, here, "parse_resolver_"+mode+".go"), resolverFile)
+		build(tree, bins[mode], filepath.Join(dir, "main.go"), resolverFile)
+		must(os.Remove(resolverFile))
+	}
+	return bins
+}
+
+// strictExpected reads the rows expected to differ from the baseline: the
+// -expect list, or the baseline version's entry in strict-expected.json.
+func strictExpected(expectFlag string) map[string]bool {
+	expect := map[string]bool{}
+	switch expectFlag {
+	case "none":
+		return expect
+	case "":
+		var f map[string][]struct {
+			ID     string `json:"id"`
+			Reason string `json:"reason"`
+		}
+		b, err := ioutil.ReadFile(filepath.Join(here, "strict-expected.json"))
+		must(err)
+		must(json.Unmarshal(b, &f))
+		list, ok := f[baseLabel]
+		if !ok {
+			must(fmt.Errorf("strict-expected.json has no list for %s", baseLabel))
+		}
+		for _, e := range list {
+			if strings.TrimSpace(e.Reason) == "" {
+				must(fmt.Errorf("expected difference %s has no reason", e.ID))
+			}
+			expect[e.ID] = true
+		}
+	default:
+		for _, id := range strings.Split(expectFlag, ",") {
+			expect[strings.TrimSpace(id)] = true
+		}
+	}
+	return expect
+}
+
+func runStrict(cwd, d, baseTree, work, expectFlag string) {
+	expect := strictExpected(expectFlag)
+	base := buildAdapters(cwd, d, baseTree, filepath.Join(baseTree, "_pc12strict"), work, "baseline")
+	cand := buildAdapters(cwd, d, cwd, filepath.Join(cwd, here, "_build"), work, "candidate")
+	doctor := os.Getenv("PC12_STRICT_DOCTOR")
+
+	type result struct {
+		mode, corpus string
+		base, cand   []row
+	}
+	var results []result
+	failed := false
+	differedAll := map[string]bool{}
+	for _, c := range corpora {
+		for _, mode := range modes {
+			b := run(base[mode], filepath.Join(cwd, c.path), filepath.Join(work, c.name+"-baseline-"+mode+".json"))
+			k := run(cand[mode], filepath.Join(cwd, c.path), filepath.Join(work, c.name+"-candidate-"+mode+".json"))
+			if c.name == "corpus-content-lines" && mode == "default" {
+				switch doctor {
+				case "":
+				case "occurrence":
+					k[find(k, "cl-control-set")].Occurrences[0] = "1999-01-01T00:00:00Z"
+				case "string":
+					k[find(k, "cl-control-set")].String += "\nRDATE:20990101T000000Z"
+				default:
+					must(fmt.Errorf("PC12_STRICT_DOCTOR must be occurrence or string"))
+				}
+			}
+			results = append(results, result{mode, c.name, b, k})
+			failures, differed := compareStrict(mode, b, k, expect)
+			var ids []string
+			for id := range differed {
+				differedAll[mode+" "+id] = true
+				ids = append(ids, id)
+			}
+			sort.Strings(ids)
+			fmt.Printf("%-22s %-8s rows=%-4d expected-differences=%-3d failures=%d\n", c.name, mode, len(b), len(differed), len(failures))
+			for _, id := range ids {
+				i := find(b, id)
+				fmt.Printf("  differs %s\n    %-9s = %s\n    candidate = %s\n", id, baseLabel, canonical(b[i]), canonical(k[i]))
+			}
+			for _, f := range failures {
+				fmt.Println("  FAIL", f)
+				failed = true
+			}
+		}
+	}
+	var missing []string
+	for id := range expect {
+		for _, mode := range modes {
+			if !differedAll[mode+" "+id] {
+				missing = append(missing, fmt.Sprintf("expected difference %s did not appear in %s output", id, mode))
+			}
+		}
+	}
+	sort.Strings(missing)
+	for _, m := range missing {
+		fmt.Println("  FAIL", m)
+		failed = true
+	}
+
+	// Sensitivity: each doctored candidate output must produce a failure.
+	var cl result
+	for _, r := range results {
+		if r.corpus == "corpus-content-lines" && r.mode == "default" {
+			cl = r
+		}
+	}
+	doctorings := []struct {
+		name   string
+		doctor func([]row)
+	}{
+		{"unlisted row occurrence", func(rs []row) { rs[find(rs, "cl-control-set")].Occurrences[0] = "1999-01-01T00:00:00Z" }},
+		{"unlisted row String()", func(rs []row) { rs[find(rs, "cl-control-set")].String += "\nRDATE:20990101T000000Z" }},
+		{"unlisted row error", func(rs []row) { rs[find(rs, "cl-control-set")].Error = "doctored" }},
+	}
+	var listed []string
+	for id := range expect {
+		listed = append(listed, id)
+	}
+	sort.Strings(listed)
+	if len(listed) > 0 {
+		id := listed[0]
+		doctorings = append(doctorings, struct {
+			name   string
+			doctor func([]row)
+		}{"listed row as baseline", func(rs []row) { i := find(rs, id); rs[i] = cl.base[i] }})
+	}
+	for _, dr := range doctorings {
+		k := clone(cl.cand)
+		dr.doctor(k)
+		failures, _ := compareStrict(cl.mode, cl.base, k, expect)
+		detected := len(failures) > 0
+		fmt.Printf("sensitivity %-30s detected=%v\n", dr.name, detected)
+		if !detected {
+			failed = true
+		}
+	}
+	fmt.Printf("strict: baseline %s, %d rows listed as expected differences\n", baseLabel, len(expect))
 	if failed {
 		fmt.Println("RESULT: FAIL")
 		os.Exit(1)
