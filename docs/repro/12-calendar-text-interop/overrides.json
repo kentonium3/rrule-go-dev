@@ -7,8 +7,13 @@
   },
   {
    "id": "cl-e2-rdate",
-   "reason": "data model E-2: a VALUE other than DATE or DATE-TIME names its property and the value as written (rejected before with other text)",
-   "expected_error": "RDATE: unsupported VALUE=PERIOD"
+   "reason": "v1.14.0 (#56): RDATE accepts VALUE=PERIOD (RFC 5545 sections 3.3.9 and 3.8.5.2); the period's start is the occurrence, and String() writes the period back. v1.13.0 rejected it with RDATE: unsupported VALUE=PERIOD",
+   "expected_error": "",
+   "expected_string": "DTSTART:20260101T090000Z\nRDATE;VALUE=PERIOD:20260105T090000Z/20260105T100000Z",
+   "expected_occurrences": [
+    "2026-01-05T09:00:00Z"
+   ],
+   "expected_exhausted": true
   },
   {
    "id": "cl-e2-exdate",
@@ -607,6 +612,53 @@
     "2029-05-14T00:00:00Z"
    ],
    "expected_exhausted": true
+  },
+  {
+   "id": "cl-58-rdate-ny-gap",
+   "reason": "v1.14.0 (#58): RFC 5545 section 3.3.5 with Erratum 4271, as DTSTART: a local time in the New York spring-forward gap uses the offset before the gap (02:30 EST, 07:30Z, written back as 03:30 EDT); v1.11.1 to v1.13.0 resolved it to 06:30Z",
+   "expected_string": "DTSTART:20260101T120000Z\nRDATE;TZID=America/New_York:20260308T033000",
+   "expected_occurrences": [
+    "2026-03-08T07:30:00Z"
+   ]
+  },
+  {
+   "id": "cl-58-rdate-berlin-fold",
+   "reason": "v1.14.0 (#58): RFC 5545 section 3.3.5, as DTSTART: Europe/Berlin 02:30 on 2026-10-25 occurs twice in the fall-back fold and is its first occurrence (00:30Z); v1.11.1 to v1.13.0 resolved it to the second (01:30Z)",
+   "expected_occurrences": [
+    "2026-10-25T00:30:00Z"
+   ]
+  },
+  {
+   "id": "cl-58-rdate-lord-howe-fold",
+   "reason": "v1.14.0 (#58): RFC 5545 section 3.3.5, as DTSTART: Australia/Lord_Howe 01:45 on 2026-04-05 occurs twice in the fall-back fold and is its first occurrence (14:45Z on 2026-04-04); v1.11.1 to v1.13.0 resolved it to the second (15:15Z)",
+   "expected_occurrences": [
+    "2026-04-04T14:45:00Z"
+   ]
+  },
+  {
+   "id": "cl-58-exdate-ny-gap",
+   "reason": "v1.14.0 (#58): RFC 5545 section 3.3.5 with Erratum 4271, as DTSTART: a local time in the New York spring-forward gap uses the offset before the gap (02:30 EST, 07:30Z, written back as 03:30 EDT); v1.11.1 to v1.13.0 resolved it to 06:30Z; the EXDATE now removes the 07:30Z occurrence",
+   "expected_string": "DTSTART:20260308T063000Z\nRRULE:FREQ=HOURLY;COUNT=3\nEXDATE;TZID=America/New_York:20260308T033000",
+   "expected_occurrences": [
+    "2026-03-08T06:30:00Z",
+    "2026-03-08T08:30:00Z"
+   ]
+  },
+  {
+   "id": "cl-58-exdate-berlin-fold",
+   "reason": "v1.14.0 (#58): RFC 5545 section 3.3.5, as DTSTART: Europe/Berlin 02:30 on 2026-10-25 occurs twice in the fall-back fold and is its first occurrence (00:30Z); v1.11.1 to v1.13.0 resolved it to the second (01:30Z); the EXDATE now removes the 00:30Z occurrence",
+   "expected_occurrences": [
+    "2026-10-25T01:30:00Z",
+    "2026-10-25T02:30:00Z"
+   ]
+  },
+  {
+   "id": "cl-58-exdate-lord-howe-fold",
+   "reason": "v1.14.0 (#58): RFC 5545 section 3.3.5, as DTSTART: Australia/Lord_Howe 01:45 on 2026-04-05 occurs twice in the fall-back fold and is its first occurrence (14:45Z on 2026-04-04); v1.11.1 to v1.13.0 resolved it to the second (15:15Z); the EXDATE now removes the 14:45Z occurrence",
+   "expected_occurrences": [
+    "2026-04-04T15:15:00Z",
+    "2026-04-04T15:45:00Z"
+   ]
   }
  ]
 }

@@ -1,0 +1,49 @@
+{
+  "accept_commit": "92f97efed05ec460d07901e8f13932e27a5140b3",
+  "acceptance_history": [
+    {
+      "accept_commit": "92f97efed05ec460d07901e8f13932e27a5140b3",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-18T19:40:16.471643+00:00",
+      "accepted_by": "kgale",
+      "accepted_from_commit": "40f6770495b4a29d3d04761574731427abb1c7d1"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-18T19:40:16.471643+00:00",
+  "accepted_by": "kgale",
+  "accepted_from_commit": "40f6770495b4a29d3d04761574731427abb1c7d1",
+  "contracts": "none",
+  "contracts_rationale": "The mission adds no interface: no exported identifier, endpoint or schema. It changes how existing rule-set text is parsed and written.",
+  "coordination_branch": "kitty/mission-rdate-period-01MA556B",
+  "create_return_branch": "feat/rdate-period",
+  "created_at": "2026-12-18T18:03:56.750835+00:00",
+  "flattened": false,
+  "friendly_name": "RDATE values of type PERIOD",
+  "mid8": "01MA556B",
+  "mission_base_sha": "db42c84502d7a59763d50af9fe00c5efbc2eaa36",
+  "mission_branch": "kitty/mission-rdate-period-01MA556B",
+  "mission_id": "01MA556BD980RGJQGVJPSP12JB",
+  "mission_number": 13,
+  "mission_slug": "rdate-period-01MA556B",
+  "mission_type": "software-dev",
+  "pr_bound": true,
+  "purpose_context": "RFC 5545 allows an RDATE to list periods (a start and an end, or a start and a duration). rrule-go v1.13.0 rejects the whole set when one appears, so a calendar feed using that form loses the event. Each period's start becomes an occurrence, and the set writes the periods back as PERIOD text. Public issue kentonium3/rrule-go#56, milestone 1.14.0.",
+  "purpose_tldr": "Accept RDATE values of type PERIOD, as RFC 5545 requires, so calendar text that uses them no longer fails to parse.",
+  "slug": "rdate-period-01MA556B",
+  "status_phase": "1",
+  "target_branch": "feat/rdate-period",
+  "topology": "lanes_with_coord",
+  "topology_decision": {
+    "code_lane_count": 3,
+    "from": "single_branch",
+    "rule": "lanes_with_coord",
+    "target_protected": false,
+    "to": "lanes_with_coord",
+    "wp_count": 3
+  },
+  "topology_settled": true,
+  "topology_source": "default",
+  "vcs": "git",
+  "vcs_locked_at": "2026-12-18T18:35:41.525680+00:00"
+}

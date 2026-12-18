@@ -1,7 +1,7 @@
 {
  "baseline": "v1.11.1",
  "provenance": {
-  "note": "Content-line, resolver, DATE-value and RFC-rule rows for v1.12.0 (calendar-text interoperability). Expected results are in overrides.json, written by hand; same_as names an equivalent control row. Rows with source ascii-case-fold were added for v1.12.1 (ASCII-only case folding; RRULE without a colon)."
+  "note": "Content-line, resolver, DATE-value and RFC-rule rows for v1.12.0 (calendar-text interoperability). Expected results are in overrides.json, written by hand; same_as names an equivalent control row. Rows with source ascii-case-fold were added for v1.12.1 (ASCII-only case folding; RRULE without a colon). Rows with source rdate-transition were added for v1.14.0 (kentonium3/rrule-go#58): RDATE and EXDATE date-times in a daylight-saving gap or fold."
  },
  "cases": [
   {
@@ -506,6 +506,42 @@
    "id": "nocolon-nested-lower-set",
    "source": "ascii-case-fold",
    "rule": "DTSTART:20270101T090000Z\nRRULE:rrule;freq=daily;count=2",
+   "set": true
+  },
+  {
+   "id": "cl-58-rdate-ny-gap",
+   "source": "rdate-transition",
+   "rule": "DTSTART:20260101T120000Z\nRDATE;TZID=America/New_York:20260308T023000",
+   "set": true
+  },
+  {
+   "id": "cl-58-rdate-berlin-fold",
+   "source": "rdate-transition",
+   "rule": "DTSTART:20260101T120000Z\nRDATE;TZID=Europe/Berlin:20261025T023000",
+   "set": true
+  },
+  {
+   "id": "cl-58-rdate-lord-howe-fold",
+   "source": "rdate-transition",
+   "rule": "DTSTART:20260101T120000Z\nRDATE;TZID=Australia/Lord_Howe:20260405T014500",
+   "set": true
+  },
+  {
+   "id": "cl-58-exdate-ny-gap",
+   "source": "rdate-transition",
+   "rule": "DTSTART:20260308T063000Z\nRRULE:FREQ=HOURLY;COUNT=3\nEXDATE;TZID=America/New_York:20260308T023000",
+   "set": true
+  },
+  {
+   "id": "cl-58-exdate-berlin-fold",
+   "source": "rdate-transition",
+   "rule": "DTSTART:20261025T003000Z\nRRULE:FREQ=HOURLY;COUNT=3\nEXDATE;TZID=Europe/Berlin:20261025T023000",
+   "set": true
+  },
+  {
+   "id": "cl-58-exdate-lord-howe-fold",
+   "source": "rdate-transition",
+   "rule": "DTSTART:20260404T144500Z\nRRULE:FREQ=MINUTELY;INTERVAL=30;COUNT=3\nEXDATE;TZID=Australia/Lord_Howe:20260405T014500",
    "set": true
   }
  ]

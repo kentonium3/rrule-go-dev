@@ -1,4 +1,4 @@
-# 12-calendar-text-interop: golden comparison against v1.11.1
+# 12-calendar-text-interop: golden comparison against v1.11.1, and strict mode
 
 Milestone v1.12.0: content lines as calendar clients write them (CRLF and bare-CR line
 endings, folds, lower-case names and values, parameters, quoted values), a hook that resolves
@@ -7,7 +7,8 @@ time parts on a DATE DTSTART and for BYSECOND=60.
 
 `main.go` checks that the change alters only the rows it lists, compared with the published
 v1.11.1, in both parsing modes: every other row of every corpus gives the same `String()`,
-error, occurrences and exhaustion.
+error, occurrences and exhaustion. Since v1.14.0 it also has a strict mode, which compares
+the candidate with a later release built the same way, without overrides (below).
 
 ## Files
 
@@ -28,14 +29,21 @@ error, occurrences and exhaustion.
   line, and unterminated quoted values. Rows with source `ascii-case-fold` were added for
   v1.12.1: names and values with U+0131 or U+017F, and RRULE lines without a colon; all but
   two equal v1.11.1 and are not listed. v1.12.0 passes with the other 73 overrides, so a
-  candidate that passes shows every earlier row unchanged from v1.12.0.
+  candidate that passes shows every earlier row unchanged from v1.12.0. Rows with source
+  `rdate-transition` were added for v1.14.0 (#58): an RDATE and an EXDATE with a TZID at a
+  local time in the New York spring-forward gap, the Berlin fall-back fold and the Lord Howe
+  fall-back fold.
 - `overrides.json`: the rows expected to change, each with its reason. Expected results are
   written by hand from RFC 5545 and the specification's scenarios; where a row is an
   equivalent form of a control row, `same_as` names the control, and the row must equal the
   control's v1.11.1 result. Six rows of earlier corpora change on purpose and are listed too:
   `option-007` and `set-error-bysecond-60` (BYSECOND=60), `existing-error-02` (lower-case
   names), and `datestart-byhour`, `datestart-byminute-bysecond` and `datestart-byhour-set`
-  (time parts on a DATE DTSTART).
+  (time parts on a DATE DTSTART). For v1.14.0, `cl-e2-rdate` (an RDATE with
+  `VALUE=PERIOD`) expects the accepted set instead of an error (#56), and the six
+  `rdate-transition` rows expect the instants RFC 5545 section 3.3.5 gives (#58).
+- `strict-expected.json`: for strict mode, the rows each baseline version is expected to
+  differ on, with reasons.
 - `samples/main.go`: the private check of success criterion SC-002 (below).
 
 ## Rules
@@ -62,6 +70,53 @@ go run ./docs/repro/12-calendar-text-interop/main.go -baseline-tree "$BASE" -wor
 
 It prints one line per corpus and mode, then the sensitivity results, and ends with
 `RESULT: PASS` or exits non-zero.
+
+## Strict mode
+
+The established mode compares with v1.11.1 through recorded overrides, and v1.11.1 has no
+`Parser.Resolver`, so its baseline uses the 09 driver's adapters. Strict mode compares with
+a later release directly:
+
+- both sides are built from the candidate's `driver/main.go` with this directory's
+  `parse_resolver_default.go` and `parse_resolver_lenient.go`: default parsing, Lenient
+  parsing, and the resolver for rows that name a zone in its table;
+- no override applies;
+- the rows expected to differ are listed explicitly, by default as the `-baseline-version`
+  entry of `strict-expected.json`, or with `-expect id,id,...` (`-expect none` for an empty
+  list). Every listed row must differ from the baseline in both modes, and every other row
+  of every corpus must be identical;
+- built-in sensitivity checks doctor an unlisted row's occurrence, `String()` and error,
+  and set a listed row back to its baseline value; each must be detected;
+- `PC12_STRICT_DOCTOR=occurrence` or `PC12_STRICT_DOCTOR=string` doctors the candidate
+  output of the unlisted row `cl-control-set` (default mode) before the comparison, so a
+  control run can show that the comparison itself fails.
+
+From the candidate tree's root, with `$BASE` a writable copy of the baseline release's
+source (for example `git archive v1.13.0 | tar -x -C "$BASE"` in a clone of
+`kentonium3/rrule-go`):
+
+```bash
+go run ./docs/repro/12-calendar-text-interop/main.go -strict -baseline-version v1.13.0 \
+  -baseline-tree "$BASE" -work "$WORK"
+```
+
+It prints one line per corpus and mode, each listed row's baseline and candidate result,
+the sensitivity results, and `RESULT: PASS`, or exits non-zero.
+
+### v1.14.0 runs (2026-12-18)
+
+The expected-difference list for v1.13.0 is exactly seven rows: `cl-e2-rdate` (#56) and the
+six `rdate-transition` rows (#58).
+
+| Run | Candidate | Expected list | Result |
+| --- | --- | --- | --- |
+| Strict comparison | v1.14.0 candidate | the seven rows | PASS: the seven rows differ in both modes; the other 1,267 rows of the six corpora are identical in each mode |
+| Control 1 | unchanged v1.13.0 code (a second copy of the release, with this tree's `docs/repro`) | `-expect none` | PASS: no row differs |
+| Control 2 | v1.14.0 candidate, `PC12_STRICT_DOCTOR=occurrence` | the seven rows | FAIL, as required: `default cl-control-set: unlisted difference` |
+| Control 3 | v1.14.0 candidate, `PC12_STRICT_DOCTOR=string` | the seven rows | FAIL, as required: `default cl-control-set: unlisted difference` |
+
+The established mode passes for the same candidate against v1.11.1, with the updated
+`cl-e2-rdate` override and the six new overrides.
 
 ## Other checks
 
