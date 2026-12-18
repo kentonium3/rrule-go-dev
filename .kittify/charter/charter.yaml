@@ -32,8 +32,9 @@ directives:
       methods and signatures. Change behavior only where RFC 5545 requires it
       within the issue acceptance scope, or to prevent accepted input panics or
       hangs. Prove all other occurrences and String() output byte-identical to
-      the latest public release, v1.12.2, with a golden comparison (baseline
-      updated to v1.12.2 on 2026-12-15 after its release; the v1.12.2 patch
+      the latest public release, v1.13.0, with a golden comparison (baseline
+      updated to v1.13.0 on 2026-12-18 after its release; the v1.13.0 missions
+      used v1.12.2, the v1.12.2 patch
       used v1.12.1, the v1.12.1 patch v1.12.0, the calendar-text mission
       v1.11.1, the crashes-and-races mission v1.11.0, the parser-conformance
       mission v1.10.0, earlier missions v1.9.0, and before that v1.8.3 plus
@@ -63,27 +64,28 @@ directives:
       tags, issues and contributions. This development repository
       kentonium3/rrule-go-dev is public (since 2026-11-17; private history is
       kept in a private archive) and holds Spec Kitty records and development
-      docs only. Never push upstream. Any public posting, push to the public
-      library repo, PR, tag or release requires Kent's sign-off on the exact
-      copy. Never commit content from private systems or other private
-      repositories here. Sending messages requires explicit authorization.
+      docs only. Never push upstream. Kent ruled on 2026-12-15 that issue, PR
+      and documentation copy in his own repositories needs no copy review;
+      copy in other people's repositories, in forums, or stating a public
+      policy change still needs his sign-off. Tags and releases follow his
+      merge of the release PR. Never commit content from private systems or
+      other private repositories here. Sending messages requires explicit
+      authorization.
       Preserve MIT LICENSE and README modified-copy notice.
   - id: RRULE-004
     title: Scope and operational discipline
     severity: error
     description: >-
-      Scope is milestone 1.13.0, outcome rrule-go/v1.13.0 (Kent, 2026-12-15),
-      one minor release v1.13.0 once missions M1 to M4 are accepted. The
-      outcome, done criteria, missions and dependencies are in
-      docs/outcomes/v1.13.0.md. M1 stops an evaluation in progress (public
-      #38; the defaults posted on #38 stand unless the submitter answers
-      first). M2 ends UNTIL scans in every time zone, a performance fix with
-      no change to any occurrence (#46). M3 adds next N after a time, a count
-      of a finite schedule and a membership test (#42, #43, #44). M4 copies or
-      revises a rule or set without sharing state (#45). Additions are
-      exported and need a plan justification each; nothing existing changes,
-      so the golden comparison against v1.12.2 must pass with no listed
-      differences. #41 is research outside the release. A crash, hang or RFC
+      Scope is milestone 1.14.0 (Kent, 2026-12-18; public milestone 8), one
+      minor release v1.14.0. Its first mission, rdate-period, fixes RDATE and
+      EXDATE date-times in a daylight-saving gap or fold to resolve as RFC 5545
+      section 3.3.5 requires, as DTSTART does (#58, first work package), and
+      accepts RDATE values of type PERIOD (#56). It adds no exported
+      identifier. The golden comparison against v1.13.0 may differ only in
+      the rows its research lists, and each listed difference must appear.
+      #41 (Between near its window) joins the release only if research shows
+      a material gain with byte-identical results. Later RFC gaps follow the
+      1.x map in ROADMAP.md; 2.0 is unscheduled. A crash, hang or RFC
       violation found meanwhile may still take its own patch release. Notify
       the Vikunja lead of every acceptance change before release. Each
       mission has its own brief under docs/issues/. Arc: specify, plan,
@@ -92,8 +94,8 @@ directives:
       protocol: preserve evidence before mutation, diagnose, validate and
       record safe recovery; stop on unsafe failures or genuine scope
       decisions. Deliver each mission as a PR to main without merging it.
-      Keep M3 and M4 merges serialized (shared rruleset.go). No public
-      actions or issue-closing keywords in commits. Use scoped Conventional
+      No issue-closing
+      keywords in dev commits. Use scoped Conventional
       Commits; never force-push or stash.
 catalog:
   mission: software-dev
