@@ -2,7 +2,7 @@
 
 **Public milestone:** 1.15.0 (kentonium3/rrule-go milestone 9). This is the last RFC 5545 gap. Kent resumed development for it on 2026-12-19; development pauses after it ships, and denial-of-service fixes stay in scope after that.
 
-**Status:** design. This brief is the design input to the mission's specify step. The decisions marked **Kent** are his; the rest are recommendations that the plan and its Codex review can still change.
+**Status:** design approved. This brief is the design input to the mission's specify step. Kent took every recommendation on 2026-12-19 (D-A to D-E, recorded below). The other choices are recommendations that the plan and its Codex review can still change.
 
 ## Summary
 
@@ -247,10 +247,12 @@ The yearly-only rule is a limit on accepted VTIMEZONEs, so it is part of D-C.
 - RFC 7808 properties, beyond ignoring them.
 - Years outside 0 to 9999, except that nothing crashes or hangs there.
 
-## Decisions for Kent
+## Decisions (Kent, 2026-12-19)
 
-- **D-A (entry points):** both the automatic reading and one exported `ParseVTimezone` (recommended); automatic only; or the function only.
-- **D-B (precedence):** the text's VTIMEZONE defines its TZID, as RFC 5545 §3.2.19 requires (recommended); or IANA first, as a recorded conformance exception.
-- **D-C (accepted zones):** reject VTIMEZONEs outside the library's documented zone profile (offsets within 24 hours of UTC, jumps of at most 24 hours, at most one change in 72 hours) and observance RRULEs other than yearly (recommended); accept them with the documented risk; or widen the resolver.
-- **D-D (writing back):** `String()` writes the TZID name only, and callers keep the VTIMEZONE (recommended); or `Set.String()` writes the VTIMEZONEs it compiled.
-- **D-E (Lenient and structure):** unbalanced BEGIN/END and multiple candidate components become errors in Lenient mode too (recommended); or Lenient keeps reading them as today. Either way default mode rejects them. This changes some stored text that parses today.
+Kent agreed with every recommendation:
+
+- **D-A (entry points):** both. The parser reads VTIMEZONEs in the text it parses, and one exported function, `ParseVTimezone`, serves callers who store zones separately. 1.15.0 is a minor release.
+- **D-B (precedence):** the text's VTIMEZONE defines its TZID, as RFC 5545 §3.2.19 requires, even for an IANA name.
+- **D-C (accepted zones):** VTIMEZONEs outside the documented zone profile, and observance RRULEs other than FREQ=YEARLY, are errors. The profile is offsets within 24 hours of UTC, jumps of at most 24 hours, and at most one change in 72 hours.
+- **D-D (writing back):** `String()` writes the TZID name only. Callers keep the VTIMEZONE with the text, and the documentation says so.
+- **D-E (Lenient and structure):** unbalanced BEGIN/END and multiple candidate components are errors in Lenient mode too.
