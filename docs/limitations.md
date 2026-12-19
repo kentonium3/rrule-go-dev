@@ -42,6 +42,32 @@ zone; without UNTIL it stops at the default horizon described above. Do not trea
 COUNT as a general CPU-cost limit. Applications handling untrusted rules should
 retain their own validation and resource boundaries.
 
+Since v1.14.0, `Between`, `After`, `AfterN` and `Contains`, on an `RRule` or a
+`Set`, start generating occurrences shortly before the queried instant instead
+of at DTSTART, so that work depends on the window asked for, not on how far it is
+from DTSTART ([#41](https://github.com/kentonium3/rrule-go/issues/41)). Results
+are unchanged. For a rule in a zone other than UTC, finding how far before the
+query to start still takes one step per zone transition between DTSTART's year
+and the query, up to a fixed cap. In these cases the search still starts at DTSTART, and its cost grows
+with the distance from DTSTART, as in v1.13.0:
+
+- a rule with COUNT;
+- a rule whose DTSTART is not in `time.UTC`, in a program built with Go 1.18 or
+  earlier;
+- a `Set` with an RDATE at or after the queried instant whose location is not
+  the rule's DTSTART location, compared as the same `*time.Location`, not by
+  name. The parser usually loads each TZID separately, so this usually
+  includes a parsed `RDATE;TZID=` value, even one that names the rule's own
+  zone. UTC values, and zones a `Parser.Resolver` returns as one shared
+  `*time.Location`, keep the fast path;
+- a location whose lowest UTC offset around the query can't be found exactly:
+  one with more than 16,384 offset changes between DTSTART's year and the
+  query, or custom zone data with an offset change that Go reports
+  ambiguously.
+
+`Iterator`, `IteratorContext`, `All`, `Count`, `Before` and `BetweenContext`
+always start at DTSTART.
+
 ## Sets and text parsing
 
 `Set` has one effective RRULE, with RDATE additions and EXDATE exclusions.

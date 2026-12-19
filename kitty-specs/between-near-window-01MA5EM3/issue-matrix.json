@@ -1,0 +1,53 @@
+{
+  "rows": {
+    "#41": {
+      "evidence_ref": "WP01-WP03 approved; differential 0 mismatches; NFR-001/002 met",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Start Between near its window",
+      "verdict": "fixed",
+      "wp": "WP01"
+    },
+    "#58": {
+      "evidence_ref": "Fixed in the rdate-period mission; cited only as context",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "RDATE/EXDATE gap and fold resolution (context: comparator 12's listed v1.14.0 differences)",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#60": {
+      "evidence_ref": "Context only: research notes the prototype predates #60",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": "Public PR #60 (PERIOD port), cited as context",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#61": {
+      "evidence_ref": "Context only: excluded from negative-year cases; fixed by a separate kitty-light patch",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": "BYEASTER panics for DTSTART years before 0",
+      "verdict": "not-applicable",
+      "wp": null
+    }
+  },
+  "schema_version": 1
+}

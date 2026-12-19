@@ -1,0 +1,59 @@
+{
+  "mission_slug": "between-near-window-01MA5EM3",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "RRule Between/After/AfterN/Contains position an eligible rule near the query",
+      "proof_type": "automated_test",
+      "evidence": "near_regress_test.go; BenchmarkNear (NFR-001 154x-3150x on Go 1.27.3); WP01 75db7a4, ae05de8",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T03:45:24.479800+00:00",
+      "notes": "Codex APPROVE WP01 round 2, 2026-12-18"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Set Between/After/AfterN/Contains position each eligible member rule; RDATE/EXDATE merge unchanged",
+      "proof_type": "automated_test",
+      "evidence": "near_set_test.go; BenchmarkNear set shapes; WP02 7ac09f9, bebf3e1",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T03:45:26.461861+00:00",
+      "notes": "Codex APPROVE WP02 round 3 and WP03, 2026-12-18"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Positioned queries return exactly the full walk's values, order and locations",
+      "proof_type": "automated_test",
+      "evidence": "TestNearDifferential (0 mismatches, default and 10-minute runs); FuzzNearQueries 60 s; mutation table; WP03 ce16629, 72b0966",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T03:45:28.353242+00:00",
+      "notes": "Positive control: coverage assertions require positioned and fallback queries per class"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Ineligible queries and S1 failures use the full walk at no more than v1.13.0 cost plus checks",
+      "proof_type": "automated_test",
+      "evidence": "TestNearDifferential COUNT and set S1 fallback classes never positioned; BenchmarkNearFallback S1 +4.3%, EarlyExit +4.0%, Sparse unchanged vs v1.13.0 (Go 1.27.3, n=10)",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T03:45:30.289322+00:00",
+      "notes": "S1 scanned before positioning since bebf3e1"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Iterator, IteratorContext, All, Count, Before and EXRULE handling unchanged",
+      "proof_type": "automated_test",
+      "evidence": "Comparator 12 strict vs v1.13.0 and established vs v1.11.1 PASS (WP02); full go test suite on Go 1.25, 1.27, 1.16.15 and GOARCH=386",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T03:45:32.182911+00:00",
+      "notes": "initIterator delegates to initIteratorAt(nil), same generation"
+    }
+  ],
+  "negative_invariants": []
+}
