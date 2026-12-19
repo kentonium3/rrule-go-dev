@@ -56,7 +56,7 @@ Before tagging, also check every document that states the current release or des
 
 - `SECURITY.md` (public): the supported release line, "currently vX.Y.x".
 - `docs/limitations.md`: its version line, and each limit the release removes or adds. Read it against the release's Added and Fixed entries.
-- `ROADMAP.md` (public): the released milestone moves to Released, and the next milestone row is current. Then run `go run ./tools/features check`: the Milestones table must still match the milestones in `docs/features.json`, and the file must stay in the Markdown subset the roadmap page renders.
+- `ROADMAP.md` (public): the released milestone moves to Released, with its release date (the changelog heading's date), and the next milestone row is current. Then run `go run ./tools/features check`: the Milestones table must still match the milestones in `docs/features.json`, and the file must stay in the Markdown subset the roadmap page renders.
 - `MIGRATION.md`: a section for any behavior change that needs caller action.
 - `doc.go` and `docs/usage.md`: statements the release makes false.
 - The dev `README.md`: it carries no version; if it names one, remove it.
