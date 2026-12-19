@@ -77,8 +77,9 @@ the same `Location()`, and end together.
   a rule occurrence are the same instant, the merge returns the source it took a
   value from last, which depends on values before x. The two can differ only in
   their location, so S1 makes every tie at or after x a tie between equal
-  values. S1 is a scan of the sorted RDATEs, checked only for an eligible rule,
-  and builds no iterator. The parser usually loads each TZID separately, so a
+  values. S1 is a scan of the sorted RDATEs that builds no iterator. It is
+  checked first, so a Set that fails it starts its rule at DTSTART without
+  building a positioned iterator. The parser usually loads each TZID separately, so a
   parsed `RDATE;TZID=` usually fails S1 even when it names the rule's zone. UTC
   values share `time.UTC`, and a `Parser.Resolver` that returns one shared
   `*time.Location` keeps the fast path.
