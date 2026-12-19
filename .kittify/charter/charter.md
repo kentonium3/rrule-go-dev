@@ -3,20 +3,20 @@
 RFC 5545 is normative in all cases. Preserve exported API signatures; change
 behavior only as required by the RFC within issue acceptance scope, or to prevent
 accepted input panics or hangs. Prove other occurrences and String() output
-byte-identical to the latest public release, v1.13.0, with the golden comparison
-(baseline updated 2026-12-18 after its release; earlier releases each used the
+byte-identical to the latest public release, v1.14.0, with the golden comparison
+(baseline updated 2026-12-19 after its release; earlier releases each used the
 release before them, back to v1.9.0, and before that v1.8.3 plus contributor fix 76c646d). Prefer small root-cause
 fixes, no new dependencies, and state findings' conditions and likelihood.
 Go 1.16 remains the minimum. An exported addition requires plan justification
 and a minor release. Record RFC corrections and changes in spec and release notes.
 
-The current scope is milestone 1.14.0 (Kent, 2026-12-18): one minor release.
-Its first mission, rdate-period, makes RDATE and EXDATE date-times in a
-daylight-saving gap or fold resolve as RFC 5545 section 3.3.5 requires, as
-DTSTART does (public #58, first work package), and accepts RDATE values of type
-PERIOD (#56), with no exported addition. The golden comparison against v1.13.0
-may differ only in the rows its research lists, each of which must appear. #41
-joins only if research shows a material, byte-identical gain. Later RFC gaps
+The current scope is milestone 1.15.0 (Kent, 2026-12-19; public #64): one
+minor release and the last RFC 5545 gap, after which development pauses with
+denial-of-service fixes still in scope. Its mission, vtimezone, reads VTIMEZONE
+definitions (RFC 5545 section 3.6.5) and reads calendar text by component, per
+docs/issues/25-vtimezone.md and Kent's decisions D-A to D-E, adding one exported
+identifier, ParseVTimezone. Text with no BEGIN or END line stays byte-identical
+to v1.14.0; only the brief's compatibility rows change. Later RFC gaps
 follow the 1.x map in ROADMAP.md; 2.0 is unscheduled. Arc: specify, plan,
 independent post-plan review, tasks, analyze, implement/review, accept,
 consolidate and integrated final review. Vikunja adoption is separate; notify
@@ -26,7 +26,7 @@ metadata; signatures and keyed callers remain, but external positional ROption
 literals break and migrate to keyed literals.
 
 Regression tests must fail before fixes. Validate with tests, race tests, vet,
-gofmt, 60 seconds of the mission's fuzz targets and FuzzIterate, and the v1.13.0
+gofmt, 60 seconds of the mission's fuzz targets and FuzzIterate, and the v1.14.0
 golden comparison. Each work
 package requires different implementer and reviewer models; record both and
 the date. Same-model checks are degraded.

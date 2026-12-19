@@ -32,9 +32,9 @@ directives:
       methods and signatures. Change behavior only where RFC 5545 requires it
       within the issue acceptance scope, or to prevent accepted input panics or
       hangs. Prove all other occurrences and String() output byte-identical to
-      the latest public release, v1.13.0, with a golden comparison (baseline
-      updated to v1.13.0 on 2026-12-18 after its release; the v1.13.0 missions
-      used v1.12.2, the v1.12.2 patch
+      the latest public release, v1.14.0, with a golden comparison (baseline
+      updated to v1.14.0 on 2026-12-19 after its release; the v1.14.0 missions
+      used v1.13.0, the v1.13.0 missions used v1.12.2, the v1.12.2 patch
       used v1.12.1, the v1.12.1 patch v1.12.0, the calendar-text mission
       v1.11.1, the crashes-and-races mission v1.11.0, the parser-conformance
       mission v1.10.0, earlier missions v1.9.0, and before that v1.8.3 plus
@@ -76,16 +76,17 @@ directives:
     title: Scope and operational discipline
     severity: error
     description: >-
-      Scope is milestone 1.14.0 (Kent, 2026-12-18; public milestone 8), one
-      minor release v1.14.0. Its first mission, rdate-period, fixes RDATE and
-      EXDATE date-times in a daylight-saving gap or fold to resolve as RFC 5545
-      section 3.3.5 requires, as DTSTART does (#58, first work package), and
-      accepts RDATE values of type PERIOD (#56). It adds no exported
-      identifier. The golden comparison against v1.13.0 may differ only in
-      the rows its research lists, and each listed difference must appear.
-      #41 (Between near its window) joins the release only if research shows
-      a material gain with byte-identical results. Later RFC gaps follow the
-      1.x map in ROADMAP.md; 2.0 is unscheduled. A crash, hang or RFC
+      Scope is milestone 1.15.0 (Kent, 2026-12-19; public milestone 9,
+      issue #64), one minor release v1.15.0 and the last RFC 5545 gap; development
+      pauses after it, with denial-of-service fixes still in scope. Its
+      mission, vtimezone, reads VTIMEZONE definitions (RFC 5545 section 3.6.5)
+      and reads calendar text by component, per the brief
+      docs/issues/25-vtimezone.md and Kent's decisions D-A to D-E. It adds one
+      exported identifier, ParseVTimezone. Text with no BEGIN or END line must
+      stay byte-identical to v1.14.0; the changed inputs are the ones the brief's
+      compatibility matrix lists. Years outside 0 to 9999 get no effort unless
+      they crash or hang. 1.16.0 (RSCALE and SKIP) waits for user demand; 2.0
+      is unscheduled. A crash, hang or RFC
       violation found meanwhile may still take its own patch release. Notify
       the Vikunja lead of every acceptance change before release. Each
       mission has its own brief under docs/issues/. Arc: specify, plan,
