@@ -19,6 +19,10 @@ date/time behavior.
   `UNTIL=00010101T000000Z` is ignored and the default horizon above applies, and
   a set's DTSTART at that instant is treated as absent. An occurrence at that instant is
   returned normally. Use COUNT, or an UNTIL at another instant, instead.
+- Negative years can only be built in code and are outside the supported range.
+  BYEASTER uses the proleptic Gregorian Easter for them. On 32-bit platforms,
+  iteration from a DTSTART far before year -5,000,000 can stop early, because the
+  iterator counts days to year 9999 in an `int`.
 - Go 1.16 remains supported. The fuzz-test file requires Go 1.18 or later.
 - External positional `ROption` literals must use keyed fields in v1.9.0. See
   [migration](../MIGRATION.md) for this and the module-path change.
