@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "mission_slug": "between-near-window-01MA5EM3",
+  "mission_id": "01MA5EM3KS3BASFS36GTPVMZKK",
+  "mission_branch": "kitty/mission-between-near-window-01MA5EM3",
+  "target_branch": "feat/between-near-window",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "near.go",
+        "near_regress_test.go",
+        "near_zone.go",
+        "near_zone_legacy.go",
+        "rrule.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup",
+        "tests"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "docs/design.md",
+        "docs/limitations.md",
+        "near_set_test.go",
+        "rruleset.go"
+      ],
+      "predicted_surfaces": [
+        "api"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "near_bench_test.go",
+        "near_diff_test.go",
+        "near_fuzz_test.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup",
+        "tests"
+      ],
+      "depends_on_lanes": [
+        "lane-b"
+      ],
+      "parallel_group": 2
+    }
+  ],
+  "computed_at": "2026-12-18T22:43:26.916494+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "8544f95469554ebd9f9ce08ae132eddbf75ea731"
+}

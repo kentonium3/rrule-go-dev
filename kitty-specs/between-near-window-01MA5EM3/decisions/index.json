@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-18T20:49:51.554268Z",
+      "decision_id": "01MA5EP4Y25RTPCC8B2WP6QS4D",
+      "final_answer": "Confirmed by the lead under Kent's standing delegation of requirement calls (2026-12-16). COUNT rules keep the full walk; no exported API; Iterator/IteratorContext/All/Count/Before unchanged; EXRULE stays unevaluated; eligibility must hold for every accepted location or fall back. Codex reviews the plan.",
+      "input_key": "intent_confirmation",
+      "mission_id": "01MA5EM3KS3BASFS36GTPVMZKK",
+      "mission_slug": "between-near-window-01MA5EM3",
+      "opened_by": "cli",
+      "options": [
+        "Confirmed",
+        "Revise"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Confirm the Intent Summary and extracted requirements (FR-001..005, NFR-001..003, C-001..005) from brief docs/issues/23?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T20:49:52.693430Z",
+      "resolved_by": null,
+      "slot_key": "specify.intent.confirm",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01MA5EM3KS3BASFS36GTPVMZKK",
+  "version": 1
+}
