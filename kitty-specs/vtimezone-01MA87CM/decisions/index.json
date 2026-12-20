@@ -1,0 +1,78 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-19T22:40:25.104666Z",
+      "decision_id": "01MA87DA0G8ANSWN1FW91J2FJW",
+      "final_answer": "Confirmed as presented (Kent, 2026-12-19): 12 FR, 4 NFR, 5 C extracted from docs/issues/25-vtimezone.md with decisions D-A to D-E.",
+      "input_key": "requirement_set_confirmation",
+      "mission_id": "01MA87CMKDH8JGT3S7VCHBXJV5",
+      "mission_slug": "vtimezone-01MA87CM",
+      "opened_by": "cli",
+      "options": [
+        "Confirmed as presented",
+        "Confirmed with corrections",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Brief-intake mode (docs/issues/25-vtimezone.md, design approved D59-D63): confirm the extracted FR/NFR/C requirement set, or correct it.",
+      "rationale": null,
+      "resolved_at": "2026-12-19T22:45:46.447815Z",
+      "resolved_by": null,
+      "slot_key": "specify.scope.requirement-set",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-19T23:07:09.656305Z",
+      "decision_id": "01MA88Y8YRVTAWZY1WTCH9RK28",
+      "final_answer": "Kent 2026-12-19: measure NFR-002 beyond the v1.14.0 zone-free baseline; input size is the caller's to bound; no pre-unfold scan.",
+      "input_key": "unfold_budget",
+      "mission_id": "01MA87CMKDH8JGT3S7VCHBXJV5",
+      "mission_slug": "vtimezone-01MA87CM",
+      "opened_by": "cli",
+      "options": [
+        "Measure beyond the zone-free baseline",
+        "Add a pre-unfold scan",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "NFR-002 absolute bounds vs unfolding: measure VTIMEZONE bounds as allocation beyond the v1.14.0 zone-free baseline (unfolding stays linear in input, as today), or add a pre-unfold scan that rejects oversized VTIMEZONE blocks before unfolding?",
+      "rationale": null,
+      "resolved_at": "2026-12-20T00:23:25.202644Z",
+      "resolved_by": null,
+      "slot_key": "plan.limits.unfold-budget",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-19T23:07:10.793210Z",
+      "decision_id": "01MA88YA2972FDYXFS6FSWS31S",
+      "final_answer": "Kent 2026-12-19: compiled zones' supported range ends at 9999-12-31 00:00 UTC; last offset stays in force after; documented.",
+      "input_key": "last_utc_day",
+      "mission_id": "01MA87CMKDH8JGT3S7VCHBXJV5",
+      "mission_slug": "vtimezone-01MA87CM",
+      "opened_by": "cli",
+      "options": [
+        "Support it with the 400-year shift",
+        "End the range at 9999-12-31 00:00 UTC",
+        "Other"
+      ],
+      "origin_flow": "plan",
+      "other_answer": false,
+      "question": "Last UTC day of 9999: support onsets at local year 10000 that govern it (compiler-only 400-year shift, no iterator change), or end compiled zones' supported range at 9999-12-31 00:00 UTC?",
+      "rationale": null,
+      "resolved_at": "2026-12-20T00:23:26.313547Z",
+      "resolved_by": null,
+      "slot_key": "plan.horizon.last-utc-day",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01MA87CMKDH8JGT3S7VCHBXJV5",
+  "version": 1
+}
