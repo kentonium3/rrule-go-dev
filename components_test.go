@@ -525,3 +525,57 @@ func TestSplitComponentsNamesNotCopied(t *testing.T) {
 		}
 	}
 }
+
+// Calendar properties are probed for rule names without copying them.
+func TestSplitComponentsCalendarPropsNotCopied(t *testing.T) {
+	lines := []string{"BEGIN:VCALENDAR"}
+	for i := 0; i < 20000; i++ {
+		lines = append(lines, "x-prop:value", "prodid:-//x//y")
+	}
+	lines = append(lines, "dtstart:20250101T000000Z", "rrule:FREQ=DAILY;COUNT=1", "END:VCALENDAR")
+	var cand string
+	var err error
+	allocs := testing.AllocsPerRun(1, func() { _, _, cand, err = splitComponents(lines) })
+	if err != nil || cand != "VCALENDAR" {
+		t.Fatalf("candidate %q, err %v", cand, err)
+	}
+	// The property slice grows by doubling; a copy per line would add 40,000.
+	if allocs > 200 {
+		t.Errorf("%.0f allocations for 40,000 calendar properties", allocs)
+	}
+	for _, tc := range []struct {
+		line, want string
+		ok         bool
+	}{
+		{"rrule:FREQ=DAILY", "RRULE", true},
+		{" DtStart;TZID=X:20250101T000000", "DTSTART", true},
+		{"RDATEX:1", "", false},
+		{"EXDATE", "", false},
+	} {
+		got, ok := isRuleProperty(tc.line)
+		if got != tc.want || ok != tc.ok {
+			t.Errorf("isRuleProperty(%q) = %q, %v; want %q, %v", tc.line, got, ok, tc.want, tc.ok)
+		}
+	}
+}
+
+// isRuleProperty's name probe agrees with splitContentLine.
+func TestIsRulePropertyAgreesWithSplitContentLine(t *testing.T) {
+	for _, line := range []string{
+		"RRULE:FREQ=DAILY", "rrule;X=1:FREQ=DAILY", " RRULE:x", "\u00a0RDATE:1", "\u2003EXDATE:1",
+		"RRULE", "RRULE FREQ=DAILY", "RRULEX:1", "RRUL:1", "DTSTART\r:1", "\rDTSTART:1",
+		"EXRULE;A=\"b:c\":FREQ=DAILY", "ÉXDATE:1", "dtstart:20250101", "RDATE=:1", "",
+	} {
+		name, _, err := splitContentLine(line)
+		want := ""
+		if err == nil {
+			switch name {
+			case "DTSTART", "RRULE", "EXRULE", "RDATE", "EXDATE":
+				want = name
+			}
+		}
+		if got, ok := isRuleProperty(line); got != want || ok != (want != "") {
+			t.Errorf("isRuleProperty(%q) = %q, %v; splitContentLine gives %q, %v", line, got, ok, name, err)
+		}
+	}
+}

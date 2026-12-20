@@ -60,6 +60,22 @@ func isEventComponent(name string) bool {
 // isRuleProperty reports whether line is a DTSTART, RRULE, EXRULE, RDATE or
 // EXDATE property. A malformed line is not.
 func isRuleProperty(line string) (string, bool) {
+	// Match the name first without copying, as isDelimiter does; only a line
+	// that starts with a rule name is split, to check it is well formed.
+	probe := line
+	if len(probe) > 0 && (probe[0] <= ' ' || probe[0] >= 0x80) {
+		probe = strings.TrimSpace(probe)
+	}
+	candidate := false
+	for _, k := range [...]string{"DTSTART", "RRULE", "EXRULE", "RDATE", "EXDATE"} {
+		if len(probe) > len(k) && foldEqual(probe[:len(k)], k) && (probe[len(k)] == ':' || probe[len(k)] == ';') {
+			candidate = true
+			break
+		}
+	}
+	if !candidate {
+		return "", false
+	}
 	name, _, err := splitContentLine(line)
 	if err != nil {
 		return "", false
