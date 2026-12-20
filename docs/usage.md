@@ -187,7 +187,7 @@ without the wrapper are. Pass a whole event to a set entry point
 
 A VTIMEZONE in the text defines its TZID for every DTSTART, RDATE, EXDATE and
 PERIOD value that names it, wherever it appears in the text, before or after the
-lines that use it. In this example from the design brief, the VTIMEZONE's own
+lines that use it. In this example, the VTIMEZONE's own
 DTSTART and RRULE play no part in the set; v1.14.0 read them as the set's:
 
 ```go
