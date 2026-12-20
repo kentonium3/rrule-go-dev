@@ -286,7 +286,8 @@ you read the output back:
   prepend the VTIMEZONE. Without it the name loads the IANA zone, and the
   `Resolver` is never asked.
 
-A zone named `UTC` whose offset is not zero has a limit when used in code; see
+A zone named `UTC` whose offset changes has a limit when used in code: a
+DTSTART at a zero offset is written with `Z`; see
 [limitations](limitations.md#calendar-components-and-vtimezone).
 
 ### Errors

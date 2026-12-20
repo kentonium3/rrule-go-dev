@@ -154,7 +154,8 @@ used (see [usage](usage.md#calendar-text-and-vtimezone)).
   and two VTIMEZONEs with the same TZID. v1.14.0 ignored BEGIN and END lines, so
   stored text with such a structure parsed then; see the
   [changelog](../CHANGELOG.md) for the migration.
-- Nested components without a VTIMEZONE have no depth limit.
+- Nested components without a VTIMEZONE have no depth limit. A component name
+  longer than 8 KiB is an error.
 - The rule entry points accept only DTSTART and RRULE inside the component; use
   a set entry point for a whole event.
 
@@ -207,7 +208,8 @@ Compiling VTIMEZONEs is bounded in time and memory. Exceeding a limit is an
 error that starts with `VTIMEZONE <tzid>:`, or `VTIMEZONE (line N):` (N
 is its BEGIN line) when the error comes before its TZID is read, such as the
 count and size limits, and names the limit; nothing is truncated. Text
-without a VTIMEZONE meets none of these limits.
+without a VTIMEZONE meets none of these limits, apart from the 8 KiB component
+name above.
 
 | Limit | Value |
 |---|---|
