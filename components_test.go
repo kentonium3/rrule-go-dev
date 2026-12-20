@@ -494,3 +494,34 @@ func TestParseVTimezoneBareExcerpt(t *testing.T) {
 		t.Errorf("got %.200v", err)
 	}
 }
+
+// Component names are matched without copying: many lower-case nested
+// components in an event cost no allocation per delimiter.
+func TestSplitComponentsNamesNotCopied(t *testing.T) {
+	lines := []string{"BEGIN:VEVENT", "DTSTART:20250101T000000Z", "RRULE:FREQ=DAILY;COUNT=1"}
+	for i := 0; i < 20000; i++ {
+		lines = append(lines, "BEGIN:valarm", "END:Valarm", "BEGIN:x-thing", "END:X-THING")
+	}
+	lines = append(lines, "END:vevent")
+	var err error
+	allocs := testing.AllocsPerRun(1, func() { _, _, _, err = splitComponents(lines) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if allocs > 100 {
+		t.Errorf("%.0f allocations for 80,000 delimiters", allocs)
+	}
+	// Names still match without regard to ASCII case, and only ASCII case.
+	for _, tc := range []struct {
+		lines []string
+		ok    bool
+	}{
+		{[]string{"BEGIN:VEVENT", "BEGIN:x-Thing", "END:X-tHING", "END:vEvent"}, true},
+		{[]string{"BEGIN:VEVENT", "BEGIN:X-\u0131", "END:X-I", "END:VEVENT"}, false},
+	} {
+		_, _, _, err := splitComponents(tc.lines)
+		if (err == nil) != tc.ok {
+			t.Errorf("%q: err = %v, want ok=%v", tc.lines, err, tc.ok)
+		}
+	}
+}

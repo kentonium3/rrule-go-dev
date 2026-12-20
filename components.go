@@ -186,7 +186,7 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 			// Checked before the name is copied or quoted in an error.
 			return nil, nil, "", fmt.Errorf("components: %s at line %d: component name longer than %d bytes", delim, lineNo, maxZoneLine)
 		}
-		name := asciiUpper(trimmed)
+		name := componentName(trimmed)
 		if !hasColon || name == "" {
 			return nil, nil, "", fmt.Errorf("components: %s at line %d has no component name", delim, lineNo)
 		}
@@ -196,7 +196,7 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 				return nil, nil, "", fmt.Errorf("components: unmatched END:%s at line %d", name, lineNo)
 			}
 			top := stack[len(stack)-1]
-			if top.name != name {
+			if !asciiEqualFold(top.name, name) {
 				return nil, nil, "", fmt.Errorf("components: END:%s at line %d does not match BEGIN:%s at line %d",
 					name, lineNo, top.name, top.line)
 			}
@@ -302,4 +302,45 @@ func zoneSizeCheck(begin, lineNo int, line string, total *int) error {
 		return fmt.Errorf("VTIMEZONE (line %d): more than %d bytes by line %d, over the limit of %d bytes per VTIMEZONE", begin, maxZoneBytes, lineNo, maxZoneBytes)
 	}
 	return nil
+}
+
+// knownComponents are the component names RFC 5545 and its extensions define.
+// componentName returns these in upper case.
+var knownComponents = []string{
+	"VCALENDAR", "VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "VTIMEZONE",
+	"STANDARD", "DAYLIGHT", "VALARM", "VAVAILABILITY", "AVAILABLE",
+	"VLOCATION", "VRESOURCE", "PARTICIPANT",
+}
+
+// componentName returns a component name for comparison without copying it:
+// a known name in upper case, and any other name as written, which END
+// matches with asciiEqualFold. Only known names are compared with constants.
+func componentName(s string) string {
+	for _, k := range knownComponents {
+		if asciiEqualFold(s, k) {
+			return k
+		}
+	}
+	return s
+}
+
+// asciiEqualFold reports whether a and b are equal when ASCII letters are
+// folded to one case; other bytes must match exactly.
+func asciiEqualFold(a, b string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		x, y := a[i], b[i]
+		if 'a' <= x && x <= 'z' {
+			x -= 'a' - 'A'
+		}
+		if 'a' <= y && y <= 'z' {
+			y -= 'a' - 'A'
+		}
+		if x != y {
+			return false
+		}
+	}
+	return true
 }
