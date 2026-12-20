@@ -137,6 +137,7 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 		evProps   []string
 		zoneStart int // index of the open VTIMEZONE's BEGIN, or -1
 		zoneDepth int // stack depth of the open VTIMEZONE
+		zoneBytes int // bytes of the open VTIMEZONE's lines so far
 	)
 	zoneStart = -1
 	twoCandidates := func(a, b string) error {
@@ -144,6 +145,13 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 	}
 	for i, line := range lines {
 		lineNo := i + 1
+		if zoneStart >= 0 {
+			// An open VTIMEZONE's size limits apply as it is read, before any
+			// of its delimiters is folded or copied.
+			if err := zoneSizeCheck(zoneStart+1, lineNo, line, &zoneBytes); err != nil {
+				return nil, nil, "", err
+			}
+		}
 		if !isDelimiter(line) {
 			blank := strings.TrimSpace(line) == ""
 			switch {
@@ -226,7 +234,10 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 				return nil, nil, "", fmt.Errorf("components: BEGIN:VTIMEZONE at line %d is not allowed inside BEGIN:%s at line %d",
 					lineNo, parent.name, parent.line)
 			}
-			zoneStart, zoneDepth = i, len(stack)
+			zoneStart, zoneDepth, zoneBytes = i, len(stack), 0
+			if err := zoneSizeCheck(lineNo, lineNo, line, &zoneBytes); err != nil {
+				return nil, nil, "", err
+			}
 		case name == "VCALENDAR" && len(stack) == 0:
 			if calLine > 0 {
 				return nil, nil, "", twoCandidates(
@@ -277,4 +288,18 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 		bare = []string{}
 	}
 	return bare, zones, "", nil
+}
+
+// zoneSizeCheck adds one line of the VTIMEZONE that begins at line begin to
+// its byte count, and applies the per-line and per-VTIMEZONE size limits with
+// the errors readVTimezone gives.
+func zoneSizeCheck(begin, lineNo int, line string, total *int) error {
+	if len(line) > maxZoneLine {
+		return fmt.Errorf("VTIMEZONE (line %d): line %d is %d bytes, over the limit of %d bytes per line", begin, lineNo, len(line), maxZoneLine)
+	}
+	*total += len(line)
+	if *total > maxZoneBytes {
+		return fmt.Errorf("VTIMEZONE (line %d): more than %d bytes by line %d, over the limit of %d bytes per VTIMEZONE", begin, maxZoneBytes, lineNo, maxZoneBytes)
+	}
+	return nil
 }

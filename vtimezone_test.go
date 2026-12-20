@@ -885,6 +885,11 @@ func padTo(t *testing.T, text string, total int) string {
 
 func compileText(t testing.TB, text string) error {
 	t.Helper()
+	// The size limits apply as the components are read, so a size error can
+	// come from the structural pass.
+	if _, _, _, err := splitComponents(logicalLines(text)); err != nil {
+		return err
+	}
 	_, _, err := zoneTZif(t, text)
 	return err
 }

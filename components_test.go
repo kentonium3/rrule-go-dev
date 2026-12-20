@@ -416,7 +416,6 @@ func TestIsDelimiterAgreesWithSplitContentLine(t *testing.T) {
 func TestSplitComponentsLongName(t *testing.T) {
 	long := strings.Repeat("x", maxZoneLine+1)
 	for _, text := range []string{
-		"BEGIN:VTIMEZONE\nBEGIN:" + long,
 		"BEGIN:" + long + "\nEND:" + long,
 		"BEGIN:VEVENT\nEND:" + long,
 	} {
@@ -457,5 +456,41 @@ func TestSplitComponentsZoneCount(t *testing.T) {
 	// Exactly the limit is read.
 	if _, zones, _, err := splitComponents(lines[:3*maxVTimezones]); err != nil || len(zones) != maxVTimezones {
 		t.Errorf("at the limit: %d zones, %v", len(zones), err)
+	}
+}
+
+// Inside a VTIMEZONE the size limits apply as the lines are read: a long line,
+// or many short delimiters, is rejected before the zone is collected and
+// without folding the case of every delimiter.
+func TestSplitComponentsZoneSize(t *testing.T) {
+	long := "BEGIN:" + strings.Repeat("x", maxZoneLine+1)
+	_, _, _, err := splitComponents([]string{"BEGIN:VTIMEZONE", long, "END:VTIMEZONE"})
+	if err == nil || !strings.HasPrefix(err.Error(), "VTIMEZONE (line 1): line 2 is") || len(err.Error()) > 200 {
+		t.Errorf("long delimiter: got %.120v", err)
+	}
+	lines := []string{"BEGIN:VTIMEZONE"}
+	for i := 0; i < 50000; i++ {
+		lines = append(lines, "BEGIN:standard", "END:standard")
+	}
+	lines = append(lines, "END:VTIMEZONE")
+	var serr error
+	allocs := testing.AllocsPerRun(1, func() { _, _, _, serr = splitComponents(lines) })
+	if serr == nil || !strings.Contains(serr.Error(), "per VTIMEZONE") {
+		t.Fatalf("many delimiters: got %v", serr)
+	}
+	// Up to the 256 KiB limit the folded names number about 37,000; without
+	// the limit all 100,000 would be folded.
+	if allocs > 50000 {
+		t.Errorf("many delimiters: %.0f allocations before the size error", allocs)
+	}
+}
+
+// ParseVTimezone's error for a property outside every component quotes a
+// bounded excerpt.
+func TestParseVTimezoneBareExcerpt(t *testing.T) {
+	text := "BEGIN:VTIMEZONE\nTZID:X\nBEGIN:STANDARD\nDTSTART:19700101T000000\nTZOFFSETFROM:+0000\nTZOFFSETTO:+0000\nEND:STANDARD\nEND:VTIMEZONE\nCOMMENT:" + strings.Repeat("y", 100000)
+	_, err := ParseVTimezone(text)
+	if err == nil || !strings.Contains(err.Error(), "outside every component") || len(err.Error()) > 300 {
+		t.Errorf("got %.200v", err)
 	}
 }

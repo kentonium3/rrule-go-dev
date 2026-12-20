@@ -85,6 +85,9 @@ func ParseVTimezone(text string) (*time.Location, error) {
 	case "":
 		for _, p := range props {
 			if strings.TrimSpace(p) != "" {
+				if len(p) > 64 {
+					p = p[:64] + "..."
+				}
 				return nil, fmt.Errorf("ParseVTimezone: property %q is outside every component; the text must hold one VTIMEZONE, optionally in a VCALENDAR", p)
 			}
 		}
