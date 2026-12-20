@@ -190,11 +190,13 @@ func strToROption(rfcString string, loc *time.Location, shared *parsedTime, cfg 
 		// One line, the usual case: no fold, no split and no allocation.
 		lines = []string{strings.TrimSpace(rfcString)}
 	} else {
-		lines = trimmedLines(rfcString)
-		var err error
-		if lines, cfg, err = readComponents(lines, cfg); err != nil {
+		// A separate variable keeps lines from escaping, so the one-line
+		// branch above stays free of allocation.
+		multi, c, err := readComponents(trimmedLines(rfcString), cfg)
+		if err != nil {
 			return nil, err
 		}
+		lines, cfg = multi, c
 	}
 	var rruleStr, dtstartStr string
 	switch len(lines) {
