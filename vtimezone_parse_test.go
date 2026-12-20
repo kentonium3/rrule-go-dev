@@ -206,6 +206,7 @@ var outlookWant = []string{"2025-03-07T09:00:00-05:00", "2025-03-08T09:00:00-05:
 // last RRULE, and gave 1970-10-25T03:00:00Z and 1970-10-26T03:00:00Z; the
 // rule entry points rejected the text ("invalid RRULE string").
 func TestVTimezoneParseBriefExample(t *testing.T) {
+	skipSlowCompile(t)
 	vpEachEntry(t, false, func(t *testing.T, e parseEntry) {
 		got, err := e.parse(briefExample)
 		if err != nil {
@@ -242,6 +243,7 @@ func TestVTimezoneParseBriefExample(t *testing.T) {
 // An Outlook-shaped event whose zone only its VTIMEZONE defines (SC-001).
 // v1.14.0 failed to load "Eastern Standard Time".
 func TestVTimezoneParseOutlookEvent(t *testing.T) {
+	skipSlowCompile(t)
 	vpEachEntry(t, false, func(t *testing.T, e parseEntry) {
 		got, err := e.parse(outlookEvent)
 		if err != nil {
@@ -257,6 +259,7 @@ func TestVTimezoneParseOutlookEvent(t *testing.T) {
 // A VTIMEZONE after the lines that use it gives the same result: every zone
 // is compiled before any property is read.
 func TestVTimezoneParseForwardReference(t *testing.T) {
+	skipSlowCompile(t)
 	text := `BEGIN:VCALENDAR
 BEGIN:VEVENT
 DTSTART;TZID=Eastern Standard Time:20250307T090000
@@ -285,6 +288,7 @@ END:VEVENT
 // time.LoadLocation can load it (D-B). Here daylight time starts on the
 // first Sunday of March, a week before IANA's second Sunday.
 func TestVTimezoneParseShadowsIANA(t *testing.T) {
+	skipSlowCompile(t)
 	def := vtzText("America/New_York",
 		obsText("STANDARD", "19701101T020000", "-0400", "-0500", "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU", "TZNAME:EST"),
 		obsText("DAYLIGHT", "19700301T020000", "-0500", "-0400", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=1SU", "TZNAME:EDT"))
@@ -369,6 +373,7 @@ EXDATE;TZID=Eastern Standard Time:20250314T090000`
 // Case 6: errors in both modes (FR-003).
 
 func TestVTimezoneParseErrors(t *testing.T) {
+	skipSlowCompile(t)
 	rule := "DTSTART;TZID=Eastern Standard Time:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3"
 	bad := vtzText("Unused", obsText("STANDARD", "19701101T020000", "-0400", "-2500"))
 	cases := []struct {
@@ -823,6 +828,7 @@ func TestVTimezoneWriteCompiledUTCLimit(t *testing.T) {
 // Text with a VTIMEZONE compiles it once per parse on every entry point,
 // and zone-free text never reaches the compiler.
 func TestVTimezoneParseCompilesOnce(t *testing.T) {
+	skipSlowCompile(t)
 	for _, p := range vpModes {
 		for _, e := range vpEntryPoints(p) {
 			n := countIterators(func() {

@@ -529,6 +529,7 @@ func TestVTimezoneOnsetUsesFrom(t *testing.T) {
 }
 
 func TestVTimezoneSourceOrder(t *testing.T) {
+	skipSlowCompile(t)
 	a := mustTZif(t, vtzText("Order", usStandard, usDaylight))
 	b := mustTZif(t, vtzText("Order", usDaylight, usStandard))
 	if fmt.Sprint(a) != fmt.Sprint(b) {
@@ -665,6 +666,7 @@ func TestVTimezoneTypeZeroTie(t *testing.T) {
 // Onsets (research R-2, R-10, FR-008).
 
 func TestVTimezoneOutlook(t *testing.T) {
+	skipSlowCompile(t)
 	loc := checkRef(t, outlookEastern)
 	if loc.String() != "Eastern Standard Time" {
 		t.Fatalf("name %q", loc.String())
@@ -778,6 +780,7 @@ func TestVTimezoneHorizon(t *testing.T) {
 // from 9999-12-31 22:30 UTC, but local year 10000 is not expanded, so the
 // compiled zone's range ends at 9999-12-31 00:00 UTC and the old offset stays.
 func TestVTimezoneHorizonC004(t *testing.T) {
+	skipSlowCompile(t)
 	text := vtzText("East",
 		obsText("STANDARD", "19700101T003000", "+0200", "+0100", "RRULE:FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1", "TZNAME:ONE"),
 		obsText("DAYLIGHT", "19700701T003000", "+0100", "+0200", "RRULE:FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1", "TZNAME:TWO"))
@@ -1061,6 +1064,7 @@ func TestVTimezoneStaticCostZone(t *testing.T) {
 // COUNT never shortens the static span, and BYSETPOS weighs by the rule's
 // candidate days, so sparse duplicate rules are rejected before any work.
 func TestVTimezoneStaticCostAdversaries(t *testing.T) {
+	skipSlowCompile(t)
 	sparse := obsText("STANDARD", "00000101T000000", "+0000", "+0100",
 		"RRULE:FREQ=YEARLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;BYSETPOS=366")
 	neverCount := obsText("STANDARD", "00000101T000000", "+0000", "+0100",
@@ -1082,6 +1086,7 @@ func TestVTimezoneStaticCostAdversaries(t *testing.T) {
 }
 
 func TestVTimezoneWorkCap(t *testing.T) {
+	skipSlowCompile(t)
 	defer func(v int) { zoneWorkLimit = v }(zoneWorkLimit)
 	// Per VTIMEZONE.
 	zoneWorkLimit = 100000
@@ -1106,6 +1111,7 @@ func TestVTimezoneWorkCap(t *testing.T) {
 }
 
 func TestCompileZonesLimits(t *testing.T) {
+	skipSlowCompile(t)
 	cheap := func(i int) vtzSource {
 		return zoneSource(t, vtzText(fmt.Sprintf("Z%d", i), obsText("STANDARD", "20000101T000000", "+0000", "+0100")))
 	}
@@ -1373,5 +1379,16 @@ func TestVTimezoneReferenceZeroAndText(t *testing.T) {
 	// A rule it cannot expand completely says so.
 	if z := newRefZone(t, vtzText("Z", obsText("STANDARD", "00010101T000000", "+0000", "+0100", "RRULE:FREQ=YEARLY"))); z.unsupported == "" {
 		t.Fatal("an open rule from a zero DTSTART was taken as expanded")
+	}
+}
+
+// skipSlowCompile skips a single-goroutine test whose zones are compiled to
+// year 9999 when -short is given. CI runs the full suite without -short and
+// again with -race -short, so these run once, without the race detector,
+// which multiplies their cost and finds nothing in one goroutine.
+func skipSlowCompile(t *testing.T) {
+	t.Helper()
+	if testing.Short() {
+		t.Skip("slow compile; runs without -short")
 	}
 }
