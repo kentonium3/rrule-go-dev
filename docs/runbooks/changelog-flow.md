@@ -84,6 +84,14 @@ first; this dev adoption brings it back into the normal authoring flow.
 The workflow checks PRs/main and matches finalized notes on version-tag pushes.
 Its tag trigger is a check, not authorization to create a dev or public tag.
 
+## Public maintainer summary
+
+The public repository's `docs/releasing.md` summarizes the entry format, release preparation and
+the tag-and-publish steps for the maintainer; its CONTRIBUTING.md asks contributors only to describe
+the user-visible effect, with a proposed entry optional. It is public-only, like the public
+README and CONTRIBUTING. When this runbook's entry format or release steps change, update it in
+the same public port. (Kent, 2026-12-20: release steps moved out of the public contributor guide.)
+
 ## Entry format
 
 Use only populated categories, in this order: Breaking, Upgrade Notes, Added,
