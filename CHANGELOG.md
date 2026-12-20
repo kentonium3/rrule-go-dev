@@ -47,7 +47,8 @@ not establish public availability. Future intentions belong in the
 - **`ParseVTimezone(text string) (*time.Location, error)`** reads one
   VTIMEZONE, optionally inside a VCALENDAR, and returns a location named by its
   TZID, for zones stored apart from the rule text. Supply it through
-  `Parser.Resolver`.
+  `Parser.Resolver`. A TZID that no TZID parameter can hold, one with a double
+  quote or a control character other than a tab, is an error.
 
 ### Changed
 
