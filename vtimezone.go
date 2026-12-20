@@ -161,8 +161,7 @@ func ParseVTimezone(text string) (*time.Location, error) {
 // another parse.
 func compileZones(zones []vtzSource) (map[string]*time.Location, error) {
 	if len(zones) > maxVTimezones {
-		return nil, fmt.Errorf("VTIMEZONE (line %d): more than %d VTIMEZONE components in one text (limit: VTIMEZONE components per parse)",
-			zones[maxVTimezones].line, maxVTimezones)
+		return nil, tooManyZones(zones[maxVTimezones].line)
 	}
 	b := newParseBudget()
 	locs := make(map[string]*time.Location, len(zones))
@@ -1026,4 +1025,11 @@ func (d *vtzDefinition) timeline(raw []rawOnset) ([]zoneType, []transition, erro
 		cur = tu
 	}
 	return types, trans, nil
+}
+
+// tooManyZones is the error for a VTIMEZONE beyond maxVTimezones, whose BEGIN
+// is at the given line.
+func tooManyZones(line int) error {
+	return fmt.Errorf("VTIMEZONE (line %d): more than %d VTIMEZONE components in one text (limit: VTIMEZONE components per parse)",
+		line, maxVTimezones)
 }

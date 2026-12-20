@@ -173,7 +173,12 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 		if err != nil {
 			return nil, nil, "", fmt.Errorf("components: %s at line %d: %v", delim, lineNo, err)
 		}
-		name := asciiUpper(strings.TrimSpace(value))
+		trimmed := strings.TrimSpace(value)
+		if len(trimmed) > maxZoneLine {
+			// Checked before the name is copied or quoted in an error.
+			return nil, nil, "", fmt.Errorf("components: %s at line %d: component name longer than %d bytes", delim, lineNo, maxZoneLine)
+		}
+		name := asciiUpper(trimmed)
 		if !hasColon || name == "" {
 			return nil, nil, "", fmt.Errorf("components: %s at line %d has no component name", delim, lineNo)
 		}
@@ -212,6 +217,11 @@ func splitComponents(lines []string) (props []string, zones []vtzSource, candida
 					name, lineNo, parent.name, parent.line)
 			}
 		case name == "VTIMEZONE":
+			if len(zones) == maxVTimezones {
+				// The count limit, enforced here so the zones are never all
+				// collected; compileZones reports the same error.
+				return nil, nil, "", tooManyZones(lineNo)
+			}
 			if !atTop {
 				return nil, nil, "", fmt.Errorf("components: BEGIN:VTIMEZONE at line %d is not allowed inside BEGIN:%s at line %d",
 					lineNo, parent.name, parent.line)

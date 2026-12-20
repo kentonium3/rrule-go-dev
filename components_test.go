@@ -1,6 +1,7 @@
 package rrule
 
 import (
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -407,5 +408,54 @@ func TestIsDelimiterAgreesWithSplitContentLine(t *testing.T) {
 		if got := isDelimiter(line); got != want {
 			t.Errorf("isDelimiter(%q) = %v, splitContentLine gives name %q, err %v", line, got, name, err)
 		}
+	}
+}
+
+// A component name longer than an unfolded VTIMEZONE line is an error found
+// before the name is copied, and the error does not repeat the name.
+func TestSplitComponentsLongName(t *testing.T) {
+	long := strings.Repeat("x", maxZoneLine+1)
+	for _, text := range []string{
+		"BEGIN:VTIMEZONE\nBEGIN:" + long,
+		"BEGIN:" + long + "\nEND:" + long,
+		"BEGIN:VEVENT\nEND:" + long,
+	} {
+		_, _, _, err := splitComponents(strings.Split(text, "\n"))
+		if err == nil || !strings.Contains(err.Error(), "component name longer than") {
+			msg := fmt.Sprint(err)
+			if len(msg) > 120 {
+				msg = msg[:120] + "..."
+			}
+			t.Fatalf("got %s, want a component-name length error", msg)
+		}
+		if len(err.Error()) > 200 {
+			t.Errorf("error repeats the name: %d bytes", len(err.Error()))
+		}
+	}
+	// A name at the limit is read as before.
+	name := "X-" + strings.Repeat("A", maxZoneLine-2)
+	if _, _, _, err := splitComponents([]string{"BEGIN:VEVENT", "BEGIN:" + name, "END:" + name, "END:VEVENT"}); err != nil {
+		t.Errorf("name at the limit: %v", err)
+	}
+}
+
+// The VTIMEZONE count limit is enforced as the components are read, so text
+// with many VTIMEZONEs is rejected without collecting them all.
+func TestSplitComponentsZoneCount(t *testing.T) {
+	var lines []string
+	for i := 0; i < 10*maxVTimezones; i++ {
+		lines = append(lines, "BEGIN:VTIMEZONE", "TZID:Z", "END:VTIMEZONE")
+	}
+	_, zones, _, err := splitComponents(lines)
+	want := "VTIMEZONE (line 193): more than 64 VTIMEZONE components in one text (limit: VTIMEZONE components per parse)"
+	if err == nil || err.Error() != want {
+		t.Fatalf("got %v, want %q", err, want)
+	}
+	if zones != nil {
+		t.Errorf("zones returned with the error: %d", len(zones))
+	}
+	// Exactly the limit is read.
+	if _, zones, _, err := splitComponents(lines[:3*maxVTimezones]); err != nil || len(zones) != maxVTimezones {
+		t.Errorf("at the limit: %d zones, %v", len(zones), err)
 	}
 }
