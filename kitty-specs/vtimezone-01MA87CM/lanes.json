@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "mission_slug": "vtimezone-01MA87CM",
+  "mission_id": "01MA87CMKDH8JGT3S7VCHBXJV5",
+  "mission_branch": "kitty/mission-vtimezone-01MA87CM",
+  "target_branch": "feat/vtimezone",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "components.go",
+        "components_test.go"
+      ],
+      "predicted_surfaces": [
+        "api"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "rrule.go",
+        "rrule_workcap_test.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "example_vtimezone_test.go",
+        "tzif.go",
+        "tzif_test.go",
+        "vtimezone.go",
+        "vtimezone_bench_test.go",
+        "vtimezone_test.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-a",
+        "lane-b"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-d",
+      "wp_ids": [
+        "WP04"
+      ],
+      "write_scope": [
+        "parser.go",
+        "resolver.go",
+        "rruleset.go",
+        "str.go",
+        "vtimezone_parse_test.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "tests"
+      ],
+      "depends_on_lanes": [
+        "lane-a",
+        "lane-c"
+      ],
+      "parallel_group": 2
+    },
+    {
+      "lane_id": "lane-e",
+      "wp_ids": [
+        "WP05"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "docs/features.json",
+        "docs/features.md",
+        "docs/limitations.md",
+        "docs/repro/25-vtimezone/**",
+        "docs/usage.md",
+        "vtimezone_fuzz_test.go",
+        "vtimezone_oracle_test.go",
+        "vtimezone_query_bench_test.go"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-d"
+      ],
+      "parallel_group": 3
+    }
+  ],
+  "computed_at": "2026-12-20T00:34:28.215122+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "7f33236d4d5fc8cffc6ad864643ae357a0aadfee"
+}

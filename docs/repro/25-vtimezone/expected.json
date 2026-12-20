@@ -1,0 +1,425 @@
+{
+ "expected": [
+  {
+   "id": "changed-brief-example/default",
+   "reason": "the VTIMEZONE's DTSTART and RRULE are no longer read as the set's (brief's misread example, SC-001)",
+   "expected": {
+    "string": "DTSTART;TZID=Europe/Berlin:20250101T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-01-01T09:00:00+01:00[Europe/Berlin]",
+     "2025-01-02T09:00:00+01:00[Europe/Berlin]"
+    ]
+   }
+  },
+  {
+   "id": "changed-outlook-event/default",
+   "reason": "the VTIMEZONE defines Eastern Standard Time; v1.14.0 read the VTIMEZONE's lines as the set's (SC-001)",
+   "expected": {
+    "string": "DTSTART;TZID=Eastern Standard Time:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-08T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-09T09:00:00-04:00[Eastern Standard Time]"
+    ]
+   }
+  },
+  {
+   "id": "changed-unbalanced/default",
+   "reason": "a BEGIN with no END is an error in both modes (FR-003)",
+   "expected": {
+    "error": "components: unbalanced: BEGIN:VEVENT at line 16 has no END"
+   }
+  },
+  {
+   "id": "changed-stray-end/default",
+   "reason": "an END with no BEGIN is an error in both modes (FR-003)",
+   "expected": {
+    "error": "components: unmatched END:VEVENT at line 3"
+   }
+  },
+  {
+   "id": "changed-two-vevents/default",
+   "reason": "two candidate components are an error in both modes (FR-003)",
+   "expected": {
+    "error": "components: more than one candidate component: BEGIN:VEVENT at line 1 and BEGIN:VEVENT at line 5"
+   }
+  },
+  {
+   "id": "changed-duplicate-tzid/default",
+   "reason": "two VTIMEZONEs with one TZID are an error in both modes (FR-003)",
+   "expected": {
+    "error": "VTIMEZONE Eastern Standard Time: defined twice, by the VTIMEZONE components at lines 1 and 16"
+   }
+  },
+  {
+   "id": "changed-brief-example-rule/default",
+   "reason": "the rule path reads the candidate component; v1.14.0 rejected any BEGIN line",
+   "expected": {
+    "string": "DTSTART;TZID=Europe/Berlin:20250101T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-01-01T09:00:00+01:00[Europe/Berlin]",
+     "2025-01-02T09:00:00+01:00[Europe/Berlin]"
+    ]
+   }
+  },
+  {
+   "id": "changed-outlook-rule/default",
+   "reason": "the rule path reads the candidate component and the VTIMEZONE defines its TZID; v1.14.0 rejected any BEGIN line",
+   "expected": {
+    "string": "DTSTART;TZID=Eastern Standard Time:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-08T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-09T09:00:00-04:00[Eastern Standard Time]"
+    ]
+   }
+  },
+  {
+   "id": "changed-vevent-rule/default",
+   "reason": "the rule path reads a VEVENT wrapper's DTSTART and RRULE; v1.14.0 rejected any BEGIN line",
+   "expected": {
+    "string": "DTSTART;TZID=America/New_York:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[America/New_York]",
+     "2025-03-08T09:00:00-05:00[America/New_York]",
+     "2025-03-09T09:00:00-04:00[America/New_York]"
+    ]
+   }
+  },
+  {
+   "id": "changed-brief-example/lenient",
+   "reason": "the VTIMEZONE's DTSTART and RRULE are no longer read as the set's (brief's misread example, SC-001)",
+   "expected": {
+    "string": "DTSTART;TZID=Europe/Berlin:20250101T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-01-01T09:00:00+01:00[Europe/Berlin]",
+     "2025-01-02T09:00:00+01:00[Europe/Berlin]"
+    ]
+   }
+  },
+  {
+   "id": "changed-outlook-event/lenient",
+   "reason": "the VTIMEZONE defines Eastern Standard Time; v1.14.0 read the VTIMEZONE's lines as the set's (SC-001)",
+   "expected": {
+    "string": "DTSTART;TZID=Eastern Standard Time:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-08T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-09T09:00:00-04:00[Eastern Standard Time]"
+    ]
+   }
+  },
+  {
+   "id": "changed-unbalanced/lenient",
+   "reason": "a BEGIN with no END is an error in both modes (FR-003)",
+   "expected": {
+    "error": "components: unbalanced: BEGIN:VEVENT at line 16 has no END"
+   }
+  },
+  {
+   "id": "changed-stray-end/lenient",
+   "reason": "an END with no BEGIN is an error in both modes (FR-003)",
+   "expected": {
+    "error": "components: unmatched END:VEVENT at line 3"
+   }
+  },
+  {
+   "id": "changed-two-vevents/lenient",
+   "reason": "two candidate components are an error in both modes (FR-003)",
+   "expected": {
+    "error": "components: more than one candidate component: BEGIN:VEVENT at line 1 and BEGIN:VEVENT at line 5"
+   }
+  },
+  {
+   "id": "changed-duplicate-tzid/lenient",
+   "reason": "two VTIMEZONEs with one TZID are an error in both modes (FR-003)",
+   "expected": {
+    "error": "VTIMEZONE Eastern Standard Time: defined twice, by the VTIMEZONE components at lines 1 and 16"
+   }
+  },
+  {
+   "id": "changed-brief-example-rule/lenient",
+   "reason": "the rule path reads the candidate component; v1.14.0 rejected any BEGIN line",
+   "expected": {
+    "string": "DTSTART;TZID=Europe/Berlin:20250101T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-01-01T09:00:00+01:00[Europe/Berlin]",
+     "2025-01-02T09:00:00+01:00[Europe/Berlin]"
+    ]
+   }
+  },
+  {
+   "id": "changed-outlook-rule/lenient",
+   "reason": "the rule path reads the candidate component and the VTIMEZONE defines its TZID; v1.14.0 rejected any BEGIN line",
+   "expected": {
+    "string": "DTSTART;TZID=Eastern Standard Time:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-08T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-09T09:00:00-04:00[Eastern Standard Time]"
+    ]
+   }
+  },
+  {
+   "id": "changed-vevent-rule/lenient",
+   "reason": "the rule path reads a VEVENT wrapper's DTSTART and RRULE; v1.14.0 rejected any BEGIN line",
+   "expected": {
+    "string": "DTSTART;TZID=America/New_York:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[America/New_York]",
+     "2025-03-08T09:00:00-05:00[America/New_York]",
+     "2025-03-09T09:00:00-04:00[America/New_York]"
+    ]
+   }
+  },
+  {
+   "id": "writer-semicolon-dtstart-rule",
+   "reason": "a location name with ';' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART;TZID=\"Pac;Test\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00-08:00[Pac;Test]",
+     "2025-03-08T09:00:00-08:00[Pac;Test]"
+    ]
+   }
+  },
+  {
+   "id": "writer-semicolon-dtstart-set",
+   "reason": "a location name with ';' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART;TZID=\"Pac;Test\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00-08:00[Pac;Test]",
+     "2025-03-08T09:00:00-08:00[Pac;Test]"
+    ]
+   }
+  },
+  {
+   "id": "writer-semicolon-rdate",
+   "reason": "a location name with ';' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART:20250307T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=\"Pac;Test\":20250320T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00Z[UTC]",
+     "2025-03-08T09:00:00Z[UTC]",
+     "2025-03-20T09:00:00-08:00[Pac;Test]"
+    ]
+   }
+  },
+  {
+   "id": "writer-semicolon-exdate",
+   "reason": "a location name with ';' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART:20250307T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nEXDATE;TZID=\"Pac;Test\":20250308T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00Z[UTC]",
+     "2025-03-08T09:00:00Z[UTC]"
+    ]
+   }
+  },
+  {
+   "id": "writer-colon-dtstart-rule",
+   "reason": "a location name with ':' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART;TZID=\"Custom:East\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Custom:East]",
+     "2025-03-08T09:00:00-05:00[Custom:East]"
+    ]
+   }
+  },
+  {
+   "id": "writer-colon-dtstart-set",
+   "reason": "a location name with ':' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART;TZID=\"Custom:East\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Custom:East]",
+     "2025-03-08T09:00:00-05:00[Custom:East]"
+    ]
+   }
+  },
+  {
+   "id": "writer-colon-rdate",
+   "reason": "a location name with ':' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART:20250307T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=\"Custom:East\":20250320T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00Z[UTC]",
+     "2025-03-08T09:00:00Z[UTC]",
+     "2025-03-20T09:00:00-05:00[Custom:East]"
+    ]
+   }
+  },
+  {
+   "id": "writer-colon-exdate",
+   "reason": "a location name with ':' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART:20250307T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nEXDATE;TZID=\"Custom:East\":20250308T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00Z[UTC]",
+     "2025-03-08T09:00:00Z[UTC]"
+    ]
+   }
+  },
+  {
+   "id": "writer-comma-dtstart-rule",
+   "reason": "a location name with ',' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART;TZID=\"Tokyo,Std\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00+09:00[Tokyo,Std]",
+     "2025-03-08T09:00:00+09:00[Tokyo,Std]"
+    ]
+   }
+  },
+  {
+   "id": "writer-comma-dtstart-set",
+   "reason": "a location name with ',' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART;TZID=\"Tokyo,Std\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00+09:00[Tokyo,Std]",
+     "2025-03-08T09:00:00+09:00[Tokyo,Std]"
+    ]
+   }
+  },
+  {
+   "id": "writer-comma-rdate",
+   "reason": "a location name with ',' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART:20250307T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nRDATE;TZID=\"Tokyo,Std\":20250320T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00Z[UTC]",
+     "2025-03-08T09:00:00Z[UTC]",
+     "2025-03-20T09:00:00+09:00[Tokyo,Std]"
+    ]
+   }
+  },
+  {
+   "id": "writer-comma-exdate",
+   "reason": "a location name with ',' is quoted (R-7, FR-011)",
+   "expected": {
+    "string": "DTSTART:20250307T090000Z\nRRULE:FREQ=DAILY;COUNT=2\nEXDATE;TZID=\"Tokyo,Std\":20250308T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00Z[UTC]",
+     "2025-03-08T09:00:00Z[UTC]"
+    ]
+   }
+  },
+  {
+   "id": "writer-utc-plus1-dtstart-rule",
+   "reason": "a location named UTC with a non-zero offset writes DTSTART with its TZID and local time, not local digits with Z (R-7)",
+   "expected": {
+    "string": "DTSTART;TZID=UTC:20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00+01:00[UTC]",
+     "2025-03-08T09:00:00+01:00[UTC]"
+    ]
+   }
+  },
+  {
+   "id": "writer-utc-plus1-dtstart-set",
+   "reason": "a location named UTC with a non-zero offset writes DTSTART with its TZID and local time, not local digits with Z (R-7)",
+   "expected": {
+    "string": "DTSTART;TZID=UTC:20250307T090000\nRRULE:FREQ=DAILY;COUNT=2",
+    "occurrences": [
+     "2025-03-07T09:00:00+01:00[UTC]",
+     "2025-03-08T09:00:00+01:00[UTC]"
+    ]
+   }
+  },
+  {
+   "id": "writer-semicolon-reread",
+   "reason": "the quoted name reads back through the Resolver; v1.14.0's unquoted output could not be read",
+   "expected": {
+    "string": "DTSTART;TZID=\"Pac;Test\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=\"Pac;Test\":20250320T090000\nEXDATE;TZID=\"Pac;Test\":20250308T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00-08:00[Pac;Test]",
+     "2025-03-09T09:00:00-08:00[Pac;Test]",
+     "2025-03-20T09:00:00-08:00[Pac;Test]"
+    ]
+   }
+  },
+  {
+   "id": "writer-colon-reread",
+   "reason": "the quoted name reads back through the Resolver; v1.14.0's unquoted output could not be read",
+   "expected": {
+    "string": "DTSTART;TZID=\"Custom:East\":20250307T090000\nRRULE:FREQ=DAILY;COUNT=3\nRDATE;TZID=\"Custom:East\":20250320T090000\nEXDATE;TZID=\"Custom:East\":20250308T090000",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Custom:East]",
+     "2025-03-09T09:00:00-05:00[Custom:East]",
+     "2025-03-20T09:00:00-05:00[Custom:East]"
+    ]
+   }
+  },
+  {
+   "id": "limit-compiled-utc",
+   "reason": "documented limit (R-7): a compiled zone named UTC used in code writes its winter DTSTART with Z; v1.14.0 has no ParseVTimezone",
+   "expected": {
+    "string": "DTSTART:20250106T090000Z\nRRULE:FREQ=MONTHLY;COUNT=7",
+    "occurrences": [
+     "2025-01-06T09:00:00Z[UTC]",
+     "2025-02-06T09:00:00Z[UTC]",
+     "2025-03-06T09:00:00Z[UTC]",
+     "2025-04-06T09:00:00+01:00[UTC]",
+     "2025-05-06T09:00:00+01:00[UTC]",
+     "2025-06-06T09:00:00+01:00[UTC]",
+     "2025-07-06T09:00:00+01:00[UTC]"
+    ]
+   }
+  },
+  {
+   "id": "limit-compiled-utc-reread",
+   "reason": "documented limit (R-7): read back with the definition, the April to July occurrences are an hour later than the rule built in code",
+   "expected": {
+    "string": "DTSTART:20250106T090000Z\nRRULE:FREQ=MONTHLY;COUNT=7",
+    "occurrences": [
+     "2025-01-06T09:00:00Z[UTC]",
+     "2025-02-06T09:00:00Z[UTC]",
+     "2025-03-06T09:00:00Z[UTC]",
+     "2025-04-06T09:00:00Z[UTC]",
+     "2025-05-06T09:00:00Z[UTC]",
+     "2025-06-06T09:00:00Z[UTC]",
+     "2025-07-06T09:00:00Z[UTC]"
+    ]
+   }
+  },
+  {
+   "id": "roundtrip-resolver",
+   "reason": "R-8: a name written by name only reads back through Parser.Resolver with ParseVTimezone",
+   "expected": {
+    "string": "DTSTART;TZID=Eastern Standard Time:20250307T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-07T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-08T09:00:00-05:00[Eastern Standard Time]",
+     "2025-03-09T09:00:00-04:00[Eastern Standard Time]"
+    ]
+   }
+  },
+  {
+   "id": "roundtrip-shadow-without",
+   "reason": "R-8: a definition shadowing an IANA name, read back without its VTIMEZONE, gives the IANA zone",
+   "expected": {
+    "string": "DTSTART;TZID=America/New_York:20250301T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-01T09:00:00-05:00[America/New_York]",
+     "2025-03-02T09:00:00-05:00[America/New_York]",
+     "2025-03-03T09:00:00-05:00[America/New_York]"
+    ]
+   }
+  },
+  {
+   "id": "roundtrip-shadow-with",
+   "reason": "R-8: with the VTIMEZONE prepended, the defined zone comes back",
+   "expected": {
+    "string": "DTSTART;TZID=America/New_York:20250301T090000\nRRULE:FREQ=DAILY;COUNT=3",
+    "occurrences": [
+     "2025-03-01T09:00:00-05:00[America/New_York]",
+     "2025-03-02T09:00:00-04:00[America/New_York]",
+     "2025-03-03T09:00:00-04:00[America/New_York]"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+  "mission_slug": "vtimezone-01MA87CM",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Text is read by component; nested lines never feed the rule or set",
+      "proof_type": "automated_test",
+      "evidence": "components_test.go; vtimezone_parse_test.go (BriefExample, OutlookEvent, CompatibilityRows); FuzzComponents; comparator 25; WP01 41a7c4a, WP04 8912ce4",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP01 and WP04"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "One candidate component: bare, VEVENT/VTODO/VJOURNAL optionally in VCALENDAR, or VCALENDAR properties",
+      "proof_type": "automated_test",
+      "evidence": "components_test.go; TestVTimezoneParseRulePathOtherProperties; comparator 25 compatibility rows; WP01 41a7c4a, cca44e5",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Rule path keeps its one-or-two-line grammar inside a component (contract clarification 6632d3b)"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Unbalanced, unmatched END, several candidates, duplicate TZID are errors in both modes",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneParseErrors; components_test.go; comparator 25 changed rows (unbalanced, stray END, two VEVENTs, duplicate TZID)",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP04"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "A TZID the text defines uses that definition, before time.LoadLocation and the Resolver",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneParseShadowsIANA, ForwardReference, ResolverUnchanged, ResolverOrder; WP04 8912ce4, 1613be6",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP04"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "ParseVTimezone reads one VTIMEZONE and returns a location named by its TZID",
+      "proof_type": "automated_test",
+      "evidence": "vtimezone_test.go; TestParseVTimezonePlacement; example_vtimezone_test.go; WP03 94372e2, ed0774a",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP03 round 2"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "VTIMEZONE validation of properties, value forms and limits",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneValidation, TestVTimezoneDateTimeForm, limit fixtures; WP03",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP03 round 2"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Onsets converted with their own TZOFFSETFROM; offset, DST flag and name per interval; type 0 before the first onset",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneOnsetUsesFrom, TypeZero; TestVTimezoneIANAOracle (598 zones, 30,458 changes, 0 mismatches); FuzzVTimezone",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP03, WP05"
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Rule runs to COUNT, UNTIL inclusive or local year 9999; RDATEs independent; range ends 9999-12-31 00:00 UTC (C-004)",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneUntilInclusive, Horizon, Rdates, ZeroInstants",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP03"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Zone profile and NFR-002 bounds enforced",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneProfileJump, ProfileSpacing, StaticCost*, Footprint*, WorkCap, rrule_workcap_test.go; vtimezone_bench_test.go (worst zone 41.6 ms, worst parse 260 ms Go 1.16 / 128 MB)",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP02, WP03 round 2"
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "One location per definition per parse, shared by every value; nothing cached",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneParseIdentity, Concurrent, CompilesOnce",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP04"
+    },
+    {
+      "criterion_id": "FR-011",
+      "description": "String() writes TZID only, quoted when punctuated; UTC-named non-zero offset written with TZID",
+      "proof_type": "automated_test",
+      "evidence": "TestVTimezoneWriteParsedPunctuated, CodeLocationQuoted, UTCName, CompiledUTCLimit; comparator 25 writer rows (80 rows PASS)",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP04, WP05"
+    },
+    {
+      "criterion_id": "FR-012",
+      "description": "Documentation and CHANGELOG",
+      "proof_type": "automated_test",
+      "evidence": "docs/usage.md, docs/limitations.md, CHANGELOG.md Unreleased, docs/features.json/md; WP05 8975b0e, 9aea0d7, 16096ea; go run ./tools/changelog check valid",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-20T04:18:12.789022+00:00",
+      "notes": "Codex APPROVE WP05; features.json baseline moves to v1.15.0 at release reconciliation"
+    }
+  ],
+  "negative_invariants": []
+}

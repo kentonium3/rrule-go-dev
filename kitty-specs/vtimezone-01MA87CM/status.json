@@ -1,0 +1,190 @@
+{
+  "event_count": 44,
+  "last_event_id": "01MA8TR9H6EY74C5SM7D6516GV",
+  "materialized_at": "2026-12-20T04:18:28.006635+00:00",
+  "mission_number": "15",
+  "mission_slug": "vtimezone-01MA87CM",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 5,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "codex",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA8TR6M2DKG6F6FNX8620KJ2",
+      "last_transition_at": "2026-12-20T04:18:25.026232+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (41a7c4a); ready for Codex review",
+        "Codex APPROVE; minor fixed cca44e5"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://vtimezone-01MA87CM/WP01-components/review-cycle-1.md",
+        "reviewer": "codex",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 505443,
+      "shell_pid_created_at": "1797726933.07",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done",
+        "T005": "done"
+      }
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "codex",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA8TR7AC3TEDV8PK1DKZ7FDT",
+      "last_transition_at": "2026-12-20T04:18:25.740407+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (0dc51fd)",
+        "Codex APPROVE; minors fixed 550e0d1"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://vtimezone-01MA87CM/WP02-iterator-work-cap/review-cycle-1.md",
+        "reviewer": "codex",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 507286,
+      "shell_pid_created_at": "1797726944.13",
+      "subtasks": {
+        "T006": "done",
+        "T007": "done",
+        "T008": "done",
+        "T009": "done",
+        "T010": "done"
+      }
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "codex",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA8TR823WAZEN6BSQN8EE63A",
+      "last_transition_at": "2026-12-20T04:18:26.499776+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (3e6bec0, 94372e2)",
+        "Codex REJECT: 2 major, 2 minor",
+        "Review-1 fixes 0a0ceb1, ed0774a",
+        "Codex APPROVE round 2"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "reference": "review-cycle://vtimezone-01MA87CM/WP03-vtimezone-compiler/review-cycle-2.md",
+        "reviewer": "codex",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 610383,
+      "shell_pid_created_at": "1797733590.29",
+      "subtasks": {
+        "T011": "done",
+        "T012": "done",
+        "T013": "done",
+        "T014": "done",
+        "T015": "done",
+        "T016": "done",
+        "T017": "done",
+        "T018": "done"
+      }
+    },
+    "WP04": {
+      "actor": "merge",
+      "agent": "codex",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA8TR8SW8B46YNEJZPK4YATR",
+      "last_transition_at": "2026-12-20T04:18:27.260842+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (8912ce4)",
+        "Codex APPROVE; minors fixed 1613be6, 6632d3b"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://vtimezone-01MA87CM/WP04-integration-writer/review-cycle-1.md",
+        "reviewer": "codex",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 645926,
+      "shell_pid_created_at": "1797734791.29",
+      "subtasks": {
+        "T019": "done",
+        "T020": "done",
+        "T021": "done",
+        "T022": "done",
+        "T023": "done"
+      }
+    },
+    "WP05": {
+      "actor": "merge",
+      "agent": "codex",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude:claude-opus-5-5:implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA8TR9H6EY74C5SM7D6516GV",
+      "last_transition_at": "2026-12-20T04:18:28.006635+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Implemented by Claude Opus 5.5 (0851911..9aea0d7)",
+        "Codex APPROVE; minors 1-2 fixed 16096ea"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "reference": "review-cycle://vtimezone-01MA87CM/WP05-verification-docs/review-cycle-1.md",
+        "reviewer": "codex",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 729951,
+      "shell_pid_created_at": "1797736461.24",
+      "subtasks": {
+        "T024": "done",
+        "T025": "done",
+        "T026": "done",
+        "T027": "done",
+        "T028": "done",
+        "T029": "done",
+        "T030": "done"
+      }
+    }
+  }
+}

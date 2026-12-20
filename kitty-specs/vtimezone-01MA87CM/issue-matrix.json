@@ -1,0 +1,17 @@
+{
+  "rows": {
+    "#41": {
+      "evidence_ref": "WP04 prompt cites #41 (positioned queries, released in v1.14.0) as context only; this mission owes it no work",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "not-applicable",
+      "wp": null
+    }
+  },
+  "schema_version": 1
+}
