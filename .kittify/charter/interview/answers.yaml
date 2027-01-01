@@ -40,8 +40,9 @@ answers:
   risk_boundaries: >-
     Accepted input that can crash or hang a service is in scope. Never change
     correct occurrence sequences or exported API signatures. No new dependencies.
-    Stop on a misbehaving Spec Kitty command; capture exact command/output and
-    report to Kent without a silent workaround.
+    On a misbehaving Spec Kitty command, capture the exact command/output first,
+    diagnose, apply a safe recorded workaround and continue (AGENTS.md rule 6);
+    stop for Kent only when every workaround would lose work.
   amendment_process: >-
     Kent decides scope and policy amendments. Record accepted decisions in
     AGENTS.md and the structured charter with a matching human-readable companion.
