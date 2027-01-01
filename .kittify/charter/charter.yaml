@@ -86,10 +86,10 @@ directives:
       Notify the Vikunja lead of every acceptance change before release.
       Each mission has its own brief under docs/issues/. Arc: specify, plan,
       independent post-plan review, tasks, analyze, implement/review, accept,
-      consolidate and integrated final review. Apply the autonomous D-3 fault
-      protocol: preserve evidence before mutation, diagnose, validate and
-      record safe recovery; stop on unsafe failures or genuine scope
-      decisions. Deliver each mission as a PR to main without merging it.
+      consolidate and integrated final review. Handle Spec Kitty faults per
+      AGENTS.md rule 6: preserve evidence before mutation, diagnose, apply a
+      safe recorded workaround and continue; stop only on material loss of
+      work or genuine scope decisions. Deliver each mission as a PR to main without merging it.
       No issue-closing
       keywords in dev commits. Use scoped Conventional
       Commits; never force-push or stash.

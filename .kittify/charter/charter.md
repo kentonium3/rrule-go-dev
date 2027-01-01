@@ -38,9 +38,9 @@ people's repositories, in forums, or stating a public policy change needs his
 sign-off. Tags and releases follow his merge of the release PR. Messages require explicit authorization.
 Preserve the MIT license and README modified-copy notice.
 
-Use the autonomous D-3 fault protocol: preserve evidence before mutation,
-diagnose, validate and record safe recovery. Stop on unsafe failures or genuine
-scope decisions. Use scoped Conventional Commits, no issue-closing keywords,
+Handle Spec Kitty faults per AGENTS.md rule 6: preserve evidence before
+mutation, diagnose, apply a safe recorded workaround and continue. Stop only on
+material loss of work or genuine scope decisions. Use scoped Conventional Commits, no issue-closing keywords,
 no force-push or stash. Develop on scoped branches against main. Kent merges the
 separate charter PR first; each mission is then delivered as a PR to main that
 its implementer must not merge.

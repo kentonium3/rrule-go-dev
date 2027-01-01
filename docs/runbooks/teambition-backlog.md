@@ -24,7 +24,7 @@ parallel lanes. Reproductions: `docs/repro/05-07-backlog/main.go`, with v1.8.3 o
 
 Kent sets the autonomy level when he starts the session. If he says to run it autonomously, use
 the posture of `docs/runbooks/autonomous-iterator-panics.md`: the full arc through a **private** PR
-to `main` on `kentonium3/rrule-go-dev`, the D-3 fault protocol, and a stop before merging to
+to `main` on `kentonium3/rrule-go-dev`, spec-kitty faults per AGENTS.md rule 6, and a stop before merging to
 `main`. No public action of any kind is authorized by this brief. That includes comments on the
 public issues, pushes to the public repo, tags and releases.
 

@@ -11,7 +11,8 @@ implicitly authorized. Preserve work in scoped, resumable commits.
 
 - Full Spec Kitty mission; pinned build 1a0c8b467af253eb0185fa19d0d50880b2b6475e.
   Prefix all commands with SPEC_KITTY_NO_UPGRADE_CHECK=1.
-- D-3 supersedes AGENTS.md's blanket stop-on-fault for this run. Capture exact
+- *Historical: this run's D-3 fault rule is superseded by kentonium3/kg-automation#1285; spec-kitty
+  faults now follow AGENTS.md rule 6.* As run in 2026-10: capture exact
   commands, output, build and perishable state before modifications; diagnose,
   prove a safe workaround, record it in the private fault log, then continue.
   Stop for unresolved unsafe failures, genuine scope decisions, usage limits,
